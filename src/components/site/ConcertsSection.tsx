@@ -1,0 +1,159 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
+import type { Concert, SiteSettings } from "@/lib/cms/types";
+
+type ConcertsSectionProps = {
+  concerts: Concert[];
+  settings: SiteSettings;
+};
+
+type Tab = "upcoming" | "archive";
+
+function formatEventDate(dateStr: string, lang: "pl" | "en", time?: string) {
+  if (!dateStr) return "";
+  const parts = dateStr.split("-");
+  if (parts.length === 3 && parts[0].length === 4) {
+    const [y, m, d] = parts;
+    const formatted = lang === "pl" ? `${d}.${m}.${y}` : `${y}-${m}-${d}`;
+    return time ? `${formatted} · ${time}` : formatted;
+  }
+  return dateStr;
+}
+
+export function ConcertsSection({ concerts, settings }: ConcertsSectionProps) {
+  const { lang, t } = useLanguage();
+  const [tab, setTab] = useState<Tab>("upcoming");
+
+  const upcoming = useMemo(
+    () =>
+      concerts
+        .filter((c) => c.kind === "upcoming" && c.status === "published")
+        .sort((a, b) => a.sort_order - b.sort_order),
+    [concerts],
+  );
+
+  const archive = useMemo(
+    () =>
+      concerts
+        .filter((c) => c.kind === "archive" && c.status === "published")
+        .sort((a, b) => a.sort_order - b.sort_order),
+    [concerts],
+  );
+
+  const stages = pickLocalized(lang, settings.stages_strip_pl, settings.stages_strip_en);
+  const list = tab === "upcoming" ? upcoming : archive;
+
+  return (
+    <section id="koncerty" className="border-b border-[var(--obramowanie)] bg-[var(--papier)]">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <h2 className="font-serif text-3xl font-medium sm:text-4xl">{t.concerts.title}</h2>
+
+        <div
+          className="mt-8 flex gap-2 border-b border-[var(--obramowanie)]"
+          role="tablist"
+          aria-label={t.concerts.title}
+        >
+          {(["upcoming", "archive"] as const).map((key) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={tab === key}
+              onClick={() => setTab(key)}
+              className={`focus-ring -mb-px border-b-2 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
+                tab === key
+                  ? "border-[var(--czerwony)] text-[var(--czarny)]"
+                  : "border-transparent text-[var(--tekst-pomocniczy)] hover:text-[var(--czarny)]"
+              }`}
+            >
+              {key === "upcoming" ? t.concerts.upcoming : t.concerts.archive}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-8" role="tabpanel">
+          {tab === "upcoming" && upcoming.length === 0 ? (
+            <div className="rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)] p-6 sm:p-8">
+              <h3 className="font-serif text-2xl">{t.concerts.emptyTitle}</h3>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
+                {t.concerts.emptyBody}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="#kontakt"
+                  className="focus-ring inline-flex rounded-sm bg-[var(--czerwony)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-white hover:bg-[var(--czerwony-hover)]"
+                >
+                  {t.concerts.askDate}
+                </a>
+                <a
+                  href="#edukacja"
+                  className="focus-ring inline-flex rounded-sm border border-[var(--obramowanie)] bg-[var(--powierzchnia-ciepla)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--czarny)] hover:border-[var(--czerwony)]"
+                >
+                  {t.concerts.notify}
+                </a>
+              </div>
+            </div>
+          ) : null}
+
+          {list.length > 0 ? (
+            <ul className="divide-y divide-[var(--obramowanie)] rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)]">
+              {list.map((concert) => {
+                const details = pickLocalized(lang, concert.details_pl, concert.details_en);
+                const dateLabel = formatEventDate(concert.event_date, lang, concert.event_time);
+                return (
+                  <li
+                    key={concert.id}
+                    className="grid gap-2 px-5 py-4 sm:grid-cols-[10rem_1fr_auto] sm:items-start sm:gap-6 sm:py-5"
+                  >
+                    <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--czerwony)]">
+                      {dateLabel}
+                    </p>
+                    <div>
+                      <p className="font-serif text-lg">
+                        {concert.city}
+                        {concert.venue ? (
+                          <span className="text-[var(--tekst-pomocniczy)]"> · {concert.venue}</span>
+                        ) : null}
+                      </p>
+                      <p className="mt-1 text-sm text-[var(--tekst-pomocniczy)]">
+                        {concert.project_name}
+                      </p>
+                      {details ? (
+                        <p className="mt-2 text-sm text-[var(--tekst-pomocniczy)]">{details}</p>
+                      ) : null}
+                    </div>
+                    {concert.ticket_url ? (
+                      <a
+                        href={concert.ticket_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="focus-ring self-start font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--czerwony)] hover:underline"
+                      >
+                        {lang === "pl" ? "Bilety" : "Tickets"}
+                      </a>
+                    ) : (
+                      <span className="hidden sm:block" />
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+
+          {tab === "archive" && archive.length === 0 ? (
+            <p className="text-sm text-[var(--tekst-pomocniczy)]">—</p>
+          ) : null}
+        </div>
+
+        <div className="mt-12 border-t border-[var(--obramowanie)] pt-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-pomocniczy)]">
+            {t.concerts.stages}
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">{stages}</p>
+        </div>
+      </div>
+    </section>
+  );
+}

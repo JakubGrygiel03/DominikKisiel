@@ -1,0 +1,15 @@
+import { Suspense } from "react";
+import { getAuthMode } from "@/lib/cms/auth";
+import { getDemoPassword } from "@/lib/cms/env";
+import { LoginForm } from "./LoginForm";
+
+export default async function AdminLoginPage() {
+  const mode = await getAuthMode();
+  const demoPasswordHint = getDemoPassword();
+
+  return (
+    <Suspense fallback={<div className="text-sm text-tekst-pomocniczy">Ładowanie…</div>}>
+      <LoginForm mode={mode} demoPasswordHint={demoPasswordHint} />
+    </Suspense>
+  );
+}

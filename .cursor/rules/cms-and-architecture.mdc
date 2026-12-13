@@ -1,0 +1,24 @@
+---
+description: Next.js App Router, Dual-Mode CMS Repository (Supabase + Local), API validation, and /admin standards
+alwaysApply: true
+---
+
+# Architecture, CMS & Full-Stack Standards
+
+## 1. Dual-Mode Repository (`src/lib/cms/repository.ts`)
+- Public pages (`/`, `/rider`) and `/admin` MUST share the same data source.
+- If `NEXT_PUBLIC_SUPABASE_URL` and keys are set → read/write via Supabase PostgreSQL + Storage bucket `media`, protected by Supabase Auth & RLS.
+- If Supabase env vars are missing → run seamlessly in **Local / Demo Mode** (JSON store in `.local-cms-data/cms-store.json` with read-only in-memory fallback, real local uploads, and clear demo login on `/admin/logowanie`).
+- Every CMS write mutation MUST call `revalidatePath("/")` and `revalidatePath("/rider")` so changes appear live immediately.
+
+## 2. Security & Validation
+- Validate all Route Handler inputs (`/api/contact`, `/api/newsletter`, `/api/cms/*`) with `zod`.
+- Never expose `SUPABASE_SERVICE_ROLE_KEY` or `RESEND_API_KEY` to client components.
+- Protect all `/admin` routes (except `/admin/logowanie`) and all `/api/cms/*` mutations via server-side auth check (Supabase session in production, signed demo cookie in demo mode).
+
+## 3. Bilingual Completeness (PL / EN)
+- All public copy, project descriptions, album descriptions, EPK bios, rider points, and `/rider` print view must translate cleanly between `pl` and `en`.
+- In `/admin`, every editable text block supports `PL` and `EN` editing via the topbar language switcher.
+
+## 4. Verification Before Finishing
+- Run `npx tsc --noEmit` and `npm run build` after major changes and fix all TypeScript or Next.js build errors before reporting completion.

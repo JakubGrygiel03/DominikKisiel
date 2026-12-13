@@ -1,0 +1,157 @@
+# Cursor Context: Dominik Kisiel — Oficjalna Strona Artystyczna (PL/EN) + Studio CMS
+
+## 🎯 Project Overview
+
+**Goal:** Build a production-ready, high-craft, bilingual (**PL / EN**) artist website, printable technical rider (`/rider`), and full **Studio CMS Admin Panel (`/admin`)** for **Dominik Kisiel** — Polish jazz pianist, improviser, composer, Fryderyk Award laureate, and lecturer/PhD researcher at the Academy of Music in Gdańsk.
+
+The project merges:
+- **Visual identity & warm earthy craft** taken **1:1 from the `Trzy Wiatry` palette** (`#F4EFE8`, `#FFFFFF`, `#010101`, `#9C644E`, `#D39058`, `#AAA9A5`) with quiet European jazz / ECM editorial restraint.
+- **Full WordPress-free artist management (`/admin` + PWA)** so Dominik can manage Hero, Projects, Concerts, Discography, Philosophy/Newsletter, Press Kit (EPK/Rider), Booking Inbox, and Settings directly from desktop or phone at **0 PLN/month hosting cost** (Vercel + Supabase Free + Resend Free).
+- **Dual-Mode Storage Adapter:** Works immediately with zero configuration (`npm run dev` → local JSON/memory store + demo login) AND switches seamlessly to full **Supabase (PostgreSQL + RLS + Auth + Storage)** when `.env.local` keys are configured.
+
+---
+
+## 🎨 Official Design System (Trzy Wiatry Palette — Non-Negotiable)
+
+### Exact Color Tokens (`app/globals.css`)
+- **Papier / Krem (Primary Page Surface):** `#F4EFE8` (`--papier`, `--krem`)
+- **Biały (Sticky Nav, CMS Sidebar, Elevated Cards, Inputs):** `#FFFFFF` (`--bialy`, `--nav`)
+- **Czarny (Deep Ink Text + Contrast Sections: Listening Section & Footer):** `#010101` (`--czarny`)
+- **Czerwony / Terracotta Clay (Primary Accent, CTA, Active Tabs, "NOWE" Badges, Scrollbar):** `#9C644E` (`--czerwony`, hover `#83513D`)
+- **Ceglany / Warm Ochre (Secondary Accent, Hover, `::selection`, Dark-Section Highlights):** `#D39058` (`--ceglany`)
+- **Szary / Muted Stone (Borders, Hairlines, Subtle Icons):** `#AAA9A5` (`--szary`)
+- **WCAG AA Contrast Helpers (derived strictly from the palette):**
+  - Muted text on light paper/white: `#57534D` (`--tekst-pomocniczy`)
+  - Muted text on dark `#010101`: `#B8B4AC` (`--tekst-ciemne-muted`)
+  - Warm card tint: `#FAF7F2` (`--powierzchnia-ciepla`)
+  - Editorial hairline borders: `rgba(1, 1, 1, 0.11)` (light) / `rgba(244, 239, 232, 0.16)` (dark)
+  - Status colors: success `#4D7358`, warning/draft `#B57234`, destructive `#A63D3D`.
+
+### Typography (`next/font/google`, ALWAYS with `subsets: ["latin", "latin-ext"]`)
+- **Display & Headings (`--font-serif`):** `Cormorant Garamond` (`400, 500, 600`, normal + italic)
+- **Body & UI (`--font-sans`):** `Geist` (or `Inter`)
+- **Labels, Dates, Catalog Years, Technical Rider (`--font-mono`):** `Space Mono` (`400, 700`, `letter-spacing: 0.06em`)
+
+### Mobile & CSS Hygiene (Learned from `trzywiatry.pl`)
+- **NEVER** set `overflow-x: hidden` on `html` or `body` (breaks `position: fixed/sticky` in Android/Messenger WebViews). Apply `overflow-x: clip` only on `.site-frame`.
+- Set `scroll-padding-top` on `html` matching sticky header height so hash anchors never hide section titles.
+- Zero horizontal overflow at `360px–390px` viewport on BOTH `/` and `/admin`.
+- Respect `prefers-reduced-motion`; NEVER hide whole sections behind fragile `opacity: 0` scroll triggers.
+- ZERO generic AI gradients, neon purple, music-note clip-art, or intrusive newsletter pop-ups.
+
+---
+
+## ✅ 100% Verified Facts About Dominik Kisiel (NEVER Hallucinate!)
+
+### Biography & Identity
+- **Name:** Dominik Kisiel
+- **Born:** **1994 in Lublin, Poland** (NEVER write "born in Gdańsk" — he was born in Lublin and lives/works in Gdańsk!).
+- **Base:** Gdańsk, Poland (Tricity).
+- **Education & Academia:** Graduate of the **Stanisław Moniuszko Academy of Music in Gdańsk** (jazz piano class of Prof. Włodzimierz Nahorny and Dr. Hab. Sławomir Jaskułke); lecturer in the Department of Jazz and Stage Music and PhD candidate at the Doctoral School of the Academy of Music in Gdańsk.
+- **Artistic Focus:** Acoustic grand piano exploration, subtle string preparation, natural harmonic resonance, improvisation as mindfulness, sound therapy, and space (*"Pianist Improviser / Seeker of Vibration"*). Inspired by quantum physics, geometry, and cosmology (*Delta Scuti*).
+- **Educational Initiatives:** Creator of **PIANOWORKS** and *Jazzowe Koncerty Improwizowane*; leads improvisation workshops, lectures, and masterclasses. Album *Live in Kalisz, Pieśni – vol. II* forms the artistic component of his doctoral dissertation.
+
+### Verified External Links (EXACT URLs — Never Use Generic Homepages)
+- **Bandcamp:** `https://dominikkisiel.bandcamp.com`
+- **Spotify:** `https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ`
+- **Spotify Embed:** `https://open.spotify.com/embed/artist/0z9KFAGvboZjTA1Li0OYuJ?utm_source=generator&theme=0`
+- **YouTube:** `https://www.youtube.com/@DominikKisielPiano`
+- **Instagram:** `https://www.instagram.com/dominik.kisiel.piano/`
+- **Facebook:** `https://www.facebook.com/dominikkisielpiano/`
+- **Patronite:** `https://patronite.pl/dominikkisiel`
+
+### Verified Awards & Scholarships
+- **Fryderyk Award Laureate** (with *Szymon Zawodny Quintet* for *Zero Waste*).
+- **Fryderyk 2019 Nominee** (*Jazz Phonographic Debut of the Year* for *Exploration* — *Dominik Kisiel Exploration Quartet*).
+- **Aniołek Jazzowy 2018 & 1st Prize** — *LOTOS Jazz Festival — 20th Bielska Zadymka Jazzowa*.
+- **Grand Prix (1st Prize)** — *20th National Review of Young Jazz & Blues Bands*, Gdyński Sax Club.
+- **1st Prize ("New Hope of Jazz")** — *NOVUM Jazz Festival 2018*, Łomża.
+- **International Laureate** — *3rd World's Best Musician Competition*.
+- **Scholarships:** Minister of Culture and National Heritage (MKiDN), Marshal of the Pomeranian Voivodeship, President of the City of Gdańsk (Fundusz Twórczy Miasta Gdańska).
+
+### Verified Projects (4 Default CMS Entries)
+1. **Solo Piano** — *Live in Kalisz, Pieśni vol. II (2026)* · *Pieśni / Hymns (2024)* · *STOP (2021)*.
+2. **Dominik Kisiel Quartet** — *Pulse of Awareness* (*Vibrant Records*): **Dominik Kisiel** (piano, percussion, voice), **Liubou Tsudzila** (bass clarinet, baroque flute), **Jakub Klemensiewicz** (soprano & tenor saxophones), **Michał Bąk** (double bass). Earlier *Exploration Quartet*: Michał Jan Ciesielski, Piotr Szajrych, Antoni Wojnar / Adam Golicki.
+3. **Duety kameralne / Chamber Duos** — Dominik Bukowski (*Delta Scuti*), Krzysztof Pawłocki (*Late Summer*), Jakub Klemensiewicz (*Cassubia*).
+4. **Współprace / Collaborations** — *Szymon Zawodny Quintet* (*Zero Waste* — Fryderyk), *Húrra* (*In Search of Waves*), *Magda Kuraś Quintet* (*Tryptyk Biłgorajski*), *Adam Skorczewski Quintet* (*Stream of Consciousness*).
+
+### Verified Discography (12 Default CMS Entries)
+- **Autorskie (`autorskie`):**
+  1. *Live in Kalisz, Pieśni – vol. II (Pieśni Mocy)* (2026, Vibrant Records, Solo Piano — Featured in Hero)
+  2. *Pulse of Awareness* (Vibrant Records, Dominik Kisiel Quartet)
+  3. *Pieśni (vol. I – Pieśni Czasu / Hymns)* (2024, Vibrant Records, Solo Piano)
+  4. *STOP* (2021, Alpaka Records, Solo Piano)
+  5. *Exploration* (2018, Alpaka Records, Dominik Kisiel Exploration Quartet — Fryderyk 2019 Nominee)
+  6. *Live at Radio Katowice* (2018, Polskie Radio Katowice, Dominik Kisiel Exploration Quartet)
+- **Duety i współprace (`wspolprace`):**
+  7. *Zero Waste* (Szymon Zawodny Quintet — Fryderyk Award)
+  8. *Delta Scuti* (2021, Dominik Bukowski & Dominik Kisiel)
+  9. *Late Summer* (Dominik Kisiel & Krzysztof Pawłocki)
+  10. *In Search of Waves* (2022, Húrra)
+  11. *Cassubia – Live At Sfinks 700* (2018, Jakub Klemensiewicz & Dominik Kisiel)
+  12. *Tryptyk Biłgorajski* (Magda Kuraś Quintet)
+
+### Strict Anti-Fake Rules (Concerts, Press, Audio, Images)
+- **Concerts:** NEVER invent fake upcoming concert dates! Default `upcoming` list is empty (displaying an elegant "Sezon 2027 w przygotowaniu / Season 2027 in preparation" card with booking & newsletter CTA). `archive` holds verified real highlights (starting with **22.11.2025, Kalisz CKiS — Inauguration of 52nd International Jazz Pianists Festival**).
+- **Press Quotes:** NEVER fabricate quotes attributed to *Jazz Forum* or *JazzPRESS*! List verified real media appearances (*JazzPRESS* interview "Dominik Kisiel: Uzdrawianie i jedność", *RadioJAZZ.FM* "JazzPRESSjonizm", *Jazz Forum*, *Polskie Radio*) plus an optional CMS field for authorized quotes.
+- **Audio:** NEVER build a fake JS progress bar with no sound! Use the real **Spotify Artist Embed** (`loading="lazy"`) + direct YouTube & Bandcamp links.
+- **Images:** NEVER use random Unsplash portraits of strangers pretending to be Dominik Kisiel, and NEVER use expired `lh3.googleusercontent.com/aida/...` URLs! Use `<EditorialArtwork />` backed by `public/images/` or CMS-uploaded files, falling back to tasteful ECM-style typographic covers in Trzy Wiatry colors when a file hasn't been uploaded yet.
+
+---
+
+## 🛠️ Tech Stack & Architecture
+
+- **Framework:** Next.js (App Router, React Server Components, Route Handlers)
+- **Language:** TypeScript (`strict: true`)
+- **Styling:** Tailwind CSS v4 + CSS variables (`app/globals.css`)
+- **UI & Motion:** `lucide-react`, `framer-motion`
+- **Validation:** `zod`
+- **Database / Auth / Storage:** `@supabase/supabase-js`, `@supabase/ssr`
+- **Email:** Resend API (`RESEND_API_KEY`) with honest demo fallback (copy brief + `mailto:`)
+- **PWA:** `app/manifest.ts` for mobile home-screen access to site and `/admin`
+
+### Dual-Mode CMS Repository (`src/lib/cms/repository.ts`)
+- **When Supabase env vars exist:** All reads/writes go to Supabase PostgreSQL + Storage bucket `media`, protected by Supabase Auth & RLS. Every CMS mutation calls `revalidatePath("/")` and `revalidatePath("/rider")`.
+- **When Supabase env vars are missing (Local / Demo Mode):** Persists cleanly to `.local-cms-data/cms-store.json` (with automatic in-memory fallback on read-only serverless filesystems) and supports local image upload + explicit demo login on `/admin/logowanie`. Every CMS edit and contact form submission works live end-to-end!
+
+---
+
+## 🗄️ Supabase Database Schema Reference (`supabase/schema.sql`)
+
+Include full SQL in `supabase/schema.sql` and real seed data in `supabase/seed.sql` for:
+- `site_settings` (singleton row: hero PL/EN, featured release, portrait URL & caption, philosophy/education PL/EN, Patronite card, EPK short/long bio PL/EN, rider items PL/EN, awards, media mentions, authorized quotes, links, SEO PL/EN, `updated_at`)
+- `projects` (`id`, `tag`, `title_pl`, `title_en`, `subtitle`, `lineup`, `description_pl`, `description_en`, `sort_order`, `is_visible`)
+- `concerts` (`id`, `event_date`, `event_time`, `city`, `venue`, `project_name`, `details_pl`, `details_en`, `ticket_url`, `kind` `'upcoming'|'archive'`, `status` `'published'|'draft'`, `sort_order`)
+- `albums` (`id`, `title`, `year`, `label`, `category` `'autorskie'|'wspolprace'`, `ensemble`, `description_pl`, `description_en`, `cover_url`, `bandcamp_url`, `spotify_url`, `is_featured_hero`, `sort_order`)
+- `inquiries` (`id`, `created_at`, `intent` `'booking'|'workshops'|'media'|'collaboration'`, `sender_name`, `sender_email`, `project_name`, `city_date`, `message`, `status` `'new'|'in_progress'|'closed'`, `private_note`)
+- `newsletter_subscribers` (`id`, `created_at`, `email` unique, `lang`, `source`)
+- **RLS Policies:** Public `SELECT` on published content; public `INSERT` on `inquiries` and `newsletter_subscribers`; full `ALL` exclusively for authenticated admin users. Storage bucket `media` with public read and authenticated write.
+
+---
+
+## 📐 Complete Route Map
+
+### Public Routes
+- `/` — Full bilingual artist website (Sticky Nav + Mobile Drawer, Hero + Featured Release, 4 Concert Projects, Dark Listening Section with real Spotify Embed + YT/Bandcamp, Concerts [Upcoming + Archive], Discography [12 albums + filter + detail modal], Philosophy/PhD/Workshops + Patronite + Newsletter, EPK [Copy Bio PL/EN, Rider → `/rider`, Awards & Press, HD Photos], Contact/Booking Form → writes directly to `/admin/zapytania`, Dark Footer)
+- `/rider` — Clean printable Technical & Piano Rider + Press Sheet (`@media print`, PL/EN, driven by CMS data)
+- `/polityka-prywatnosci` — Clean privacy policy (PL/EN)
+
+### Admin CMS Routes (`/admin`, styled in Trzy Wiatry palette)
+- `/admin/logowanie` — Login screen (Supabase Auth + clear demo mode entry when unconfigured)
+- `/admin` — Dashboard metrics (live counts) + Hero, Featured Release & Portrait 3:4 uploader
+- `/admin/projekty` — Concert Projects CRUD (visibility, ordering, PL/EN edit modal)
+- `/admin/koncerty` — Concerts Calendar CRUD (Upcoming / Archive / Drafts + stages strip editor)
+- `/admin/dyskografia` — Discography CRUD (categories, cover upload, featured-in-hero toggle)
+- `/admin/filozofia` — Philosophy, PhD, Workshops, Patronite editor + Newsletter subscribers list with CSV export
+- `/admin/epk` — Short/Long Bio PL/EN (with live character counter), Rider checklist editor (drives `/rider`), Rider PDF & Press Photos upload, Awards/Press/Quotes manager
+- `/admin/zapytania` — Real Booking & Workshops Inbox (live unread badge in sidebar, status filters, private notes, `mailto:` quick reply, delete)
+- `/admin/ustawienia` — Booking email, 6 social/music links, Spotify Embed URL, SEO metadata PL/EN, environment status
+
+---
+
+## 🛡️ Engineering & Quality Standards
+
+- Always validate API payloads with `zod` and return structured JSON errors.
+- Never leak `SUPABASE_SERVICE_ROLE_KEY` or `RESEND_API_KEY` to client bundles.
+- Every interactive control must be keyboard-accessible with clear focus states (`#9C644E` / `#D39058`).
+- Before finishing any phase, run `npx tsc --noEmit` and `npm run build` and verify zero errors.

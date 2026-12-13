@@ -1,0 +1,37 @@
+---
+description: Trzy Wiatry color palette, typography, CSS mobile hygiene, and strict factual integrity for Dominik Kisiel
+alwaysApply: true
+---
+
+# Visual Identity & Factual Integrity Guardrails (Dominik Kisiel)
+
+## 1. Exact Color Palette (from Trzy Wiatry — NEVER revert to dark-only/purple/gold-only mocks)
+- Primary page background (public & CMS workspace): `#F4EFE8` (`--papier` / `--krem`)
+- Sticky navigation, CMS sidebar, primary cards & inputs: `#FFFFFF` (`--bialy` / `--nav`)
+- Primary ink text & dark contrast sections (Listening section, Footer): `#010101` (`--czarny`)
+- Primary accent (CTAs, active tabs/filters, unread badges, scrollbar): `#9C644E` (`--czerwony`, hover `#83513D`)
+- Secondary accent (hover highlights, `::selection`, dark-section accents): `#D39058` (`--ceglany`)
+- Muted stone hairlines/borders: `#AAA9A5` (`--szary`)
+- Muted body text for WCAG AA contrast: `#57534D` on light, `#B8B4AC` on `#010101`.
+
+## 2. Typography & Mobile CSS Rules
+- Load Google Fonts via `next/font/google` with `subsets: ["latin", "latin-ext"]`: `Cormorant Garamond` (headings), `Geist` or `Inter` (body/UI), `Space Mono` (labels/dates/rider).
+- NEVER apply `overflow-x: hidden` to `html` or `body`. Use `overflow-x: clip` on `.site-frame`.
+- Always keep `scroll-padding-top` on `html` matching sticky header height.
+- Zero horizontal scroll on `360px–390px` screens on both `/` and `/admin`.
+
+## 3. Factual Integrity (ZERO Fabrications)
+- Dominik Kisiel was born in **1994 in Lublin** (NOT Gdańsk) and lives/works in **Gdańsk**.
+- Use ONLY verified official URLs:
+  - Bandcamp: `https://dominikkisiel.bandcamp.com`
+  - Spotify: `https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ`
+  - Spotify Embed: `https://open.spotify.com/embed/artist/0z9KFAGvboZjTA1Li0OYuJ?utm_source=generator&theme=0`
+  - YouTube: `https://www.youtube.com/@DominikKisielPiano`
+  - Instagram: `https://www.instagram.com/dominik.kisiel.piano/`
+  - Facebook: `https://www.facebook.com/dominikkisielpiano/`
+  - Patronite: `https://patronite.pl/dominikkisiel`
+- NEVER invent fake future concert dates, NEVER fabricate quotes attributed to Jazz Forum or JazzPRESS, NEVER use random Unsplash portraits of strangers as Dominik Kisiel, and NEVER use fake JS audio players without real sound.
+- **REAL ASSETS ALREADY EXIST in `public/images/`** (see `docs/04_MEDIA_I_LINKI_ZWERYFIKOWANE.md`) — USE THEM DIRECTLY:
+  - Hero portrait: `/images/dominik-hero.jpg` (frame gently as `aspect-[4/4]` or `aspect-[4/5]` so hands over piano strings aren't cropped!)
+  - Real album covers: `/images/albums/live-in-kalisz-vol-2.jpg`, `/images/albums/pulse-of-awareness.jpg`, `/images/albums/piesni-hymns.jpg`, `/images/albums/late-summer.jpg`, `/images/albums/stop.jpg`, `/images/albums/exploration.jpg` + exact Bandcamp album URLs and `album_id` embeds!
+- For any remaining albums without a local file yet, render `<EditorialArtwork />` (tasteful ECM-style typographic cover in Trzy Wiatry colors).

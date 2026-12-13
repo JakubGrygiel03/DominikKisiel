@@ -1,0 +1,145 @@
+"use client";
+
+import { useState } from "react";
+import { ExternalLink } from "lucide-react";
+import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
+import type { SiteSettings } from "@/lib/cms/types";
+
+type EducationSectionProps = {
+  settings: SiteSettings;
+};
+
+export function EducationSection({ settings }: EducationSectionProps) {
+  const { lang, t } = useLanguage();
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "success" | "exists" | "error">("idle");
+  const [submitting, setSubmitting] = useState(false);
+
+  const heading = pickLocalized(
+    lang,
+    settings.philosophy_heading_pl,
+    settings.philosophy_heading_en,
+  );
+  const p1 = pickLocalized(lang, settings.philosophy_p1_pl, settings.philosophy_p1_en);
+  const p2 = pickLocalized(lang, settings.philosophy_p2_pl, settings.philosophy_p2_en);
+  const patroniteTitle = pickLocalized(
+    lang,
+    settings.patronite_title_pl,
+    settings.patronite_title_en,
+  );
+  const patroniteDesc = pickLocalized(
+    lang,
+    settings.patronite_description_pl,
+    settings.patronite_description_en,
+  );
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSubmitting(true);
+    setStatus("idle");
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, lang, source: "website-education" }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatus("error");
+        return;
+      }
+      if (data.exists) {
+        setStatus("exists");
+      } else {
+        setStatus("success");
+        setEmail("");
+      }
+    } catch {
+      setStatus("error");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <section id="edukacja" className="border-b border-[var(--obramowanie)] bg-[var(--powierzchnia-ciepla)]">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="font-serif text-3xl font-medium sm:text-4xl">{heading}</h2>
+            <div className="mt-6 space-y-4 text-sm leading-relaxed text-[var(--tekst-pomocniczy)] sm:text-base">
+              <p>{p1}</p>
+              <p>{p2}</p>
+            </div>
+            <a
+              href="#kontakt"
+              className="focus-ring mt-8 inline-flex font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--czerwony)] hover:underline"
+            >
+              {t.education.workshopsCta}
+            </a>
+          </div>
+
+          <div className="space-y-6">
+            <article className="rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)] p-5 sm:p-6">
+              <h3 className="font-serif text-xl">{patroniteTitle}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
+                {patroniteDesc}
+              </p>
+              <a
+                href={settings.patronite_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-ring mt-5 inline-flex items-center gap-2 rounded-sm bg-[var(--czerwony)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-white hover:bg-[var(--czerwony-hover)]"
+              >
+                {t.education.patroniteCta}
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+              </a>
+            </article>
+
+            <article className="rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)] p-5 sm:p-6">
+              <h3 className="font-serif text-xl">{t.education.newsletterTitle}</h3>
+              <p className="mt-2 text-sm text-[var(--tekst-pomocniczy)]">{t.education.newsletterBody}</p>
+              <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3 sm:flex-row">
+                <label className="sr-only" htmlFor="newsletter-email">
+                  E-mail
+                </label>
+                <input
+                  id="newsletter-email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder={t.education.newsletterPlaceholder}
+                  className="focus-ring min-w-0 flex-1 rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)] px-3 py-2.5 text-sm"
+                />
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="focus-ring rounded-sm bg-[var(--czarny)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-white hover:opacity-90 disabled:opacity-60"
+                >
+                  {t.education.newsletterSubmit}
+                </button>
+              </form>
+              {status === "success" ? (
+                <p className="mt-3 text-sm text-[var(--sukces)]" role="status">
+                  {t.education.newsletterSuccess}
+                </p>
+              ) : null}
+              {status === "exists" ? (
+                <p className="mt-3 text-sm text-[var(--ostrzezenie)]" role="status">
+                  {t.education.newsletterExists}
+                </p>
+              ) : null}
+              {status === "error" ? (
+                <p className="mt-3 text-sm text-[var(--blad)]" role="status">
+                  {lang === "pl" ? "Nie udało się zapisać. Spróbuj ponownie." : "Could not subscribe. Try again."}
+                </p>
+              ) : null}
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

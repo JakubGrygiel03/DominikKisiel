@@ -1,0 +1,88 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+
+type Aspect = "portrait" | "square" | "hero";
+
+type EditorialArtworkProps = {
+  src?: string | null;
+  title: string;
+  subtitle?: string;
+  year?: string;
+  label?: string;
+  alt?: string;
+  aspect?: Aspect;
+  className?: string;
+  priority?: boolean;
+};
+
+const aspectClass: Record<Aspect, string> = {
+  portrait: "aspect-[3/4]",
+  square: "aspect-square",
+  hero: "aspect-[4/5] sm:aspect-[4/4]",
+};
+
+export function EditorialArtwork({
+  src,
+  title,
+  subtitle,
+  year,
+  label,
+  alt,
+  aspect = "square",
+  className = "",
+  priority = false,
+}: EditorialArtworkProps) {
+  const [failed, setFailed] = useState(false);
+  const showImage = Boolean(src) && !failed;
+
+  return (
+    <div
+      className={`relative overflow-hidden border border-[var(--obramowanie)] bg-[var(--powierzchnia-ciepla)] ${aspectClass[aspect]} ${className}`}
+    >
+      {showImage ? (
+        <Image
+          src={src!}
+          alt={alt || title}
+          fill
+          className="object-cover object-center"
+          sizes="(max-width: 768px) 100vw, 40vw"
+          priority={priority}
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
+          <div className="pointer-events-none absolute inset-0 opacity-40" aria-hidden>
+            <svg className="h-full w-full" viewBox="0 0 200 200" preserveAspectRatio="none">
+              <line x1="24" y1="20" x2="24" y2="180" stroke="#9C644E" strokeWidth="0.6" />
+              <line x1="48" y1="20" x2="48" y2="180" stroke="#AAA9A5" strokeWidth="0.5" />
+              <line x1="72" y1="20" x2="72" y2="180" stroke="#9C644E" strokeWidth="0.6" />
+              <line x1="96" y1="20" x2="96" y2="180" stroke="#AAA9A5" strokeWidth="0.5" />
+              <line x1="120" y1="20" x2="120" y2="180" stroke="#D39058" strokeWidth="0.6" />
+              <line x1="144" y1="20" x2="144" y2="180" stroke="#AAA9A5" strokeWidth="0.5" />
+              <line x1="168" y1="20" x2="168" y2="180" stroke="#9C644E" strokeWidth="0.6" />
+              <circle cx="100" cy="100" r="36" fill="none" stroke="#D39058" strokeWidth="0.5" opacity="0.5" />
+            </svg>
+          </div>
+          <div className="relative z-10">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--czerwony)]">
+              {label || year || "Dominik Kisiel"}
+            </p>
+          </div>
+          <div className="relative z-10 space-y-1">
+            <h3 className="font-serif text-xl leading-tight text-[var(--czarny)] sm:text-2xl">
+              {title}
+            </h3>
+            {subtitle ? (
+              <p className="text-sm text-[var(--tekst-pomocniczy)]">{subtitle}</p>
+            ) : null}
+            {year ? (
+              <p className="font-mono text-[11px] text-[var(--tekst-pomocniczy)]">{year}</p>
+            ) : null}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

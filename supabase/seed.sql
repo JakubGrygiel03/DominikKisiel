@@ -1,0 +1,84 @@
+-- Dominik Kisiel — seed data (run after schema.sql)
+-- Mirrors src/data/default-content.ts
+
+insert into public.site_settings (
+  id,
+  hero_eyebrow_pl, hero_eyebrow_en,
+  hero_title_pl, hero_title_en,
+  hero_subtitle_pl, hero_subtitle_en,
+  featured_release_label_pl, featured_release_label_en, featured_release_visible,
+  portrait_url, portrait_caption_pl, portrait_caption_en, portrait_year,
+  philosophy_heading_pl, philosophy_heading_en,
+  philosophy_p1_pl, philosophy_p1_en,
+  philosophy_p2_pl, philosophy_p2_en,
+  patronite_title_pl, patronite_title_en,
+  patronite_description_pl, patronite_description_en, patronite_url,
+  bio_short_pl, bio_short_en, bio_long_pl, bio_long_en,
+  stages_strip_pl, stages_strip_en,
+  booking_email, city_country_pl, city_country_en,
+  bandcamp_url, spotify_url, spotify_embed_url, youtube_url, instagram_url, facebook_url,
+  seo_title_pl, seo_title_en, seo_description_pl, seo_description_en,
+  rider_items, awards, media_mentions, press_quotes
+) values (
+  1,
+  'Pianista · Improwizator · Gdańsk', 'Pianist · Improviser · Gdańsk',
+  'Dominik Kisiel', 'Dominik Kisiel',
+  'Pianist Improviser / Seeker of Vibration. Improwizacja jako uważność, terapia dźwiękiem i relacja z przestrzenią.',
+  'Pianist Improviser / Seeker of Vibration. Improvisation as mindfulness, sound therapy and a relationship with space.',
+  'Premiera', 'Featured release', true,
+  '/images/dominik-hero.jpg',
+  'Przy otwartym fortepianie — preparacja i rezonans',
+  'At the open grand piano — preparation and resonance',
+  '2025',
+  'Filozofia, doktorat i warsztaty', 'Philosophy, doctorate and workshops',
+  'Urodzony w 1994 roku w Lublinie, Dominik Kisiel mieszka, tworzy i wykłada w Gdańsku. Absolwent Akademii Muzycznej im. Stanisława Moniuszki w Gdańsku.',
+  'Born in 1994 in Lublin, Dominik Kisiel lives, creates and teaches in Gdańsk. Graduate of the Stanisław Moniuszko Academy of Music in Gdańsk.',
+  'Eksploruje akustyczne możliwości fortepianu. Inicjator PIANOWORKS; prowadzi warsztaty improwizacji.',
+  'He explores the acoustic grand piano. Creator of PIANOWORKS; leads improvisation workshops.',
+  'Mecenat niezależny', 'Independent patronage',
+  'Wesprzyj niezależną twórczość na Patronite.',
+  'Support independent work on Patronite.',
+  'https://patronite.pl/dominikkisiel',
+  'Dominik Kisiel (ur. 1994, Lublin) — pianista jazzowy, improwizator, kompozytor i wykładowca Akademii Muzycznej w Gdańsku. Laureat Nagrody Fryderyk.',
+  'Dominik Kisiel (b. 1994, Lublin) — jazz pianist, improviser, composer and lecturer at the Academy of Music in Gdańsk. Fryderyk Award laureate.',
+  'Dominik Kisiel urodził się w 1994 roku w Lublinie; od lat mieszka, tworzy i wykłada w Gdańsku.',
+  'Dominik Kisiel was born in 1994 in Lublin and has long lived, created and taught in Gdańsk.',
+  'Kalisz CKiS · Akademia Muzyczna w Gdańsku · Bielska Zadymka Jazzowa · Jazz nad Odrą · Polskie Radio Katowice · NOVUM Jazz Festival',
+  'Kalisz CKiS · Academy of Music in Gdańsk · Bielska Zadymka Jazzowa · Jazz on the Odra · Polish Radio Katowice · NOVUM Jazz Festival',
+  'kontakt@dominikkisiel.pl', 'Gdańsk, Polska', 'Gdańsk, Poland',
+  'https://dominikkisiel.bandcamp.com',
+  'https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ',
+  'https://open.spotify.com/embed/artist/0z9KFAGvboZjTA1Li0OYuJ?utm_source=generator&theme=0',
+  'https://www.youtube.com/@DominikKisielPiano',
+  'https://www.instagram.com/dominik.kisiel.piano/',
+  'https://www.facebook.com/dominikkisielpiano/',
+  'Dominik Kisiel — Pianista · Improwizator · Gdańsk',
+  'Dominik Kisiel — Pianist · Improviser · Gdańsk',
+  'Oficjalna strona Dominika Kisiela — koncerty, dyskografia, EPK i booking.',
+  'Official website of Dominik Kisiel — concerts, discography, EPK and booking.',
+  '[{"id":"r1","text_pl":"Fortepian koncertowy (preferowany Steinway / Yamaha C7), nastrojony przed próbą i koncertem.","text_en":"Concert grand piano (preferred Steinway / Yamaha C7), tuned before soundcheck and concert.","sort_order":1}]'::jsonb,
+  '[{"id":"a1","text_pl":"Laureat Nagrody Fryderyk — Szymon Zawodny Quintet, Zero Waste","text_en":"Fryderyk Award laureate — Szymon Zawodny Quintet, Zero Waste"}]'::jsonb,
+  '[{"id":"m1","outlet":"JazzPRESS","title_pl":"Wywiad: Dominik Kisiel — Uzdrawianie i jedność","title_en":"Interview: Dominik Kisiel — Healing and unity","url":""}]'::jsonb,
+  '[]'::jsonb
+)
+on conflict (id) do update set updated_at = now();
+
+insert into public.projects (id, tag, title_pl, title_en, subtitle, lineup, description_pl, description_en, sort_order, is_visible) values
+('p-solo', 'SOLO', 'Solo Piano', 'Solo Piano', 'Live in Kalisz, Pieśni vol. II (2026) · Pieśni / Hymns (2024) · STOP (2021)', 'Dominik Kisiel — fortepian', 'Recitale solowe na fortepian akustyczny.', 'Solo recitals on acoustic grand piano.', 1, true),
+('p-quartet', 'QUARTET', 'Dominik Kisiel Quartet', 'Dominik Kisiel Quartet', 'Pulse of Awareness · Exploration', 'Dominik Kisiel, Liubou Tsudzila, Jakub Klemensiewicz, Michał Bąk', 'Aktualny skład kameralny.', 'Current chamber lineup.', 2, true),
+('p-duo', 'DUO', 'Duety kameralne', 'Chamber Duos', 'Delta Scuti · Late Summer · Cassubia', 'Bukowski · Pawłocki · Klemensiewicz', 'Kameralne duety.', 'Chamber duos.', 3, true),
+('p-collab', 'COLLABORATIONS', 'Współprace', 'Collaborations', 'Zero Waste · Húrra · Magda Kuraś Quintet', 'Szymon Zawodny Quintet · Húrra · Magda Kuraś Quintet', 'Współprace zespołowe.', 'Ensemble collaborations.', 4, true)
+on conflict (id) do nothing;
+
+insert into public.concerts (id, event_date, city, venue, project_name, details_pl, details_en, kind, status, sort_order) values
+('c-kalisz-2025', '2025-11-22', 'Kalisz', 'Centrum Kultury i Sztuki', 'Solo Piano', 'Inauguracja 52. MFPJ — Live in Kalisz, Pieśni vol. II', 'Inauguration of the 52nd International Jazz Pianists Festival', 'archive', 'published', 1)
+on conflict (id) do nothing;
+
+insert into public.albums (id, title, year, label, category, ensemble, description_pl, description_en, cover_url, bandcamp_url, bandcamp_album_id, spotify_url, is_featured_hero, sort_order) values
+('al-kalisz', 'Live in Kalisz, Pieśni – vol. II (Pieśni Mocy)', '2026', 'Vibrant Records', 'autorskie', 'Solo Piano', 'Premiera Hero. Część artystyczna doktoratu.', 'Featured in Hero. Artistic PhD component.', '/images/albums/live-in-kalisz-vol-2.jpg', 'https://dominikkisiel.bandcamp.com/album/live-in-kalisz-pie-ni-vol-ii', '1949714841', 'https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ', true, 1),
+('al-pulse', 'Pulse of Awareness', '', 'Vibrant Records', 'autorskie', 'Dominik Kisiel Quartet', 'Quartet.', 'Quartet.', '/images/albums/pulse-of-awareness.jpg', 'https://dominikkisiel.bandcamp.com/album/pulse-of-awareness', '2375724079', '', false, 2),
+('al-piesni', 'Pieśni (vol. I – Pieśni Czasu / Hymns)', '2024', 'Vibrant Records', 'autorskie', 'Solo Piano', 'Solo.', 'Solo.', '/images/albums/piesni-hymns.jpg', 'https://dominikkisiel.bandcamp.com/album/pie-ni-hymns', '1072816658', '', false, 3),
+('al-stop', 'STOP', '2021', 'Alpaka Records', 'autorskie', 'Solo Piano', 'Solo.', 'Solo.', '/images/albums/stop.jpg', 'https://dominikkisiel.bandcamp.com/album/stop', '1348432884', '', false, 4),
+('al-exploration', 'Exploration', '2018', 'Alpaka Records', 'autorskie', 'Dominik Kisiel Exploration Quartet', 'Nominacja Fryderyk 2019.', 'Fryderyk 2019 Nominee.', '/images/albums/exploration.jpg', 'https://dominikkisiel.bandcamp.com/album/exploration-2', '3414421592', '', false, 5),
+('al-late', 'Late Summer', '', '', 'wspolprace', 'Dominik Kisiel & Krzysztof Pawłocki', 'Duo.', 'Duo.', '/images/albums/late-summer.jpg', 'https://dominikkisiel.bandcamp.com/album/late-summer', '2112272732', '', false, 9)
+on conflict (id) do nothing;
