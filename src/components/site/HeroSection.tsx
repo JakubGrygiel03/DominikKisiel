@@ -42,7 +42,7 @@ export function HeroSection({ settings, featuredAlbum }: HeroSectionProps) {
         className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(96,69,40,0.12),transparent_68%)]"
         aria-hidden
       />
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-8 gap-y-3 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto] lg:gap-x-10 lg:py-8">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-8 gap-y-3 px-4 pt-2 pb-6 sm:px-6 sm:pt-6 sm:pb-8 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto] lg:gap-x-10 lg:py-8">
         {/* Left copy — stretches to photo row height, then centers evenly */}
         <div className="order-2 flex flex-col justify-center space-y-5 self-stretch lg:order-1 lg:row-start-1">
           <motion.p className="section-eyebrow" {...item(0.05)}>
