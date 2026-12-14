@@ -35,23 +35,23 @@ export function EpkSection({ settings }: EpkSectionProps) {
 
   return (
     <section id="epk" className="border-b border-[var(--obramowanie)] bg-[var(--papier)]">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <Reveal>
           <p className="section-eyebrow">EPK</p>
           <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-5xl">{t.epk.title}</h2>
-          <div className="hairline mt-8 max-w-md" />
+          <div className="hairline mt-5 max-w-md" />
         </Reveal>
 
-        <div className="mt-8 flex gap-2">
+        <div className="mt-6 flex gap-2">
           {(["short", "long"] as const).map((mode) => (
             <button
               key={mode}
               type="button"
               onClick={() => setBioMode(mode)}
-              className={`focus-ring rounded-sm border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] ${
+              className={`focus-ring rounded-sm border px-3 py-1.5 font-mono text-[12px] font-bold uppercase tracking-[0.08em] ${
                 bioMode === mode
                   ? "border-[var(--czerwony)] bg-[var(--czerwony)] text-white"
-                  : "border-[var(--obramowanie)] bg-[var(--bialy)] text-[var(--tekst-pomocniczy)]"
+                  : "border-[var(--obramowanie)] bg-[var(--bialy)] text-[var(--czarny)]"
               }`}
               aria-pressed={bioMode === mode}
             >
@@ -61,7 +61,7 @@ export function EpkSection({ settings }: EpkSectionProps) {
         </div>
 
         <div className="mt-6 rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)] p-5 sm:p-6">
-          <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
+          <p className="whitespace-pre-line text-base leading-relaxed text-[var(--czarny)]">
             {bio}
           </p>
           <button
@@ -73,7 +73,7 @@ export function EpkSection({ settings }: EpkSectionProps) {
           </button>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <div className="mt-8 grid gap-8 lg:grid-cols-2">
           <div>
             <h3 className="font-serif text-xl">{t.epk.riderTitle}</h3>
             <p className="mt-2 text-sm text-[var(--tekst-pomocniczy)]">
@@ -82,7 +82,7 @@ export function EpkSection({ settings }: EpkSectionProps) {
                 : "Technical piano rider and press sheet for print."}
             </p>
             {settings.rider_items.length > 0 ? (
-              <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--czarny)]/80">
+              <ul className="mt-4 list-disc space-y-1.5 pl-5 text-[0.95rem] leading-relaxed text-[var(--czarny)]">
                 {[...settings.rider_items]
                   .sort((a, b) => a.sort_order - b.sort_order)
                   .slice(0, 4)

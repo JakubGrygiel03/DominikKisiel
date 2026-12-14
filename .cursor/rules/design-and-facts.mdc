@@ -9,12 +9,12 @@ alwaysApply: true
 - Primary page background (public & CMS workspace): `#FAF3E5` (warm cream paper)
 - Sticky navigation, CMS sidebar, elevated cards, inputs & Projects section surface: `#FFFFFF` (crisp white)
 - Elevated warm surface (Philosophy/Education section, hover tints): `#EFE7D9` (warm beige)
-- Primary ink text: `#1E1B13` (deep espresso brown)
-- Secondary muted text (WCAG AA): `#4F453C` (muted taupe-brown)
+- Primary ink text: `#12100C` (deep espresso brown — high contrast on cream)
+- Secondary muted text (WCAG AA): `#2C2620` (readable taupe-brown; avoid soft `#4F453C` which washes out on `#FAF3E5`)
 - Primary accent (CTAs, active tabs/filters, unread badges, scrollbar): `#604528` (walnut brown, hover `#4A341D`)
 - Secondary warm accent (selection, dark-section highlights, subtle lines): `#C8A878` (warm brass / muted ochre) and `#857465` (dim walnut)
 - Hairline borders: `#D8CFC2` (light surface) / `rgba(250, 243, 229, 0.16)` (dark surface)
-- Dark contrast sections (`#odsluch` Listening section & Footer): `#181510` (deep espresso-black) with `#FAF3E5` primary text, `#C7BFAF` muted text, and `#C8A878` highlights.
+- Dark contrast sections (`#odsluch` Listening section & Footer): `#181510` (deep espresso-black) with `#FAF3E5` primary text, `#DDD4C4` muted text, and `#C8A878` highlights.
 - Status colors: success `#4A6B4E`, warning `#B57234`, destructive `#A63D3D`.
 
 ## 2. Typography & Mobile CSS Rules

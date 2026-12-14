@@ -26,25 +26,25 @@ export function ListeningSection({ settings, featuredAlbum }: ListeningSectionPr
       id="odsluch"
       className="border-b border-[var(--obramowanie-ciemne)] bg-[var(--ciemna-sekcja)] text-[var(--papier)]"
     >
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <Reveal>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ceglany)]">
+          <p className="font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--ceglany)]">
             {t.listening.subtitle}
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-medium tracking-[-0.02em] sm:text-4xl lg:text-5xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-[-0.02em] text-[var(--papier)] sm:text-4xl lg:text-5xl">
             {t.listening.title}
           </h2>
           {featuredTitle ? (
-            <p className="mt-4 max-w-2xl text-sm text-[var(--tekst-ciemne-muted)]">
+            <p className="mt-3 max-w-2xl text-base text-[var(--tekst-ciemne-muted)]">
               {lang === "pl" ? "Wyróżnione: " : "Featured: "}
-              <span className="text-[var(--papier)]">{featuredTitle}</span>
+              <span className="font-medium text-[var(--papier)]">{featuredTitle}</span>
             </p>
           ) : null}
         </Reveal>
 
-        <Reveal className="mt-10 grid gap-6 lg:grid-cols-2" delay={0.12}>
+        <Reveal className="mt-8 grid gap-6 lg:grid-cols-2" delay={0.12}>
           <aside>
-            <h3 className="mb-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ceglany)]">
+            <h3 className="mb-3 font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--ceglany)]">
               Spotify
             </h3>
             <div className="overflow-hidden rounded-sm border border-[var(--obramowanie-ciemne)]">
@@ -62,7 +62,7 @@ export function ListeningSection({ settings, featuredAlbum }: ListeningSectionPr
 
           {bandcampId ? (
             <aside>
-              <h3 className="mb-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ceglany)]">
+              <h3 className="mb-3 font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--ceglany)]">
                 Bandcamp
               </h3>
               <div className="overflow-hidden rounded-sm border border-[var(--obramowanie-ciemne)]">
@@ -93,7 +93,7 @@ export function ListeningSection({ settings, featuredAlbum }: ListeningSectionPr
             href={settings.youtube_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="focus-ring inline-flex items-center gap-2 border border-[var(--obramowanie-ciemne)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--papier)] transition-colors hover:border-[var(--ceglany)] hover:text-[var(--ceglany)]"
+            className="focus-ring inline-flex items-center gap-2 border border-[var(--obramowanie-ciemne)] px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--papier)] transition-colors hover:border-[var(--ceglany)] hover:text-[var(--ceglany)]"
           >
             {t.listening.youtube}
             <ExternalLink className="h-3.5 w-3.5" aria-hidden />
@@ -102,7 +102,7 @@ export function ListeningSection({ settings, featuredAlbum }: ListeningSectionPr
             href={featuredAlbum?.bandcamp_url || settings.bandcamp_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="focus-ring inline-flex items-center gap-2 border border-[var(--obramowanie-ciemne)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--papier)] transition-colors hover:border-[var(--ceglany)] hover:text-[var(--ceglany)]"
+            className="focus-ring inline-flex items-center gap-2 border border-[var(--obramowanie-ciemne)] px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--papier)] transition-colors hover:border-[var(--ceglany)] hover:text-[var(--ceglany)]"
           >
             {t.listening.bandcamp}
             <ExternalLink className="h-3.5 w-3.5" aria-hidden />

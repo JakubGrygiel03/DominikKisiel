@@ -166,6 +166,22 @@ export const siteSettingsPatchSchema = z
     seo_title_en: z.string().max(200).optional(),
     seo_description_pl: z.string().max(500).optional(),
     seo_description_en: z.string().max(500).optional(),
+    section_order: z
+      .array(
+        z.enum([
+          "hero",
+          "projekty",
+          "odsluch",
+          "koncerty",
+          "dyskografia",
+          "edukacja",
+          "epk",
+          "kontakt",
+        ]),
+      )
+      .min(1)
+      .max(8)
+      .optional(),
     updated_at: z.string().optional(),
   })
   .passthrough();

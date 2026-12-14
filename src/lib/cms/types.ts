@@ -164,6 +164,8 @@ export type SiteSettings = {
   seo_title_en: string;
   seo_description_pl: string;
   seo_description_en: string;
+  /** Public homepage section order (Nav/Footer stay fixed). */
+  section_order: string[];
   updated_at: string;
 };
 

@@ -25,35 +25,35 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 
   return (
     <section id="projekty" className="border-b border-[var(--obramowanie)] bg-[var(--bialy)]">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <Reveal>
           <p className="section-eyebrow">{lang === "pl" ? "Projekty" : "Projects"}</p>
           <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-5xl">{t.projects.title}</h2>
-          <div className="hairline mt-8 max-w-md" />
+          <div className="hairline mt-5 max-w-md" />
         </Reveal>
 
-        <Stagger className="mt-10 grid gap-5 sm:grid-cols-2" delay={0.1}>
+        <Stagger className="mt-8 grid gap-5 sm:grid-cols-2" delay={0.1}>
           {visible.map((project) => {
             const title = pickLocalized(lang, project.title_pl, project.title_en);
             const description = pickLocalized(lang, project.description_pl, project.description_en);
             return (
               <StaggerItem key={project.id}>
                 <article className="editorial-card flex h-full flex-col bg-[var(--papier)] p-5 sm:p-7">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--czerwony)]">
+                  <span className="font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--czerwony-hover)]">
                     {project.tag}
                   </span>
-                  <h3 className="mt-3 font-serif text-2xl font-medium text-[var(--czarny)] sm:text-[1.7rem]">
+                  <h3 className="mt-3 font-serif text-2xl font-semibold text-[var(--czarny)] sm:text-[1.7rem]">
                     {title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--czarny)]/80">{project.subtitle}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--czarny)]">{project.lineup}</p>
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--czarny)]">{project.subtitle}</p>
+                  <p className="mt-4 text-[0.95rem] leading-relaxed text-[var(--czarny)]">{project.lineup}</p>
+                  <p className="mt-4 flex-1 text-[0.95rem] leading-relaxed text-[var(--tekst-pomocniczy)]">
                     {description}
                   </p>
                   <button
                     type="button"
                     onClick={() => ask(title)}
-                    className="focus-ring mt-6 self-start border-b border-[var(--czerwony)] pb-0.5 text-sm font-medium text-[var(--czerwony)] transition-colors hover:text-[var(--czerwony-hover)] hover:border-[var(--czerwony-hover)]"
+                    className="focus-ring mt-6 self-start border-b border-[var(--czerwony-hover)] pb-0.5 text-sm font-semibold text-[var(--czerwony-hover)] transition-colors hover:text-[var(--czerwony)] hover:border-[var(--czerwony)]"
                   >
                     {t.projects.ask}
                   </button>

@@ -1,0 +1,22 @@
+---
+description: Always commit and push finished work so Vercel stays in sync
+alwaysApply: true
+---
+
+# Ship continuously (non-negotiable)
+
+After finishing a user-requested change (feature, fix, visual tweak), **do not leave it only local**.
+
+## Required end of each completed item
+
+1. `git add` relevant files (never `.env`, secrets, credentials).
+2. Create a commit with a clear message (why > what).
+3. `git push` to `origin` on the current branch so **Vercel** can deploy.
+
+## Rules
+
+- Treat “done” as **on Vercel**, not merely saved in the working tree.
+- If several queued prompts finish in one session: commit+push after each logical item when feasible, or at least once before ending the turn with pending shipable work.
+- Do **not** wait for the user to say “commit” / “push” / “wyślij” — this project opts in to continuous shipping.
+- Still never force-push `main`/`master`, never amend pushed commits, never skip hooks, never update git config.
+- If push fails (auth/network), report it immediately and retry when possible.

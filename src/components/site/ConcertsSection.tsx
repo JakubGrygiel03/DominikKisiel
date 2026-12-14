@@ -60,12 +60,12 @@ export function ConcertsSection({ concerts, settings }: ConcertsSectionProps) {
   const list = tab === "upcoming" ? upcoming : archive;
 
   return (
-    <section id="koncerty" className="border-b border-[var(--obramowanie)] bg-[var(--papier)]">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+    <section id="koncerty" className="border-b border-[var(--obramowanie)] bg-[var(--powierzchnia-ciepla)]">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <Reveal>
           <p className="section-eyebrow">{lang === "pl" ? "Kalendarium" : "Calendar"}</p>
           <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-5xl">{t.concerts.title}</h2>
-          <div className="hairline mt-8 max-w-md" />
+          <div className="hairline mt-5 max-w-md" />
         </Reveal>
 
         <div
@@ -80,7 +80,7 @@ export function ConcertsSection({ concerts, settings }: ConcertsSectionProps) {
               role="tab"
               aria-selected={tab === key}
               onClick={() => setTab(key)}
-              className={`focus-ring -mb-px border-b-2 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
+              className={`focus-ring -mb-px border-b-2 px-4 py-2 font-mono text-[12px] font-bold uppercase tracking-[0.08em] transition-colors ${
                 tab === key
                   ? "border-[var(--czerwony)] text-[var(--czarny)]"
                   : "border-transparent text-[var(--tekst-pomocniczy)] hover:text-[var(--czarny)]"
@@ -170,7 +170,7 @@ export function ConcertsSection({ concerts, settings }: ConcertsSectionProps) {
           ) : null}
         </div>
 
-        <div className="mt-12 border-t border-[var(--obramowanie)] pt-8">
+        <div className="mt-8 border-t border-[var(--obramowanie)] pt-6">
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-pomocniczy)]">
             {t.concerts.stages}
           </p>

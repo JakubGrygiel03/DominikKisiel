@@ -117,15 +117,15 @@ export function ContactSection({ settings }: ContactSectionProps) {
   ].filter((l) => Boolean(l.href));
 
   return (
-    <section id="kontakt" className="bg-[var(--papier)]">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+    <section id="kontakt" className="border-t border-[var(--obramowanie)] bg-[var(--bialy)]">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <Reveal>
           <p className="section-eyebrow">Booking</p>
           <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-5xl">{t.contact.title}</h2>
-          <div className="hairline mt-8 max-w-md" />
+          <div className="hairline mt-5 max-w-md" />
         </Reveal>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
           <div>
             <div className="flex flex-wrap gap-2" role="group" aria-label={t.contact.title}>
               {INTENTS.map((key) => (
@@ -274,7 +274,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
               >
                 {settings.booking_email}
               </a>
-              <p className="mt-4 text-sm text-[var(--czarny)]/75">
+              <p className="mt-4 text-[0.95rem] text-[var(--tekst-pomocniczy)]">
                 {pickCity(lang, settings)}
               </p>
               <ul className="mt-6 space-y-2 border-t border-[var(--obramowanie)] pt-5">
@@ -284,7 +284,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="focus-ring inline-flex text-sm text-[var(--czarny)]/80 underline-offset-4 hover:text-[var(--czerwony)] hover:underline"
+                      className="focus-ring inline-flex text-[0.95rem] font-medium text-[var(--czarny)] underline-offset-4 hover:text-[var(--czerwony)] hover:underline"
                     >
                       {link.label}
                     </a>

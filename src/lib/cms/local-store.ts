@@ -1,7 +1,18 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { defaultContent } from "@/data/default-content";
+import { normalizeSectionOrder } from "@/lib/site/sections";
 import type { CmsStore } from "./types";
+
+function normalizeStore(store: CmsStore): CmsStore {
+  return {
+    ...store,
+    settings: {
+      ...store.settings,
+      section_order: normalizeSectionOrder(store.settings.section_order),
+    },
+  };
+}
 
 const STORE_DIR = path.join(process.cwd(), ".local-cms-data");
 const STORE_FILE = path.join(STORE_DIR, "cms-store.json");
@@ -28,11 +39,11 @@ export async function readLocalStore(): Promise<CmsStore> {
 
   try {
     const raw = await fs.readFile(STORE_FILE, "utf8");
-    const parsed = JSON.parse(raw) as CmsStore;
+    const parsed = normalizeStore(JSON.parse(raw) as CmsStore);
     memoryStore = parsed;
     return cloneStore(parsed);
   } catch {
-    memoryStore = cloneStore(defaultContent);
+    memoryStore = normalizeStore(cloneStore(defaultContent));
     if (!writeDisabled) {
       const ok = await ensureDir();
       if (ok) {

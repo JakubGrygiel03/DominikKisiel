@@ -23,11 +23,11 @@ export function SiteFooter({ settings }: SiteFooterProps) {
 
   return (
     <footer className="border-t border-[var(--obramowanie-ciemne)] bg-[var(--ciemna-sekcja)] text-[var(--papier)]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-3">
-            <p className="font-serif text-2xl">Dominik Kisiel</p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-ciemne-muted)]">
+            <p className="font-serif text-2xl font-semibold text-[var(--papier)]">Dominik Kisiel</p>
+            <p className="font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--tekst-ciemne-muted)]">
               {city}
             </p>
             <a
@@ -39,10 +39,10 @@ export function SiteFooter({ settings }: SiteFooterProps) {
           </div>
 
           <div className="space-y-3">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-ciemne-muted)]">
+            <p className="font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--tekst-ciemne-muted)]">
               {lang === "pl" ? "Linki" : "Links"}
             </p>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2 text-[0.95rem]">
               <li>
                 <Link href="/rider" className="focus-ring text-[var(--tekst-ciemne-muted)] hover:text-[var(--papier)]">
                   {t.footer.rider}
@@ -68,7 +68,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
           </div>
 
           <div className="space-y-3 sm:col-span-2 lg:col-span-1">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-ciemne-muted)]">
+            <p className="font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--tekst-ciemne-muted)]">
               {lang === "pl" ? "Muzyka i social" : "Music & social"}
             </p>
             <ul className="flex flex-wrap gap-x-4 gap-y-2">
@@ -81,7 +81,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="focus-ring inline-flex items-center gap-1 text-sm text-[var(--tekst-ciemne-muted)] hover:text-[var(--ceglany)]"
+                      className="focus-ring inline-flex items-center gap-1 text-[0.95rem] text-[var(--tekst-ciemne-muted)] hover:text-[var(--ceglany)]"
                     >
                       {item.label}
                       <ExternalLink className="h-3.5 w-3.5 opacity-60" aria-hidden />
@@ -95,7 +95,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
                     href={settings.patronite_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="focus-ring inline-flex items-center gap-1 text-sm text-[var(--tekst-ciemne-muted)] hover:text-[var(--ceglany)]"
+                    className="focus-ring inline-flex items-center gap-1 text-[0.95rem] text-[var(--tekst-ciemne-muted)] hover:text-[var(--ceglany)]"
                   >
                     Patronite
                     <ExternalLink className="h-3.5 w-3.5 opacity-60" aria-hidden />
@@ -106,7 +106,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
           </div>
         </div>
 
-        <p className="mt-10 border-t border-[var(--obramowanie-ciemne)] pt-8 font-mono text-[11px] text-[var(--tekst-ciemne-muted)]">
+        <p className="mt-8 border-t border-[var(--obramowanie-ciemne)] pt-6 font-mono text-[12px] text-[var(--tekst-ciemne-muted)]">
           {t.footer.copyright}
         </p>
       </div>

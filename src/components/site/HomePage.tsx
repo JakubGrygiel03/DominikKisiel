@@ -1,6 +1,11 @@
 "use client";
 
+import { Fragment } from "react";
 import type { PublicCmsStore } from "@/lib/cms/types";
+import {
+  normalizeSectionOrder,
+  type HomepageSectionId,
+} from "@/lib/site/sections";
 import { SiteNav } from "./SiteNav";
 import { SiteFooter } from "./SiteFooter";
 import { HeroSection } from "./HeroSection";
@@ -21,18 +26,28 @@ export function HomePage({ store }: HomePageProps) {
     store.albums.find((a) => a.is_featured_hero) ??
     store.albums.slice().sort((a, b) => a.sort_order - b.sort_order)[0];
 
+  const order = normalizeSectionOrder(store.settings.section_order);
+
+  const sections: Record<HomepageSectionId, React.ReactNode> = {
+    hero: <HeroSection settings={store.settings} featuredAlbum={featuredAlbum} />,
+    projekty: <ProjectsSection projects={store.projects} />,
+    odsluch: (
+      <ListeningSection settings={store.settings} featuredAlbum={featuredAlbum} />
+    ),
+    koncerty: <ConcertsSection concerts={store.concerts} settings={store.settings} />,
+    dyskografia: <DiscographySection albums={store.albums} />,
+    edukacja: <EducationSection settings={store.settings} />,
+    epk: <EpkSection settings={store.settings} />,
+    kontakt: <ContactSection settings={store.settings} />,
+  };
+
   return (
     <>
-      <SiteNav />
+      <SiteNav sectionOrder={order} />
       <main>
-        <HeroSection settings={store.settings} featuredAlbum={featuredAlbum} />
-        <ProjectsSection projects={store.projects} />
-        <ListeningSection settings={store.settings} featuredAlbum={featuredAlbum} />
-        <ConcertsSection concerts={store.concerts} settings={store.settings} />
-        <DiscographySection albums={store.albums} />
-        <EducationSection settings={store.settings} />
-        <EpkSection settings={store.settings} />
-        <ContactSection settings={store.settings} />
+        {order.map((id) => (
+          <Fragment key={id}>{sections[id]}</Fragment>
+        ))}
       </main>
       <SiteFooter settings={store.settings} />
     </>

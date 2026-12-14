@@ -2,48 +2,78 @@
 
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { Lang } from "@/lib/i18n/dictionaries";
+import {
+  NAV_SECTION_IDS,
+  normalizeSectionOrder,
+  type HomepageSectionId,
+} from "@/lib/site/sections";
 
-const NAV_LINKS = [
-  { hash: "#projekty", key: "projects" as const },
-  { hash: "#koncerty", key: "concerts" as const },
-  { hash: "#dyskografia", key: "discography" as const },
-  { hash: "#edukacja", key: "education" as const },
-  { hash: "#epk", key: "epk" as const },
-  { hash: "#kontakt", key: "contact" as const },
-];
+type NavSectionId = (typeof NAV_SECTION_IDS)[number];
 
-function LangBtn({
-  code,
+const NAV_META: Record<
+  NavSectionId,
+  { hash: string; key: "projects" | "concerts" | "discography" | "education" | "epk" | "contact" }
+> = {
+  projekty: { hash: "#projekty", key: "projects" },
+  koncerty: { hash: "#koncerty", key: "concerts" },
+  dyskografia: { hash: "#dyskografia", key: "discography" },
+  edukacja: { hash: "#edukacja", key: "education" },
+  epk: { hash: "#epk", key: "epk" },
+  kontakt: { hash: "#kontakt", key: "contact" },
+};
+
+function LangSwitch({
   active,
   onSelect,
 }: {
-  code: Lang;
   active: Lang;
   onSelect: (code: Lang) => void;
 }) {
+  const next = active === "pl" ? "en" : "pl";
+
   return (
     <button
       type="button"
-      onClick={() => onSelect(code)}
-      className={`focus-ring rounded px-2 py-1 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
-        active === code
-          ? "bg-[var(--czerwony)] text-white"
-          : "text-[var(--tekst-pomocniczy)] hover:text-[var(--czarny)]"
-      }`}
-      aria-pressed={active === code}
+      role="switch"
+      aria-checked={active === "en"}
+      aria-label={active === "pl" ? "Switch to English" : "Przełącz na polski"}
+      onClick={() => onSelect(next)}
+      className="focus-ring relative grid grid-cols-2 rounded-sm border border-[var(--obramowanie)] bg-[var(--papier)] p-0.5"
     >
-      {code.toUpperCase()}
+      <span
+        aria-hidden
+        className={`pointer-events-none absolute inset-y-0.5 w-[calc(50%-2px)] rounded-sm bg-[var(--czerwony)] transition-[left] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          active === "en" ? "left-1/2" : "left-0.5"
+        }`}
+      />
+      {(["pl", "en"] as const).map((code) => (
+        <span
+          key={code}
+          className={`relative z-10 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors duration-300 ${
+            active === code ? "text-white" : "text-[var(--tekst-pomocniczy)]"
+          }`}
+        >
+          {code.toUpperCase()}
+        </span>
+      ))}
     </button>
   );
 }
 
-export function SiteNav() {
+export function SiteNav({ sectionOrder }: { sectionOrder?: HomepageSectionId[] }) {
   const { lang, setLang, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const navLinks = useMemo(() => {
+    const order = normalizeSectionOrder(sectionOrder);
+    return order
+      .filter((id): id is NavSectionId => (NAV_SECTION_IDS as readonly string[]).includes(id))
+      .map((id) => NAV_META[id]);
+  }, [sectionOrder]);
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -76,35 +106,33 @@ export function SiteNav() {
           : "border-transparent bg-[var(--bialy)]"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
         <Link href="/#hero" className="focus-ring group min-w-0" onClick={close}>
-          <span className="font-serif text-xl tracking-wide text-[var(--czarny)] transition-colors group-hover:text-[var(--czerwony)] sm:text-2xl">
+          <span className="font-serif text-xl font-semibold tracking-wide text-[var(--czarny)] transition-colors group-hover:text-[var(--czerwony)] sm:text-2xl">
             DOMINIK KISIEL
           </span>
-          <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--tekst-pomocniczy)]">
+          <span className="mt-0.5 block font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--tekst-pomocniczy)]">
             Gdańsk
           </span>
         </Link>
 
         <nav className="hidden items-center gap-5 lg:flex" aria-label="Main">
-          {NAV_LINKS.map((item) => (
+          {navLinks.map((item) => (
             <a
               key={item.hash}
               href={item.hash}
-              className="focus-ring relative text-sm text-[var(--czarny)] transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-[var(--czerwony)] after:transition-[width] after:duration-300 hover:text-[var(--czerwony)] hover:after:w-full"
+              className="focus-ring relative text-[0.95rem] font-semibold text-[var(--czarny)] transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-[var(--czerwony)] after:transition-[width] after:duration-300 hover:text-[var(--czerwony)] hover:after:w-full"
             >
               {t.nav[item.key]}
             </a>
           ))}
-          <div className="ml-2 flex items-center gap-1 border-l border-[var(--obramowanie)] pl-3">
-            <LangBtn code="pl" active={lang} onSelect={setLang} />
-            <LangBtn code="en" active={lang} onSelect={setLang} />
+          <div className="ml-2 border-l border-[var(--obramowanie)] pl-3">
+            <LangSwitch active={lang} onSelect={setLang} />
           </div>
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <LangBtn code="pl" active={lang} onSelect={setLang} />
-          <LangBtn code="en" active={lang} onSelect={setLang} />
+          <LangSwitch active={lang} onSelect={setLang} />
           <button
             type="button"
             className="focus-ring inline-flex h-10 w-10 items-center justify-center border border-[var(--obramowanie)]"
@@ -120,12 +148,12 @@ export function SiteNav() {
       {open ? (
         <div className="border-t border-[var(--obramowanie)] bg-[var(--bialy)] lg:hidden">
           <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6" aria-label="Mobile">
-            {NAV_LINKS.map((item) => (
+            {navLinks.map((item) => (
               <a
                 key={item.hash}
                 href={item.hash}
                 onClick={close}
-                className="focus-ring rounded px-2 py-3 text-base text-[var(--czarny)] hover:bg-[var(--papier)] hover:text-[var(--czerwony)]"
+                className="focus-ring rounded px-2 py-3 text-base font-semibold text-[var(--czarny)] hover:bg-[var(--papier)] hover:text-[var(--czerwony)]"
               >
                 {t.nav[item.key]}
               </a>

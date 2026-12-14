@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import { normalizeSectionOrder } from "@/lib/site/sections";
 import { isSupabaseConfigured } from "./env";
 import { newId, readLocalStore, writeLocalStore } from "./local-store";
 import type {
@@ -23,9 +24,16 @@ function revalidatePublic() {
   }
 }
 
+function normalizeSettings(settings: SiteSettings): SiteSettings {
+  return {
+    ...settings,
+    section_order: normalizeSectionOrder(settings.section_order),
+  };
+}
+
 function toPublicStore(store: CmsStore): PublicCmsStore {
   return {
-    settings: store.settings,
+    settings: normalizeSettings(store.settings),
     projects: store.projects.filter((p) => p.is_visible),
     concerts: store.concerts.filter((c) => c.status === "published"),
     albums: store.albums,
@@ -40,7 +48,11 @@ async function localGetStore(): Promise<CmsStore> {
 
 async function localUpdateSettings(patch: Partial<SiteSettings>): Promise<SiteSettings> {
   const store = await readLocalStore();
-  store.settings = { ...store.settings, ...patch, updated_at: new Date().toISOString() };
+  store.settings = normalizeSettings({
+    ...store.settings,
+    ...patch,
+    updated_at: new Date().toISOString(),
+  });
   await writeLocalStore(store);
   revalidatePublic();
   return store.settings;
@@ -168,13 +180,13 @@ async function supabaseGetStore(): Promise<CmsStore> {
 
   const row = settingsRes.data as Record<string, unknown>;
   return {
-    settings: {
+    settings: normalizeSettings({
       ...(row as unknown as SiteSettings),
       rider_items: (row.rider_items as SiteSettings["rider_items"]) || [],
       awards: (row.awards as SiteSettings["awards"]) || [],
       media_mentions: (row.media_mentions as SiteSettings["media_mentions"]) || [],
       press_quotes: (row.press_quotes as SiteSettings["press_quotes"]) || [],
-    },
+    }),
     projects: (projectsRes.data as Project[]) || [],
     concerts: (concertsRes.data as Concert[]) || [],
     albums: (albumsRes.data as Album[]) || [],
@@ -204,13 +216,13 @@ async function supabaseGetPublicStore(): Promise<PublicCmsStore> {
 
   const row = settingsRes.data as Record<string, unknown>;
   return {
-    settings: {
+    settings: normalizeSettings({
       ...(row as unknown as SiteSettings),
       rider_items: (row.rider_items as SiteSettings["rider_items"]) || [],
       awards: (row.awards as SiteSettings["awards"]) || [],
       media_mentions: (row.media_mentions as SiteSettings["media_mentions"]) || [],
       press_quotes: (row.press_quotes as SiteSettings["press_quotes"]) || [],
-    },
+    }),
     projects: (projectsRes.data as Project[]) || [],
     concerts: (concertsRes.data as Concert[]) || [],
     albums: (albumsRes.data as Album[]) || [],

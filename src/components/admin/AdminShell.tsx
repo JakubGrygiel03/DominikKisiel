@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { fetchCmsStore } from "@/lib/cms/cms-client";
 import { AdminSidebar } from "./AdminSidebar";
 import { AdminTopbar } from "./AdminTopbar";
+import { PwaRegister } from "./PwaInstall";
 
 export function emitCmsRefresh() {
   if (typeof window !== "undefined") {
@@ -63,6 +64,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-papier text-czarny">
+      <PwaRegister />
       <div className="hidden md:flex">
         <AdminSidebar unreadInquiries={unread} authMode={authMode} />
       </div>
@@ -75,11 +77,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             aria-label="Zamknij menu"
             onClick={() => setDrawerOpen(false)}
           />
-          <aside className="fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col bg-bialy shadow-xl md:hidden">
+          <aside className="fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col bg-[var(--ciemna-sekcja)] shadow-xl md:hidden">
             <button
               type="button"
               onClick={() => setDrawerOpen(false)}
-              className="absolute right-2 top-3 rounded-lg p-2 text-tekst-pomocniczy hover:text-czarny focus-ring"
+              className="focus-ring absolute right-2 top-3 rounded-lg p-2 text-[var(--tekst-ciemne-muted)] hover:text-[var(--papier)]"
               aria-label="Zamknij"
             >
               <X className="h-5 w-5" />

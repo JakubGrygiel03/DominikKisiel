@@ -52,24 +52,24 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
   ];
 
   return (
-    <section id="dyskografia" className="border-b border-[var(--obramowanie)] bg-[var(--papier)]">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+    <section id="dyskografia" className="border-b border-[var(--obramowanie)] bg-[var(--bialy)]">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <Reveal>
           <p className="section-eyebrow">{lang === "pl" ? "Katalog" : "Catalog"}</p>
           <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-5xl">{t.discography.title}</h2>
-          <div className="hairline mt-8 max-w-md" />
+          <div className="hairline mt-5 max-w-md" />
         </Reveal>
 
-        <Reveal className="mt-8 flex flex-wrap gap-2" role="group" aria-label={t.discography.title} delay={0.08}>
+        <Reveal className="mt-6 flex flex-wrap gap-2" role="group" aria-label={t.discography.title} delay={0.08}>
           {filters.map((f) => (
             <button
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`focus-ring border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
+              className={`focus-ring border px-3 py-1.5 font-mono text-[12px] font-bold uppercase tracking-[0.08em] transition-colors ${
                 filter === f.id
                   ? "border-[var(--czerwony)] bg-[var(--czerwony)] text-white"
-                  : "border-[var(--obramowanie)] bg-[var(--bialy)] text-[var(--tekst-pomocniczy)] hover:border-[var(--czerwony)]"
+                  : "border-[var(--obramowanie)] bg-[var(--bialy)] text-[var(--czarny)] hover:border-[var(--czerwony)]"
               }`}
               aria-pressed={filter === f.id}
             >
@@ -78,7 +78,7 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
           ))}
         </Reveal>
 
-        <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" delay={0.1}>
+        <Stagger className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" delay={0.1}>
           {filtered.map((album) => (
             <StaggerItem key={album.id}>
               <article className="editorial-card group flex h-full flex-col overflow-hidden">

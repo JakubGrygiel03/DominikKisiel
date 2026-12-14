@@ -18,6 +18,7 @@ insert into public.site_settings (
   booking_email, city_country_pl, city_country_en,
   bandcamp_url, spotify_url, spotify_embed_url, youtube_url, instagram_url, facebook_url,
   seo_title_pl, seo_title_en, seo_description_pl, seo_description_en,
+  section_order,
   rider_items, awards, media_mentions, press_quotes
 ) values (
   1,
@@ -56,6 +57,7 @@ insert into public.site_settings (
   'Dominik Kisiel — Pianist · Improviser · Gdańsk',
   'Oficjalna strona Dominika Kisiela — koncerty, dyskografia, EPK i booking.',
   'Official website of Dominik Kisiel — concerts, discography, EPK and booking.',
+  '["hero","projekty","odsluch","koncerty","dyskografia","edukacja","epk","kontakt"]'::jsonb,
   '[{"id":"r1","text_pl":"Fortepian koncertowy (preferowany Steinway / Yamaha C7), nastrojony przed próbą i koncertem.","text_en":"Concert grand piano (preferred Steinway / Yamaha C7), tuned before soundcheck and concert.","sort_order":1}]'::jsonb,
   '[{"id":"a1","text_pl":"Laureat Nagrody Fryderyk — Szymon Zawodny Quintet, Zero Waste","text_en":"Fryderyk Award laureate — Szymon Zawodny Quintet, Zero Waste"}]'::jsonb,
   '[{"id":"m1","outlet":"JazzPRESS","title_pl":"Wywiad: Dominik Kisiel — Uzdrawianie i jedność","title_en":"Interview: Dominik Kisiel — Healing and unity","url":""}]'::jsonb,

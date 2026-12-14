@@ -14,6 +14,8 @@ import {
   Music2,
   Settings,
 } from "lucide-react";
+import { PwaInstallButton } from "./PwaInstall";
+
 type NavItem = {
   href: string;
   label: string;
@@ -62,15 +64,15 @@ export function AdminSidebar({
       href === "/admin"
         ? pathname === "/admin"
         : pathname === href || pathname?.startsWith(`${href}/`);
-  return active
-      ? "bg-powierzchnia-ciepla text-czerwony border-[var(--obramowanie)]"
-      : "text-czarny hover:bg-powierzchnia-ciepla/80 border-transparent";
+    return active
+      ? "bg-[rgba(250,243,229,0.12)] text-[var(--papier)] border-[rgba(200,168,120,0.35)]"
+      : "text-[var(--tekst-ciemne-muted)] border-transparent hover:bg-[rgba(250,243,229,0.06)] hover:text-[var(--papier)]";
   }
 
   function renderGroup(title: string, items: NavItem[]) {
     return (
       <div className="mb-6">
-        <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-tekst-pomocniczy px-3 mb-2">
+        <p className="mb-2 px-3 font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[var(--ceglany)]">
           {title}
         </p>
         <ul className="space-y-1">
@@ -83,10 +85,10 @@ export function AdminSidebar({
                   onClick={onNavigate}
                   className={`flex items-center gap-3 rounded-lg border px-3 py-2.5 text-sm transition ${linkClass(item.href)}`}
                 >
-                  <Icon className="h-4 w-4 shrink-0 opacity-80" />
+                  <Icon className="h-4 w-4 shrink-0 opacity-90" />
                   <span className="flex-1">{item.label}</span>
                   {item.badge && item.badge > 0 ? (
-                    <span className="min-w-[1.25rem] rounded-full bg-czerwony px-1.5 py-0.5 text-center text-[10px] font-mono text-white">
+                    <span className="min-w-[1.25rem] rounded-full bg-[var(--ceglany)] px-1.5 py-0.5 text-center font-mono text-[10px] font-bold text-[var(--ciemna-sekcja)]">
                       {item.badge}
                     </span>
                   ) : null}
@@ -100,10 +102,10 @@ export function AdminSidebar({
   }
 
   return (
-    <aside className="flex h-full w-[260px] shrink-0 flex-col border-r border-[var(--obramowanie)] bg-bialy">
-      <div className="border-b border-[var(--obramowanie)] px-5 py-5">
-        <p className="font-serif text-xl leading-tight text-czarny">Dominik Kisiel</p>
-        <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-tekst-pomocniczy mt-1">
+    <aside className="flex h-full w-[260px] shrink-0 flex-col border-r border-[var(--obramowanie-ciemne)] bg-[var(--ciemna-sekcja)] text-[var(--papier)]">
+      <div className="border-b border-[var(--obramowanie-ciemne)] px-5 py-5">
+        <p className="font-serif text-xl leading-tight text-[var(--papier)]">Dominik Kisiel</p>
+        <p className="mt-1.5 font-mono text-[0.8rem] font-bold uppercase tracking-[0.14em] text-[var(--ceglany)]">
           Studio CMS
         </p>
       </div>
@@ -113,25 +115,26 @@ export function AdminSidebar({
         {renderGroup("Komunikacja", commItems)}
       </nav>
 
-      <div className="border-t border-[var(--obramowanie)] p-4 space-y-2">
+      <div className="space-y-2 border-t border-[var(--obramowanie-ciemne)] p-4">
+        <PwaInstallButton />
         <Link
           href="/"
           target="_blank"
-          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-tekst-pomocniczy hover:text-czerwony transition"
+          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--tekst-ciemne-muted)] transition hover:text-[var(--ceglany)]"
         >
           <ExternalLink className="h-4 w-4" />
           Podgląd strony
         </Link>
-        <p className="px-3 text-xs text-tekst-pomocniczy">
+        <p className="px-3 text-xs text-[var(--tekst-ciemne-muted)]">
           Status:{" "}
-          <span className="font-mono text-[0.65rem] uppercase">
+          <span className="font-mono text-[0.7rem] uppercase text-[var(--ceglany)]">
             {authMode === "demo" ? "Demo lokalny" : "Supabase"}
           </span>
         </p>
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-czarny hover:bg-powierzchnia-ciepla transition focus-ring"
+          className="focus-ring flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--papier)] transition hover:bg-[rgba(250,243,229,0.08)]"
         >
           <LogOut className="h-4 w-4" />
           Wyloguj

@@ -64,12 +64,12 @@ export function EducationSection({ settings }: EducationSectionProps) {
 
   return (
     <section id="edukacja" className="border-b border-[var(--obramowanie)] bg-[var(--powierzchnia-ciepla)]">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
           <Reveal>
             <p className="section-eyebrow">{lang === "pl" ? "Edukacja" : "Education"}</p>
             <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-5xl">{heading}</h2>
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-[var(--czarny)]/80 sm:text-base">
+            <div className="mt-5 space-y-3 text-base leading-relaxed text-[var(--czarny)]">
               <p>{p1}</p>
               <p>{p2}</p>
             </div>
@@ -86,16 +86,16 @@ export function EducationSection({ settings }: EducationSectionProps) {
                 );
                 document.getElementById("kontakt")?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="focus-ring mt-8 inline-flex border-b border-[var(--czerwony)] pb-0.5 text-sm font-medium text-[var(--czerwony)]"
+              className="focus-ring mt-6 inline-flex border-b border-[var(--czerwony)] pb-0.5 text-sm font-medium text-[var(--czerwony)]"
             >
               {t.education.workshopsCta}
             </button>
           </Reveal>
 
-          <Reveal delay={0.12} className="space-y-6">
+          <Reveal delay={0.12} className="space-y-5">
             <article className="editorial-card p-5 sm:p-6">
               <h3 className="font-serif text-xl">{patroniteTitle}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--czarny)]/75">
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-[var(--tekst-pomocniczy)]">
                 {patroniteDesc}
               </p>
               <a
@@ -111,7 +111,7 @@ export function EducationSection({ settings }: EducationSectionProps) {
 
             <article className="editorial-card p-5 sm:p-6">
               <h3 className="font-serif text-xl">{t.education.newsletterTitle}</h3>
-              <p className="mt-2 text-sm text-[var(--czarny)]/75">{t.education.newsletterBody}</p>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--tekst-pomocniczy)]">{t.education.newsletterBody}</p>
               <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3 sm:flex-row">
                 <label className="sr-only" htmlFor="newsletter-email">
                   E-mail

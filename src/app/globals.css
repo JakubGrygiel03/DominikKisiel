@@ -5,14 +5,15 @@
   --ceglany: #c8a878;
   --szary: #857465;
   --bialy: #ffffff;
-  --czarny: #1e1b13;
+  --czarny: #12100c;
   --krem: #faf3e5;
   --papier: #faf3e5;
   --nav: #ffffff;
   --ciemna-sekcja: #181510;
 
-  --tekst-pomocniczy: #4f453c;
-  --tekst-ciemne-muted: #c7bfaf;
+  /* Stronger ink on cream — #4F453C was too soft next to warm paper */
+  --tekst-pomocniczy: #2c2620;
+  --tekst-ciemne-muted: #ddd4c4;
   --powierzchnia-ciepla: #efe7d9;
   --obramowanie: #d8cfc2;
   --obramowanie-ciemne: rgba(250, 243, 229, 0.16);
@@ -56,23 +57,28 @@ body {
   background: var(--papier);
   color: var(--czarny);
   font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  font-weight: 400;
   min-height: 100%;
-  -webkit-font-smoothing: antialiased;
+  /* Avoid antialiased thinning on Windows — sharper ink on cream */
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
   text-rendering: optimizeLegibility;
 }
 
-/* Soft paper atmosphere — not a flat fill */
+/* Soft paper atmosphere — keep light so type stays crisp */
 body::before {
   content: "";
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 0;
-  opacity: 0.45;
+  opacity: 0.22;
   background-image:
-    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(96, 69, 40, 0.07), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(200, 168, 120, 0.06), transparent 50%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(96, 69, 40, 0.05), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(200, 168, 120, 0.04), transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
 }
 
 .site-frame {
@@ -85,7 +91,7 @@ body::before {
 input::placeholder,
 textarea::placeholder {
   color: var(--tekst-pomocniczy);
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
 ::selection {
@@ -109,18 +115,26 @@ textarea::placeholder {
 
 .section-eyebrow {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--czerwony);
+  color: var(--czerwony-hover);
 }
 
 .section-title {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.15;
   color: var(--czarny);
+  font-synthesis: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
 }
 
 .editorial-card {
@@ -145,10 +159,11 @@ textarea::placeholder {
   background: var(--czerwony);
   color: #fff;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.7rem 1.35rem;
+  padding: 0.75rem 1.4rem;
   transition:
     background 0.25s ease,
     transform 0.25s ease,
@@ -169,10 +184,11 @@ textarea::placeholder {
   color: var(--czarny);
   border: 1px solid var(--obramowanie);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.7rem 1.35rem;
+  padding: 0.75rem 1.4rem;
   transition:
     border-color 0.25s ease,
     background 0.25s ease,

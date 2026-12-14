@@ -56,8 +56,14 @@ create table if not exists public.site_settings (
   seo_title_en text not null default '',
   seo_description_pl text not null default '',
   seo_description_en text not null default '',
+  section_order jsonb not null default '["hero","projekty","odsluch","koncerty","dyskografia","edukacja","epk","kontakt"]'::jsonb,
   updated_at timestamptz not null default now()
 );
+
+-- Existing projects: run once if upgrading an older DB
+-- alter table public.site_settings
+--   add column if not exists section_order jsonb not null
+--   default '["hero","projekty","odsluch","koncerty","dyskografia","edukacja","epk","kontakt"]'::jsonb;
 
 -- ─── projects ────────────────────────────────────────────────────────────────
 create table if not exists public.projects (

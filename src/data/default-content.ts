@@ -173,6 +173,16 @@ export const defaultContent: CmsStore = {
       "Oficjalna strona Dominika Kisiela — pianisty jazzowego, improwizatora i wykładowcy Akademii Muzycznej w Gdańsku. Koncerty, dyskografia, EPK i booking.",
     seo_description_en:
       "Official website of Dominik Kisiel — jazz pianist, improviser and lecturer at the Academy of Music in Gdańsk. Concerts, discography, EPK and booking.",
+    section_order: [
+      "hero",
+      "projekty",
+      "odsluch",
+      "koncerty",
+      "dyskografia",
+      "edukacja",
+      "epk",
+      "kontakt",
+    ],
     updated_at: new Date().toISOString(),
   },
   projects: [

@@ -42,19 +42,20 @@ export function HeroSection({ settings, featuredAlbum }: HeroSectionProps) {
         className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(96,69,40,0.12),transparent_68%)]"
         aria-hidden
       />
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-24">
-        <div className="order-2 space-y-7 lg:order-1">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-8 gap-y-3 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto] lg:gap-x-10 lg:py-8">
+        {/* Left copy — stretches to photo row height, then centers evenly */}
+        <div className="order-2 flex flex-col justify-center space-y-5 self-stretch lg:order-1 lg:row-start-1">
           <motion.p className="section-eyebrow" {...item(0.05)}>
             {eyebrow}
           </motion.p>
           <motion.h1
-            className="font-serif text-5xl font-medium leading-[0.98] tracking-[-0.03em] text-[var(--czarny)] sm:text-6xl lg:text-7xl"
+            className="font-serif text-5xl font-semibold leading-[1.02] tracking-[-0.03em] text-[var(--czarny)] sm:text-6xl lg:text-7xl"
             {...item(0.12)}
           >
             {title}
           </motion.h1>
           <motion.p
-            className="max-w-xl text-base leading-relaxed text-[var(--tekst-pomocniczy)] sm:text-lg"
+            className="max-w-xl text-lg leading-relaxed text-[var(--czarny)] sm:text-xl"
             {...item(0.2)}
           >
             {subtitle}
@@ -70,17 +71,17 @@ export function HeroSection({ settings, featuredAlbum }: HeroSectionProps) {
 
           {settings.featured_release_visible && featuredAlbum ? (
             <motion.div
-              className="relative mt-2 overflow-hidden border border-[var(--obramowanie)] bg-[var(--bialy)] p-5 sm:p-6"
+              className="relative mt-1 overflow-hidden border border-[var(--obramowanie)] bg-[var(--bialy)] p-4 sm:p-5"
               {...item(0.36)}
             >
               <div className="absolute inset-y-0 left-0 w-[3px] bg-[var(--czerwony)]" aria-hidden />
               <div className="flex flex-wrap items-start justify-between gap-3 pl-2">
                 <div>
                   <span className="section-eyebrow">{releaseLabel}</span>
-                  <p className="mt-2 font-serif text-xl leading-snug text-[var(--czarny)] sm:text-2xl">
+                  <p className="mt-2 font-serif text-xl font-semibold leading-snug text-[var(--czarny)] sm:text-2xl">
                     {featuredAlbum.title}
                   </p>
-                  <p className="mt-2 text-sm text-[var(--tekst-pomocniczy)]">
+                  <p className="mt-2 text-[0.95rem] text-[var(--tekst-pomocniczy)]">
                     {[featuredAlbum.year, featuredAlbum.label, featuredAlbum.ensemble]
                       .filter(Boolean)
                       .join(" · ")}
@@ -96,7 +97,8 @@ export function HeroSection({ settings, featuredAlbum }: HeroSectionProps) {
           ) : null}
         </div>
 
-        <FadeIn className="order-1 lg:order-2" delay={0.15}>
+        {/* Photo alone defines row 1 height (caption lives in row 2) */}
+        <FadeIn className="order-1 lg:order-2 lg:row-start-1" delay={0.15}>
           <div className="relative">
             <div
               className="absolute -inset-3 -z-10 bg-[linear-gradient(145deg,rgba(96,69,40,0.12),transparent_55%)]"
@@ -112,14 +114,15 @@ export function HeroSection({ settings, featuredAlbum }: HeroSectionProps) {
               className="shadow-[0_30px_60px_-36px_rgba(30,27,19,0.55)]"
               priority
             />
-            {caption ? (
-              <p className="mt-4 max-w-sm font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--tekst-pomocniczy)]">
-                {caption}
-                {settings.portrait_year ? ` · ${settings.portrait_year}` : ""}
-              </p>
-            ) : null}
           </div>
         </FadeIn>
+
+        {caption ? (
+          <p className="order-3 max-w-sm font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--tekst-pomocniczy)] lg:col-start-2 lg:row-start-2">
+            {caption}
+            {settings.portrait_year ? ` · ${settings.portrait_year}` : ""}
+          </p>
+        ) : null}
       </div>
     </section>
   );

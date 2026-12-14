@@ -3,6 +3,7 @@
 import { Menu } from "lucide-react";
 import { useAdminLanguage } from "./AdminLanguageProvider";
 import { useAdminSave } from "./AdminSaveContext";
+import { PwaInstallButton } from "./PwaInstall";
 import { AdminButton } from "./ui";
 
 const BREADCRUMB: Record<string, string> = {
@@ -47,6 +48,7 @@ export function AdminTopbar({
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
+        <PwaInstallButton compact />
         <div
           className="flex rounded-lg border border-[var(--obramowanie)] p-0.5 text-xs font-mono"
           role="group"

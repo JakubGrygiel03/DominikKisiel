@@ -17,14 +17,14 @@ The project merges:
 - **Papier / Krem (Primary Page Surface):** `#FAF3E5` (`--papier`, `--krem`)
 - **Biały (Sticky Nav, CMS Sidebar, Projects Surface, Cards, Inputs):** `#FFFFFF` (`--bialy`, `--nav`)
 - **Ciepły Beż (Philosophy/Education Surface, Elevated Tints):** `#EFE7D9` (`--powierzchnia-ciepla`)
-- **Espresso Ink (Primary Text):** `#1E1B13` (`--czarny`)
+- **Espresso Ink (Primary Text):** `#12100C` (`--czarny`)
 - **Deep Espresso-Black (Contrast Sections: `#odsluch` Listening Section & Footer):** `#181510` (`--ciemna-sekcja`)
 - **Walnut Brown (Primary Accent, CTA, Active Tabs, "NOWE" Badges, Scrollbar):** `#604528` (`--czerwony`, hover `#4A341D`)
 - **Warm Brass / Ochre (Secondary Accent, `::selection`, Dark-Section Highlights):** `#C8A878` (`--ceglany`)
 - **Warm Sand / Taupe Borders:** `#D8CFC2` (`--szary` / `--obramowanie`) and `#C8BEB0`
 - **WCAG AA Contrast Helpers:**
-  - Muted text on light cream/white/beige: `#4F453C` (`--tekst-pomocniczy`)
-  - Muted text on dark `#181510`: `#C7BFAF` (`--tekst-ciemne-muted`)
+  - Muted text on light cream/white/beige: `#2C2620` (`--tekst-pomocniczy`)
+  - Muted text on dark `#181510`: `#DDD4C4` (`--tekst-ciemne-muted`)
   - Dark hairline border: `rgba(250, 243, 229, 0.16)`
   - Status colors: success `#4A6B4E`, warning/draft `#B57234`, destructive `#A63D3D`.
 

@@ -31,23 +31,31 @@ export function RiderView({ settings, projects }: RiderViewProps) {
             ← {t.rider.back}
           </Link>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-1 border border-[var(--obramowanie)] p-0.5">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={lang === "en"}
+              aria-label={lang === "pl" ? "Switch to English" : "Przełącz na polski"}
+              onClick={() => setLang(lang === "pl" ? "en" : "pl")}
+              className="focus-ring relative grid grid-cols-2 rounded-sm border border-[var(--obramowanie)] bg-[var(--papier)] p-0.5"
+            >
+              <span
+                aria-hidden
+                className={`pointer-events-none absolute inset-y-0.5 w-[calc(50%-2px)] rounded-sm bg-[var(--czerwony)] transition-[left] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  lang === "en" ? "left-1/2" : "left-0.5"
+                }`}
+              />
               {(["pl", "en"] as const).map((code) => (
-                <button
+                <span
                   key={code}
-                  type="button"
-                  onClick={() => setLang(code)}
-                  className={`focus-ring px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] ${
-                    lang === code
-                      ? "bg-[var(--czerwony)] text-white"
-                      : "text-[var(--czarny)]/70 hover:text-[var(--czarny)]"
+                  className={`relative z-10 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors duration-300 ${
+                    lang === code ? "text-white" : "text-[var(--tekst-pomocniczy)]"
                   }`}
-                  aria-pressed={lang === code}
                 >
                   {code.toUpperCase()}
-                </button>
+                </span>
               ))}
-            </div>
+            </button>
             <button
               type="button"
               onClick={() => window.print()}
