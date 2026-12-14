@@ -81,6 +81,16 @@ export function EpkSection({ settings }: EpkSectionProps) {
                 ? "Techniczny rider fortepianowy i press sheet do wydruku."
                 : "Technical piano rider and press sheet for print."}
             </p>
+            {settings.rider_items.length > 0 ? (
+              <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--czarny)]/80">
+                {[...settings.rider_items]
+                  .sort((a, b) => a.sort_order - b.sort_order)
+                  .slice(0, 4)
+                  .map((item) => (
+                    <li key={item.id}>{pickLocalized(lang, item.text_pl, item.text_en)}</li>
+                  ))}
+              </ul>
+            ) : null}
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
                 href="/rider"

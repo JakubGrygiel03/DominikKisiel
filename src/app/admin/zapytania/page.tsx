@@ -1,8 +1,8 @@
 ﻿"use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Trash2 } from "lucide-react";
-import { deleteInquiryById, patchInquiry } from "@/lib/cms/cms-client";
+import { deleteInquiryById, patchInquiry, type CmsStoreResponse } from "@/lib/cms/cms-client";
 import { emitCmsRefresh } from "@/components/admin/AdminShell";
 import { useCmsStore } from "@/components/admin/useCmsStore";
 import {
@@ -16,18 +16,27 @@ import type { Inquiry, InquiryIntent, InquiryStatus } from "@/lib/cms/types";
 
 export default function AdminInquiriesPage() {
   const { data, loading, reload } = useCmsStore();
-  const [items, setItems] = useState<Inquiry[]>([]);
+  if (loading || !data) {
+    return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
+  }
+  const storeKey = `${data.settings.updated_at}:${data.inquiries.length}`;
+  return <AdminInquiriesEditor key={storeKey} data={data} reload={reload} />;
+}
+
+function AdminInquiriesEditor({
+  data,
+  reload,
+}: {
+  data: CmsStoreResponse;
+  reload: () => Promise<void>;
+}) {
+  const [items, setItems] = useState(() => [...data.inquiries]);
   const [statusFilter, setStatusFilter] = useState<"all" | InquiryStatus>("all");
   const [intentFilter, setIntentFilter] = useState<"all" | InquiryIntent>("all");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(
+    () => data.inquiries[0]?.id ?? null,
+  );
   const [toast, setToast] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (data?.inquiries) {
-      setItems(data.inquiries);
-      if (!selectedId && data.inquiries[0]) setSelectedId(data.inquiries[0].id);
-    }
-  }, [data, selectedId]);
 
   const filtered = useMemo(
     () =>
@@ -56,8 +65,6 @@ export default function AdminInquiriesPage() {
     emitCmsRefresh();
     await reload();
   }
-
-  if (loading) return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
 
   return (
     <div className="space-y-6">

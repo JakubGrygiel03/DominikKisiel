@@ -36,21 +36,34 @@ export function EditorialArtwork({
 }: EditorialArtworkProps) {
   const [failed, setFailed] = useState(false);
   const showImage = Boolean(src) && !failed;
+  const isDataUrl = Boolean(src?.startsWith("data:"));
 
   return (
     <div
       className={`relative overflow-hidden border border-[var(--obramowanie)] bg-[var(--powierzchnia-ciepla)] ${aspectClass[aspect]} ${className}`}
     >
       {showImage ? (
-        <Image
-          src={src!}
-          alt={alt || title}
-          fill
-          className="object-cover object-center"
-          sizes="(max-width: 768px) 100vw, 40vw"
-          priority={priority}
-          onError={() => setFailed(true)}
-        />
+        isDataUrl ? (
+          // next/image does not optimize data: URLs — use plain img
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={src!}
+            alt={alt || title}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            onError={() => setFailed(true)}
+          />
+        ) : (
+          <Image
+            src={src!}
+            alt={alt || title}
+            fill
+            className="object-cover object-center"
+            sizes="(max-width: 768px) 100vw, 40vw"
+            priority={priority}
+            unoptimized={false}
+            onError={() => setFailed(true)}
+          />
+        )
       ) : (
         <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
           <div className="pointer-events-none absolute inset-0 opacity-40" aria-hidden>

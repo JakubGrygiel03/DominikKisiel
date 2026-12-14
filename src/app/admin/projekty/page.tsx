@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { Eye, EyeOff, Plus, Trash2 } from "lucide-react";
-import { cmsNewId, deleteProjectById, putProjects } from "@/lib/cms/cms-client";
+import { cmsNewId, deleteProjectById, putProjects, type CmsStoreResponse } from "@/lib/cms/cms-client";
 import { emitCmsRefresh } from "@/components/admin/AdminShell";
 import { LocalizedInput, LocalizedTextarea } from "@/components/admin/fields";
 import { useAdminLanguage } from "@/components/admin/AdminLanguageProvider";
@@ -17,21 +17,31 @@ import {
 } from "@/components/admin/ui";
 import type { Project } from "@/lib/cms/types";
 
+function sortProjects(list: Project[]) {
+  return [...list].sort((a, b) => a.sort_order - b.sort_order);
+}
+
 export default function AdminProjectsPage() {
   const { data, loading, reload } = useCmsStore();
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  if (loading || !data) {
+    return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
+  }
+  return <AdminProjectsEditor key={data.settings.updated_at} data={data} reload={reload} />;
+}
+
+function AdminProjectsEditor({
+  data,
+  reload,
+}: {
+  data: CmsStoreResponse;
+  reload: () => Promise<void>;
+}) {
+  const sortedInitial = sortProjects(data.projects);
+  const [projects, setProjects] = useState(() => sortedInitial);
+  const [selectedId, setSelectedId] = useState<string | null>(() => sortedInitial[0]?.id ?? null);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const { lang } = useAdminLanguage();
-
-  useEffect(() => {
-    if (data?.projects) {
-      const sorted = [...data.projects].sort((a, b) => a.sort_order - b.sort_order);
-      setProjects(sorted);
-      if (!selectedId && sorted[0]) setSelectedId(sorted[0].id);
-    }
-  }, [data, selectedId]);
 
   const selected = projects.find((p) => p.id === selectedId) ?? null;
 
@@ -91,8 +101,6 @@ export default function AdminProjectsPage() {
     [copy[idx], copy[j]] = [copy[j], copy[idx]];
     setProjects(copy.map((p, i) => ({ ...p, sort_order: i })));
   }
-
-  if (loading) return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
 
   return (
     <div className="space-y-4">

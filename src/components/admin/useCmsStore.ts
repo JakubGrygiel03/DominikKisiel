@@ -22,8 +22,28 @@ export function useCmsStore() {
   }, []);
 
   useEffect(() => {
-    void reload();
-  }, [reload]);
+    let cancelled = false;
+    void (async () => {
+      try {
+        const store = await fetchCmsStore();
+        if (!cancelled) {
+          setData(store);
+          setError(null);
+        }
+      } catch {
+        if (!cancelled) {
+          setError("Nie udało się wczytać danych CMS.");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return { data, loading, error, reload };
 }

@@ -68,10 +68,10 @@ export function ListeningSection({ settings, featuredAlbum }: ListeningSectionPr
               <div className="overflow-hidden rounded-sm border border-[var(--obramowanie-ciemne)]">
                 <iframe
                   title={`Bandcamp — ${featuredTitle ?? "Album"}`}
-                  src={bandcampAlbumEmbedUrl(bandcampId)}
+                  src={bandcampAlbumEmbedUrl(bandcampId, true)}
                   seamless
                   width="100%"
-                  height="442"
+                  height="352"
                   loading="lazy"
                   className="block min-h-[352px] w-full border-0 bg-transparent"
                 />

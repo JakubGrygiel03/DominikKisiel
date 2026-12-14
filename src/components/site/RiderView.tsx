@@ -3,18 +3,22 @@
 import Link from "next/link";
 import { Printer } from "lucide-react";
 import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
-import type { SiteSettings } from "@/lib/cms/types";
+import type { Project, SiteSettings } from "@/lib/cms/types";
 
 type RiderViewProps = {
   settings: SiteSettings;
+  projects: Project[];
 };
 
-export function RiderView({ settings }: RiderViewProps) {
-  const { lang, t } = useLanguage();
+export function RiderView({ settings, projects }: RiderViewProps) {
+  const { lang, setLang, t } = useLanguage();
 
   const bioShort = pickLocalized(lang, settings.bio_short_pl, settings.bio_short_en);
   const city = pickLocalized(lang, settings.city_country_pl, settings.city_country_en);
   const riderItems = [...settings.rider_items].sort((a, b) => a.sort_order - b.sort_order);
+  const visibleProjects = [...projects]
+    .filter((p) => p.is_visible)
+    .sort((a, b) => a.sort_order - b.sort_order);
 
   return (
     <div className="rider-page min-h-full bg-[var(--papier)]">
@@ -26,14 +30,33 @@ export function RiderView({ settings }: RiderViewProps) {
           >
             ← {t.rider.back}
           </Link>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="focus-ring inline-flex items-center gap-2 rounded-sm bg-[var(--czerwony)] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-white hover:bg-[var(--czerwony-hover)]"
-          >
-            <Printer className="h-4 w-4" aria-hidden />
-            {t.rider.print}
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-1 border border-[var(--obramowanie)] p-0.5">
+              {(["pl", "en"] as const).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLang(code)}
+                  className={`focus-ring px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] ${
+                    lang === code
+                      ? "bg-[var(--czerwony)] text-white"
+                      : "text-[var(--czarny)]/70 hover:text-[var(--czarny)]"
+                  }`}
+                  aria-pressed={lang === code}
+                >
+                  {code.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="focus-ring inline-flex items-center gap-2 rounded-sm bg-[var(--czerwony)] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-white hover:bg-[var(--czerwony-hover)]"
+            >
+              <Printer className="h-4 w-4" aria-hidden />
+              {t.rider.print}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -49,6 +72,33 @@ export function RiderView({ settings }: RiderViewProps) {
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">{bioShort}</p>
         </section>
+
+        {visibleProjects.length > 0 ? (
+          <section className="mt-10">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-pomocniczy)]">
+              {lang === "pl" ? "Składy koncertowe" : "Concert ensembles"}
+            </h2>
+            <ul className="mt-4 space-y-4">
+              {visibleProjects.map((project) => (
+                <li key={project.id} className="border-b border-[var(--obramowanie)] pb-4 last:border-0">
+                  <p className="font-serif text-lg">
+                    {pickLocalized(lang, project.title_pl, project.title_en)}
+                  </p>
+                  {project.lineup ? (
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
+                      {project.lineup}
+                    </p>
+                  ) : null}
+                  {project.subtitle ? (
+                    <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--tekst-pomocniczy)]">
+                      {project.subtitle}
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <section className="mt-10">
           <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-pomocniczy)]">

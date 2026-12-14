@@ -73,12 +73,23 @@ export function EducationSection({ settings }: EducationSectionProps) {
               <p>{p1}</p>
               <p>{p2}</p>
             </div>
-            <a
-              href="#kontakt"
+            <button
+              type="button"
+              onClick={() => {
+                window.dispatchEvent(
+                  new CustomEvent("dk:contact-intent", {
+                    detail: {
+                      intent: "workshops",
+                      project: "Warsztaty PIANOWORKS / Masterclass",
+                    },
+                  }),
+                );
+                document.getElementById("kontakt")?.scrollIntoView({ behavior: "smooth" });
+              }}
               className="focus-ring mt-8 inline-flex border-b border-[var(--czerwony)] pb-0.5 text-sm font-medium text-[var(--czerwony)]"
             >
               {t.education.workshopsCta}
-            </a>
+            </button>
           </Reveal>
 
           <Reveal delay={0.12} className="space-y-6">

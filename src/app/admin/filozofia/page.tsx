@@ -1,28 +1,34 @@
 ﻿"use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { Trash2 } from "lucide-react";
-import { deleteNewsletterById, patchSettings } from "@/lib/cms/cms-client";
+import { deleteNewsletterById, patchSettings, type CmsStoreResponse } from "@/lib/cms/cms-client";
 import { emitCmsRefresh } from "@/components/admin/AdminShell";
 import { LocalizedInput, LocalizedTextarea } from "@/components/admin/fields";
 import { useRegisterAdminSave } from "@/components/admin/AdminSaveContext";
 import { useCmsStore } from "@/components/admin/useCmsStore";
 import { AdminButton, AdminCard, AdminInput, AdminLabel, AdminToast } from "@/components/admin/ui";
-import type { NewsletterSubscriber, SiteSettings } from "@/lib/cms/types";
-
 export default function AdminPhilosophyPage() {
   const { data, loading, reload } = useCmsStore();
-  const [settings, setSettings] = useState<SiteSettings | null>(null);
-  const [subs, setSubs] = useState<NewsletterSubscriber[]>([]);
+  if (loading || !data) {
+    return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
+  }
+  return (
+    <AdminPhilosophyEditor key={data.settings.updated_at} data={data} reload={reload} />
+  );
+}
+
+function AdminPhilosophyEditor({
+  data,
+  reload,
+}: {
+  data: CmsStoreResponse;
+  reload: () => Promise<void>;
+}) {
+  const [settings, setSettings] = useState(() => structuredClone(data.settings));
+  const [subs, setSubs] = useState(() => [...data.newsletter]);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (data) {
-      setSettings(structuredClone(data.settings));
-      setSubs(data.newsletter);
-    }
-  }, [data]);
 
   const save = useCallback(async () => {
     if (!settings) return;
@@ -63,10 +69,6 @@ export default function AdminPhilosophyPage() {
     await deleteNewsletterById(id);
     setSubs((l) => l.filter((s) => s.id !== id));
     emitCmsRefresh();
-  }
-
-  if (loading || !settings) {
-    return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
   }
 
   return (

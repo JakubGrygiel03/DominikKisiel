@@ -1,5 +1,5 @@
-export function bandcampEmbedUrl(albumId: string): string {
-  return `https://bandcamp.com/EmbeddedPlayer/album=${albumId}/size=large/bgcol=151513/linkcol=d39058/tracklist=false/artwork=small/transparent=true/`;
+export function bandcampEmbedUrl(albumId: string, tracklist = false): string {
+  return `https://bandcamp.com/EmbeddedPlayer/album=${albumId}/size=large/bgcol=151513/linkcol=d39058/tracklist=${tracklist ? "true" : "false"}/artwork=small/transparent=true/`;
 }
 
 /** @alias bandcampEmbedUrl */

@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Image from "next/image";
 import { Disc3, Inbox, Music2, Users } from "lucide-react";
-import { patchSettings, uploadFile } from "@/lib/cms/cms-client";
+import { patchSettings, uploadFile, type CmsStoreResponse } from "@/lib/cms/cms-client";
 import { emitCmsRefresh } from "@/components/admin/AdminShell";
 import { LocalizedInput, LocalizedTextarea } from "@/components/admin/fields";
 import { useRegisterAdminSave } from "@/components/admin/AdminSaveContext";
@@ -15,22 +15,30 @@ import {
   AdminLabel,
   AdminToast,
 } from "@/components/admin/ui";
-import type { SiteSettings } from "@/lib/cms/types";
-
 export default function AdminDashboardPage() {
   const { data, loading, error, reload } = useCmsStore();
-  const [settings, setSettings] = useState<SiteSettings | null>(null);
+  if (loading || !data) {
+    return <p className="text-sm text-tekst-pomocniczy">{error || "Ładowanie pulpitu…"}</p>;
+  }
+  return (
+    <AdminDashboardEditor key={data.settings.updated_at} data={data} reload={reload} />
+  );
+}
+
+function AdminDashboardEditor({
+  data,
+  reload,
+}: {
+  data: CmsStoreResponse;
+  reload: () => Promise<void>;
+}) {
+  const [settings, setSettings] = useState(() => structuredClone(data.settings));
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<{ tone: "ok" | "err"; msg: string } | null>(null);
 
-  useEffect(() => {
-    if (data?.settings) setSettings(structuredClone(data.settings));
-  }, [data]);
-
   const featuredAlbum = useMemo(() => {
-    if (!data) return null;
     return data.albums.find((a) => a.is_featured_hero) ?? data.albums[0];
-  }, [data]);
+  }, [data.albums]);
 
   const save = useCallback(async () => {
     if (!settings) return;
@@ -56,14 +64,8 @@ export default function AdminDashboardPage() {
 
   async function onPortraitUpload(file: File) {
     const url = await uploadFile(file);
-    setSettings((s) => (s ? { ...s, portrait_url: url } : s));
+    setSettings((s) => ({ ...s, portrait_url: url }));
   }
-
-  if (loading || !data) {
-    return <p className="text-sm text-tekst-pomocniczy">{error || "Ładowanie pulpitu…"}</p>;
-  }
-
-  if (!settings) return null;
 
   const metrics = [
     { label: "Projekty", value: data.projects.length, icon: Music2 },

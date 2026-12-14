@@ -15,7 +15,7 @@ function isProtectedCmsApi(pathname: string): boolean {
   return true;
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (!isProtectedAdminPath(pathname) && !isProtectedCmsApi(pathname)) {

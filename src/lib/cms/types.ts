@@ -175,3 +175,11 @@ export type CmsStore = {
   inquiries: Inquiry[];
   newsletter: NewsletterSubscriber[];
 };
+
+/** Public payload — never includes inquiries or newsletter. */
+export type PublicCmsStore = {
+  settings: SiteSettings;
+  projects: Project[];
+  concerts: Concert[];
+  albums: Album[];
+};

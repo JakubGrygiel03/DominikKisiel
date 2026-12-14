@@ -255,7 +255,7 @@ export const defaultContent: CmsStore = {
     },
     {
       id: "c-gdansk",
-      event_date: "2024-01-01",
+      event_date: "2024–2025",
       event_time: "",
       city: "Gdańsk / Trójmiasto",
       venue: "Akademia Muzyczna w Gdańsku i sceny trójmiejskie",
@@ -333,9 +333,9 @@ export const defaultContent: CmsStore = {
       category: "autorskie",
       ensemble: "Solo Piano",
       description_pl:
-        "Rejestracja z inauguracji 52. MFPJ w Kaliszu (22.11.2025). Część artystyczna przewodu doktorskiego. Premiera w Hero.",
+        "Rejestracja z inauguracji 52. MFPJ w Kaliszu (22.11.2025). Część artystyczna przewodu doktorskiego.",
       description_en:
-        "Recording from the inauguration of the 52nd International Jazz Pianists Festival in Kalisz (22.11.2025). Artistic component of the PhD. Featured in Hero.",
+        "Recording from the inauguration of the 52nd International Jazz Pianists Festival in Kalisz (22.11.2025). Artistic component of the PhD.",
       cover_url: "/images/albums/live-in-kalisz-vol-2.jpg",
       bandcamp_url: "https://dominikkisiel.bandcamp.com/album/live-in-kalisz-pie-ni-vol-ii",
       bandcamp_album_id: "1949714841",

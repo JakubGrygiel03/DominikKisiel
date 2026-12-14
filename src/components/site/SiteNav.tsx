@@ -15,6 +15,31 @@ const NAV_LINKS = [
   { hash: "#kontakt", key: "contact" as const },
 ];
 
+function LangBtn({
+  code,
+  active,
+  onSelect,
+}: {
+  code: Lang;
+  active: Lang;
+  onSelect: (code: Lang) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(code)}
+      className={`focus-ring rounded px-2 py-1 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
+        active === code
+          ? "bg-[var(--czerwony)] text-white"
+          : "text-[var(--czarny)]/70 hover:text-[var(--czarny)]"
+      }`}
+      aria-pressed={active === code}
+    >
+      {code.toUpperCase()}
+    </button>
+  );
+}
+
 export function SiteNav() {
   const { lang, setLang, t } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -42,21 +67,6 @@ export function SiteNav() {
       window.removeEventListener("keydown", onKey);
     };
   }, [open, close]);
-
-  const LangBtn = ({ code }: { code: Lang }) => (
-    <button
-      type="button"
-      onClick={() => setLang(code)}
-      className={`focus-ring rounded px-2 py-1 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
-        lang === code
-          ? "bg-[var(--czerwony)] text-white"
-          : "text-[var(--czarny)]/70 hover:text-[var(--czarny)]"
-      }`}
-      aria-pressed={lang === code}
-    >
-      {code.toUpperCase()}
-    </button>
-  );
 
   return (
     <header
@@ -87,14 +97,14 @@ export function SiteNav() {
             </a>
           ))}
           <div className="ml-2 flex items-center gap-1 border-l border-[var(--obramowanie)] pl-3">
-            <LangBtn code="pl" />
-            <LangBtn code="en" />
+            <LangBtn code="pl" active={lang} onSelect={setLang} />
+            <LangBtn code="en" active={lang} onSelect={setLang} />
           </div>
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <LangBtn code="pl" />
-          <LangBtn code="en" />
+          <LangBtn code="pl" active={lang} onSelect={setLang} />
+          <LangBtn code="en" active={lang} onSelect={setLang} />
           <button
             type="button"
             className="focus-ring inline-flex h-10 w-10 items-center justify-center border border-[var(--obramowanie)]"

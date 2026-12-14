@@ -10,6 +10,7 @@ import type {
   InquiryStatus,
   NewsletterSubscriber,
   Project,
+  PublicCmsStore,
   SiteSettings,
 } from "./types";
 
@@ -20,6 +21,15 @@ function revalidatePublic() {
   } catch {
     /* ignore outside request context */
   }
+}
+
+function toPublicStore(store: CmsStore): PublicCmsStore {
+  return {
+    settings: store.settings,
+    projects: store.projects.filter((p) => p.is_visible),
+    concerts: store.concerts.filter((c) => c.status === "published"),
+    albums: store.albums,
+  };
 }
 
 /* ───────── Local / Demo implementations ───────── */
@@ -136,7 +146,7 @@ async function localDeleteSubscriber(id: string): Promise<boolean> {
   return store.newsletter.length < before;
 }
 
-/* ───────── Supabase implementations (thin wrappers) ───────── */
+/* ───────── Supabase implementations ───────── */
 
 async function supabaseGetStore(): Promise<CmsStore> {
   const { createClient } = await import("@/lib/supabase/server");
@@ -173,6 +183,40 @@ async function supabaseGetStore(): Promise<CmsStore> {
   };
 }
 
+async function supabaseGetPublicStore(): Promise<PublicCmsStore> {
+  const { createClient } = await import("@/lib/supabase/server");
+  const supabase = await createClient();
+
+  const [settingsRes, projectsRes, concertsRes, albumsRes] = await Promise.all([
+    supabase.from("site_settings").select("*").eq("id", 1).single(),
+    supabase.from("projects").select("*").eq("is_visible", true).order("sort_order"),
+    supabase
+      .from("concerts")
+      .select("*")
+      .eq("status", "published")
+      .order("sort_order"),
+    supabase.from("albums").select("*").order("sort_order"),
+  ]);
+
+  if (settingsRes.error || !settingsRes.data) {
+    return toPublicStore(await localGetStore());
+  }
+
+  const row = settingsRes.data as Record<string, unknown>;
+  return {
+    settings: {
+      ...(row as unknown as SiteSettings),
+      rider_items: (row.rider_items as SiteSettings["rider_items"]) || [],
+      awards: (row.awards as SiteSettings["awards"]) || [],
+      media_mentions: (row.media_mentions as SiteSettings["media_mentions"]) || [],
+      press_quotes: (row.press_quotes as SiteSettings["press_quotes"]) || [],
+    },
+    projects: (projectsRes.data as Project[]) || [],
+    concerts: (concertsRes.data as Concert[]) || [],
+    albums: (albumsRes.data as Album[]) || [],
+  };
+}
+
 /* ───────── Public API ───────── */
 
 export async function getCmsStore(): Promise<CmsStore> {
@@ -186,92 +230,109 @@ export async function getCmsStore(): Promise<CmsStore> {
   return localGetStore();
 }
 
-export async function updateSettings(patch: Partial<SiteSettings>): Promise<SiteSettings> {
+export async function getPublicStore(): Promise<PublicCmsStore> {
   if (isSupabaseConfigured()) {
     try {
-      const { createClient } = await import("@/lib/supabase/server");
-      const supabase = await createClient();
-      const { data, error } = await supabase
-        .from("site_settings")
-        .update({ ...patch, updated_at: new Date().toISOString() })
-        .eq("id", 1)
-        .select()
-        .single();
-      if (!error && data) {
-        revalidatePublic();
-        return data as unknown as SiteSettings;
-      }
+      return await supabaseGetPublicStore();
     } catch {
-      /* fall through */
+      return toPublicStore(await localGetStore());
     }
+  }
+  return toPublicStore(await localGetStore());
+}
+
+export async function updateSettings(patch: Partial<SiteSettings>): Promise<SiteSettings> {
+  if (isSupabaseConfigured()) {
+    const { createClient } = await import("@/lib/supabase/server");
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("site_settings")
+      .update({ ...patch, updated_at: new Date().toISOString() })
+      .eq("id", 1)
+      .select()
+      .single();
+    if (error || !data) {
+      throw new Error(error?.message || "Failed to update settings");
+    }
+    revalidatePublic();
+    return data as unknown as SiteSettings;
   }
   return localUpdateSettings(patch);
 }
 
 export async function saveProjects(projects: Project[]): Promise<Project[]> {
   if (isSupabaseConfigured()) {
-    try {
-      const { createClient } = await import("@/lib/supabase/server");
-      const supabase = await createClient();
-      for (const p of projects) {
-        await supabase.from("projects").upsert(p);
-      }
-      revalidatePublic();
-      return projects;
-    } catch {
-      /* fall through */
-    }
+    const { createClient } = await import("@/lib/supabase/server");
+    const supabase = await createClient();
+    const { error } = await supabase.from("projects").upsert(projects);
+    if (error) throw new Error(error.message);
+    revalidatePublic();
+    return projects;
   }
   return localSaveProjects(projects);
 }
 
 export async function saveConcerts(concerts: Concert[]): Promise<Concert[]> {
   if (isSupabaseConfigured()) {
-    try {
-      const { createClient } = await import("@/lib/supabase/server");
-      const supabase = await createClient();
-      for (const c of concerts) {
-        await supabase.from("concerts").upsert(c);
-      }
-      revalidatePublic();
-      return concerts;
-    } catch {
-      /* fall through */
-    }
+    const { createClient } = await import("@/lib/supabase/server");
+    const supabase = await createClient();
+    const { error } = await supabase.from("concerts").upsert(concerts);
+    if (error) throw new Error(error.message);
+    revalidatePublic();
+    return concerts;
   }
   return localSaveConcerts(concerts);
 }
 
 export async function saveAlbums(albums: Album[]): Promise<Album[]> {
   if (isSupabaseConfigured()) {
-    try {
-      const { createClient } = await import("@/lib/supabase/server");
-      const supabase = await createClient();
-      for (const a of albums) {
-        await supabase.from("albums").upsert(a);
-      }
-      revalidatePublic();
-      return albums;
-    } catch {
-      /* fall through */
-    }
+    const { createClient } = await import("@/lib/supabase/server");
+    const supabase = await createClient();
+    const { error } = await supabase.from("albums").upsert(albums);
+    if (error) throw new Error(error.message);
+    revalidatePublic();
+    return albums;
   }
   return localSaveAlbums(albums);
 }
 
 export async function deleteProject(id: string): Promise<void> {
+  if (isSupabaseConfigured()) {
+    const { createClient } = await import("@/lib/supabase/server");
+    const supabase = await createClient();
+    const { error } = await supabase.from("projects").delete().eq("id", id);
+    if (error) throw new Error(error.message);
+    revalidatePublic();
+    return;
+  }
   const store = await getCmsStore();
-  await saveProjects(store.projects.filter((p) => p.id !== id));
+  await localSaveProjects(store.projects.filter((p) => p.id !== id));
 }
 
 export async function deleteConcert(id: string): Promise<void> {
+  if (isSupabaseConfigured()) {
+    const { createClient } = await import("@/lib/supabase/server");
+    const supabase = await createClient();
+    const { error } = await supabase.from("concerts").delete().eq("id", id);
+    if (error) throw new Error(error.message);
+    revalidatePublic();
+    return;
+  }
   const store = await getCmsStore();
-  await saveConcerts(store.concerts.filter((c) => c.id !== id));
+  await localSaveConcerts(store.concerts.filter((c) => c.id !== id));
 }
 
 export async function deleteAlbum(id: string): Promise<void> {
+  if (isSupabaseConfigured()) {
+    const { createClient } = await import("@/lib/supabase/server");
+    const supabase = await createClient();
+    const { error } = await supabase.from("albums").delete().eq("id", id);
+    if (error) throw new Error(error.message);
+    revalidatePublic();
+    return;
+  }
   const store = await getCmsStore();
-  await saveAlbums(store.albums.filter((a) => a.id !== id));
+  await localSaveAlbums(store.albums.filter((a) => a.id !== id));
 }
 
 export async function createInquiry(input: {
@@ -282,30 +343,39 @@ export async function createInquiry(input: {
   city_date?: string;
   message: string;
 }): Promise<Inquiry> {
-  if (isSupabaseConfigured()) {
-    try {
-      const { createClient } = await import("@/lib/supabase/server");
-      const supabase = await createClient();
-      const { data, error } = await supabase
-        .from("inquiries")
-        .insert({
-          intent: input.intent,
-          sender_name: input.sender_name,
-          sender_email: input.sender_email,
-          project_name: input.project_name || "",
-          city_date: input.city_date || "",
-          message: input.message,
-          status: "new" as InquiryStatus,
-          private_note: "",
-        })
-        .select()
-        .single();
-      if (!error && data) return data as Inquiry;
-    } catch {
-      /* fall through */
-    }
+  if (!isSupabaseConfigured()) {
+    return localCreateInquiry(input);
   }
-  return localCreateInquiry(input);
+
+  const payload = {
+    intent: input.intent,
+    sender_name: input.sender_name,
+    sender_email: input.sender_email,
+    project_name: input.project_name || "",
+    city_date: input.city_date || "",
+    message: input.message,
+    status: "new" as InquiryStatus,
+    private_note: "",
+  };
+
+  const { hasServiceRole, createAdminClient } = await import("@/lib/supabase/admin");
+  if (hasServiceRole()) {
+    const admin = createAdminClient();
+    const { data, error } = await admin.from("inquiries").insert(payload).select().single();
+    if (error || !data) throw new Error(error?.message || "Failed to create inquiry");
+    return data as Inquiry;
+  }
+
+  // Anon insert without .select() (RLS allows INSERT, not SELECT)
+  const { createClient } = await import("@/lib/supabase/server");
+  const supabase = await createClient();
+  const { error } = await supabase.from("inquiries").insert(payload);
+  if (error) throw new Error(error.message);
+  return {
+    id: newId("inq"),
+    created_at: new Date().toISOString(),
+    ...payload,
+  };
 }
 
 export async function updateInquiry(
@@ -313,33 +383,27 @@ export async function updateInquiry(
   patch: Partial<Pick<Inquiry, "status" | "private_note">>,
 ): Promise<Inquiry | null> {
   if (isSupabaseConfigured()) {
-    try {
-      const { createClient } = await import("@/lib/supabase/server");
-      const supabase = await createClient();
-      const { data, error } = await supabase
-        .from("inquiries")
-        .update(patch)
-        .eq("id", id)
-        .select()
-        .single();
-      if (!error && data) return data as Inquiry;
-    } catch {
-      /* fall through */
-    }
+    const { createClient } = await import("@/lib/supabase/server");
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("inquiries")
+      .update(patch)
+      .eq("id", id)
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    return data as Inquiry;
   }
   return localUpdateInquiry(id, patch);
 }
 
 export async function deleteInquiry(id: string): Promise<boolean> {
   if (isSupabaseConfigured()) {
-    try {
-      const { createClient } = await import("@/lib/supabase/server");
-      const supabase = await createClient();
-      const { error } = await supabase.from("inquiries").delete().eq("id", id);
-      if (!error) return true;
-    } catch {
-      /* fall through */
-    }
+    const { createClient } = await import("@/lib/supabase/server");
+    const supabase = await createClient();
+    const { error } = await supabase.from("inquiries").delete().eq("id", id);
+    if (error) throw new Error(error.message);
+    return true;
   }
   return localDeleteInquiry(id);
 }
@@ -349,39 +413,49 @@ export async function subscribeNewsletter(input: {
   lang: "pl" | "en";
   source?: string;
 }): Promise<NewsletterSubscriber | { exists: true }> {
-  if (isSupabaseConfigured()) {
-    try {
-      const { createClient } = await import("@/lib/supabase/server");
-      const supabase = await createClient();
-      const email = input.email.trim().toLowerCase();
-      const { data, error } = await supabase
-        .from("newsletter_subscribers")
-        .insert({
-          email,
-          lang: input.lang,
-          source: input.source || "website",
-        })
-        .select()
-        .single();
-      if (error?.code === "23505") return { exists: true };
-      if (!error && data) return data as NewsletterSubscriber;
-    } catch {
-      /* fall through */
-    }
+  if (!isSupabaseConfigured()) {
+    return localSubscribeNewsletter(input);
   }
-  return localSubscribeNewsletter(input);
+
+  const email = input.email.trim().toLowerCase();
+  const payload = {
+    email,
+    lang: input.lang,
+    source: input.source || "website",
+  };
+
+  const { hasServiceRole, createAdminClient } = await import("@/lib/supabase/admin");
+  if (hasServiceRole()) {
+    const admin = createAdminClient();
+    const { data, error } = await admin
+      .from("newsletter_subscribers")
+      .insert(payload)
+      .select()
+      .single();
+    if (error?.code === "23505") return { exists: true };
+    if (error || !data) throw new Error(error?.message || "Failed to subscribe");
+    return data as NewsletterSubscriber;
+  }
+
+  const { createClient } = await import("@/lib/supabase/server");
+  const supabase = await createClient();
+  const { error } = await supabase.from("newsletter_subscribers").insert(payload);
+  if (error?.code === "23505") return { exists: true };
+  if (error) throw new Error(error.message);
+  return {
+    id: newId("nl"),
+    created_at: new Date().toISOString(),
+    ...payload,
+  };
 }
 
 export async function deleteSubscriber(id: string): Promise<boolean> {
   if (isSupabaseConfigured()) {
-    try {
-      const { createClient } = await import("@/lib/supabase/server");
-      const supabase = await createClient();
-      const { error } = await supabase.from("newsletter_subscribers").delete().eq("id", id);
-      if (!error) return true;
-    } catch {
-      /* fall through */
-    }
+    const { createClient } = await import("@/lib/supabase/server");
+    const supabase = await createClient();
+    const { error } = await supabase.from("newsletter_subscribers").delete().eq("id", id);
+    if (error) throw new Error(error.message);
+    return true;
   }
   return localDeleteSubscriber(id);
 }

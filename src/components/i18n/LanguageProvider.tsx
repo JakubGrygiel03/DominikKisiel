@@ -4,9 +4,8 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { dictionaries, type Dictionary, type Lang } from "@/lib/i18n/dictionaries";
@@ -20,22 +19,34 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const STORAGE_KEY = "dk-lang";
+const LANG_CHANGE_EVENT = "dk-lang-change";
+
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(LANG_CHANGE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(LANG_CHANGE_EVENT, onStoreChange);
+  };
+}
+
+function getLangSnapshot(): Lang {
+  const stored = window.localStorage.getItem(STORAGE_KEY);
+  if (stored === "pl" || stored === "en") return stored;
+  return "pl";
+}
+
+function getServerLangSnapshot(): Lang {
+  return "pl";
+}
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("pl");
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY) as Lang | null;
-    if (stored === "pl" || stored === "en") {
-      setLangState(stored);
-      document.documentElement.lang = stored;
-    }
-  }, []);
+  const lang = useSyncExternalStore(subscribe, getLangSnapshot, getServerLangSnapshot);
 
   const setLang = useCallback((next: Lang) => {
-    setLangState(next);
     window.localStorage.setItem(STORAGE_KEY, next);
     document.documentElement.lang = next;
+    window.dispatchEvent(new Event(LANG_CHANGE_EVENT));
   }, []);
 
   const value = useMemo(

@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
-import { cmsNewId, patchSettings } from "@/lib/cms/cms-client";
+import { cmsNewId, patchSettings, type CmsStoreResponse } from "@/lib/cms/cms-client";
 import { emitCmsRefresh } from "@/components/admin/AdminShell";
 import { LocalizedTextarea } from "@/components/admin/fields";
 import { useAdminLanguage } from "@/components/admin/AdminLanguageProvider";
@@ -15,18 +15,25 @@ import {
   AdminLabel,
   AdminToast,
 } from "@/components/admin/ui";
-import type { SiteSettings } from "@/lib/cms/types";
-
 export default function AdminEpkPage() {
   const { data, loading, reload } = useCmsStore();
-  const [settings, setSettings] = useState<SiteSettings | null>(null);
+  if (loading || !data) {
+    return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
+  }
+  return <AdminEpkEditor key={data.settings.updated_at} data={data} reload={reload} />;
+}
+
+function AdminEpkEditor({
+  data,
+  reload,
+}: {
+  data: CmsStoreResponse;
+  reload: () => Promise<void>;
+}) {
+  const [settings, setSettings] = useState(() => structuredClone(data.settings));
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const { lang } = useAdminLanguage();
-
-  useEffect(() => {
-    if (data?.settings) setSettings(structuredClone(data.settings));
-  }, [data]);
 
   const save = useCallback(async () => {
     if (!settings) return;
@@ -45,10 +52,6 @@ export default function AdminEpkPage() {
   }, [settings, reload]);
 
   useRegisterAdminSave({ onPublish: save, busy });
-
-  if (loading || !settings) {
-    return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
-  }
 
   const shortLen = lang === "pl" ? settings.bio_short_pl.length : settings.bio_short_en.length;
   const longLen = lang === "pl" ? settings.bio_long_pl.length : settings.bio_long_en.length;

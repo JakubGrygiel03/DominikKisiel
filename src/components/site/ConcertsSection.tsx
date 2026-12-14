@@ -12,11 +12,24 @@ type ConcertsSectionProps = {
 
 type Tab = "upcoming" | "archive";
 
-function formatEventDate(dateStr: string, lang: "pl" | "en", time?: string) {
+function formatEventDate(
+  dateStr: string,
+  lang: "pl" | "en",
+  time?: string,
+  kind?: "upcoming" | "archive",
+) {
   if (!dateStr) return "";
+  // Year-only or multi-year label (e.g. "2018", "2024–2025")
+  if (/^\d{4}([–-]\d{4})?$/.test(dateStr)) {
+    return dateStr.replace("-", "–");
+  }
   const parts = dateStr.split("-");
   if (parts.length === 3 && parts[0].length === 4) {
     const [y, m, d] = parts;
+    // Archive placeholders YYYY-01-01 → show year only
+    if (kind === "archive" && m === "01" && d === "01") {
+      return y;
+    }
     const formatted = lang === "pl" ? `${d}.${m}.${y}` : `${y}-${m}-${d}`;
     return time ? `${formatted} · ${time}` : formatted;
   }
@@ -106,7 +119,12 @@ export function ConcertsSection({ concerts, settings }: ConcertsSectionProps) {
             <ul className="divide-y divide-[var(--obramowanie)] rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)]">
               {list.map((concert) => {
                 const details = pickLocalized(lang, concert.details_pl, concert.details_en);
-                const dateLabel = formatEventDate(concert.event_date, lang, concert.event_time);
+                const dateLabel = formatEventDate(
+                  concert.event_date,
+                  lang,
+                  concert.event_time,
+                  concert.kind,
+                );
                 return (
                   <li
                     key={concert.id}

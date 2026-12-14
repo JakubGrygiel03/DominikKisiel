@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Calendar,
   Disc3,
@@ -31,6 +31,7 @@ export function AdminSidebar({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
 
   const contentItems: NavItem[] = [
     { href: "/admin", label: "Hero", icon: LayoutDashboard },
@@ -53,7 +54,7 @@ export function AdminSidebar({
 
   async function handleLogout() {
     await fetch("/api/cms/auth/logout", { method: "POST" });
-    window.location.href = "/admin/logowanie";
+    router.push("/admin/logowanie");
   }
 
   function linkClass(href: string) {

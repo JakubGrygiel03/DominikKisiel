@@ -29,12 +29,28 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  useEffect(() => {
-    void loadMeta();
-  }, [loadMeta, pathname]);
+  const [drawerForPath, setDrawerForPath] = useState(pathname);
+  if (drawerForPath !== pathname) {
+    setDrawerForPath(pathname);
+    setDrawerOpen(false);
+  }
 
   useEffect(() => {
-    setDrawerOpen(false);
+    let cancelled = false;
+    void (async () => {
+      try {
+        const store = await fetchCmsStore();
+        if (!cancelled) {
+          setUnread(store.meta.unreadInquiries);
+          setAuthMode(store.meta.authMode);
+        }
+      } catch {
+        /* ignore */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [pathname]);
 
   useEffect(() => {

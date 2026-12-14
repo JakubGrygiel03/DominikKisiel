@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import {
   cmsNewId,
   deleteConcertById,
   patchSettings,
   putConcerts,
+  type CmsStoreResponse,
 } from "@/lib/cms/cms-client";
 import { emitCmsRefresh } from "@/components/admin/AdminShell";
 import { LocalizedTextarea } from "@/components/admin/fields";
@@ -26,21 +27,30 @@ type PresetFilter = "all" | "upcoming" | "archive" | "draft";
 
 export default function AdminConcertsPage() {
   const { data, loading, reload } = useCmsStore();
-  const [concerts, setConcerts] = useState<Concert[]>([]);
-  const [stagesPl, setStagesPl] = useState("");
-  const [stagesEn, setStagesEn] = useState("");
+  if (loading || !data) {
+    return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
+  }
+  return <AdminConcertsEditor key={data.settings.updated_at} data={data} reload={reload} />;
+}
+
+function AdminConcertsEditor({
+  data,
+  reload,
+}: {
+  data: CmsStoreResponse;
+  reload: () => Promise<void>;
+}) {
+  const [concerts, setConcerts] = useState(() =>
+    [...data.concerts].sort((a, b) => a.sort_order - b.sort_order),
+  );
+  const [stagesPl, setStagesPl] = useState(() => data.settings.stages_strip_pl);
+  const [stagesEn, setStagesEn] = useState(() => data.settings.stages_strip_en);
   const [preset, setPreset] = useState<PresetFilter>("all");
   const [filterKind, setFilterKind] = useState<ConcertKind | "all">("all");
   const [filterStatus, setFilterStatus] = useState<ConcertStatus | "all">("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  useEffect(() => {
-    if (!data) return;
-    setConcerts([...data.concerts].sort((a, b) => a.sort_order - b.sort_order));
-    setStagesPl(data.settings.stages_strip_pl);
-    setStagesEn(data.settings.stages_strip_en);
-  }, [data]);
 
   const filtered = useMemo(() => {
     return concerts.filter((c) => {
@@ -100,8 +110,6 @@ export default function AdminConcertsPage() {
     emitCmsRefresh();
     await reload();
   }
-
-  if (loading) return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
 
   return (
     <div className="space-y-4">

@@ -1,7 +1,7 @@
 ﻿"use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { patchSettings } from "@/lib/cms/cms-client";
+import { useCallback, useState } from "react";
+import { patchSettings, type CmsStoreResponse } from "@/lib/cms/cms-client";
 import { emitCmsRefresh } from "@/components/admin/AdminShell";
 import { LocalizedInput, LocalizedTextarea } from "@/components/admin/fields";
 import { useRegisterAdminSave } from "@/components/admin/AdminSaveContext";
@@ -11,13 +11,24 @@ import type { SiteSettings } from "@/lib/cms/types";
 
 export default function AdminSettingsPage() {
   const { data, loading, reload } = useCmsStore();
-  const [settings, setSettings] = useState<SiteSettings | null>(null);
+  if (loading || !data) {
+    return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
+  }
+  return (
+    <AdminSettingsEditor key={data.settings.updated_at} data={data} reload={reload} />
+  );
+}
+
+function AdminSettingsEditor({
+  data,
+  reload,
+}: {
+  data: CmsStoreResponse;
+  reload: () => Promise<void>;
+}) {
+  const [settings, setSettings] = useState(() => structuredClone(data.settings));
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (data?.settings) setSettings(structuredClone(data.settings));
-  }, [data]);
 
   const save = useCallback(async () => {
     if (!settings) return;
@@ -35,10 +46,6 @@ export default function AdminSettingsPage() {
   }, [settings, reload]);
 
   useRegisterAdminSave({ onPublish: save, publishLabel: "Opublikuj zmiany", busy });
-
-  if (loading || !settings || !data) {
-    return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
-  }
 
   const field = (key: keyof SiteSettings, label: string) => (
     <div key={String(key)}>

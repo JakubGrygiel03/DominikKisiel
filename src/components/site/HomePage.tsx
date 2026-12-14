@@ -1,6 +1,6 @@
 "use client";
 
-import type { CmsStore } from "@/lib/cms/types";
+import type { PublicCmsStore } from "@/lib/cms/types";
 import { SiteNav } from "./SiteNav";
 import { SiteFooter } from "./SiteFooter";
 import { HeroSection } from "./HeroSection";
@@ -13,7 +13,7 @@ import { EpkSection } from "./EpkSection";
 import { ContactSection } from "./ContactSection";
 
 type HomePageProps = {
-  store: CmsStore;
+  store: PublicCmsStore;
 };
 
 export function HomePage({ store }: HomePageProps) {

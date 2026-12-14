@@ -81,7 +81,7 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
         <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" delay={0.1}>
           {filtered.map((album) => (
             <StaggerItem key={album.id}>
-              <article className="editorial-card flex h-full flex-col overflow-hidden">
+              <article className="editorial-card group flex h-full flex-col overflow-hidden">
                 <div className="overflow-hidden">
                   <EditorialArtwork
                     src={album.cover_url}
@@ -161,7 +161,7 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
               {selected.bandcamp_album_id ? (
                 <iframe
                   title={`Bandcamp — ${selected.title}`}
-                  src={bandcampAlbumEmbedUrl(selected.bandcamp_album_id)}
+                  src={bandcampAlbumEmbedUrl(selected.bandcamp_album_id, false)}
                   seamless
                   width="100%"
                   height="120"

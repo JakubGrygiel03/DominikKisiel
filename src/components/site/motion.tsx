@@ -34,7 +34,7 @@ export function Reveal({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, margin: "-8% 0px -8% 0px" }}
+      viewport={{ once, amount: "some", margin: "0px 0px -20px 0px" }}
       transition={{ duration: 0.7, delay, ease }}
       {...props}
     >
@@ -63,7 +63,7 @@ export function Stagger({
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "-6% 0px" }}
+      viewport={{ once: true, amount: "some", margin: "0px 0px -20px 0px" }}
       variants={{
         hidden: {},
         show: {

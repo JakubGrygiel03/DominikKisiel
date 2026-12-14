@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Image from "next/image";
 import { Plus, Star, Trash2 } from "lucide-react";
 import {
@@ -8,6 +8,7 @@ import {
   deleteAlbumById,
   putAlbums,
   uploadFile,
+  type CmsStoreResponse,
 } from "@/lib/cms/cms-client";
 import { emitCmsRefresh } from "@/components/admin/AdminShell";
 import { LocalizedTextarea } from "@/components/admin/fields";
@@ -23,19 +24,32 @@ import {
 } from "@/components/admin/ui";
 import type { Album, AlbumCategory } from "@/lib/cms/types";
 
+function sortAlbums(list: Album[]) {
+  return [...list].sort((a, b) => a.sort_order - b.sort_order);
+}
+
 export default function AdminDiscographyPage() {
   const { data, loading, reload } = useCmsStore();
-  const [albums, setAlbums] = useState<Album[]>([]);
+  if (loading || !data) {
+    return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
+  }
+  return (
+    <AdminDiscographyEditor key={data.settings.updated_at} data={data} reload={reload} />
+  );
+}
+
+function AdminDiscographyEditor({
+  data,
+  reload,
+}: {
+  data: CmsStoreResponse;
+  reload: () => Promise<void>;
+}) {
+  const [albums, setAlbums] = useState(() => sortAlbums(data.albums));
   const [category, setCategory] = useState<AlbumCategory | "all">("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (data?.albums) {
-      setAlbums([...data.albums].sort((a, b) => a.sort_order - b.sort_order));
-    }
-  }, [data]);
 
   const filtered = useMemo(() => {
     if (category === "all") return albums;
@@ -101,8 +115,6 @@ export default function AdminDiscographyPage() {
     emitCmsRefresh();
     await reload();
   }
-
-  if (loading) return <p className="text-sm text-tekst-pomocniczy">Ładowanie…</p>;
 
   return (
     <div className="space-y-4">
