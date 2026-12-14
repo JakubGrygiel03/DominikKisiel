@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
 import type { SiteSettings } from "@/lib/cms/types";
+import { Reveal } from "./motion";
 
 type EducationSectionProps = {
   settings: SiteSettings;
@@ -65,40 +66,41 @@ export function EducationSection({ settings }: EducationSectionProps) {
     <section id="edukacja" className="border-b border-[var(--obramowanie)] bg-[var(--powierzchnia-ciepla)]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <h2 className="font-serif text-3xl font-medium sm:text-4xl">{heading}</h2>
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-[var(--tekst-pomocniczy)] sm:text-base">
+          <Reveal>
+            <p className="section-eyebrow">{lang === "pl" ? "Edukacja" : "Education"}</p>
+            <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-5xl">{heading}</h2>
+            <div className="mt-6 space-y-4 text-sm leading-relaxed text-[var(--czarny)]/80 sm:text-base">
               <p>{p1}</p>
               <p>{p2}</p>
             </div>
             <a
               href="#kontakt"
-              className="focus-ring mt-8 inline-flex font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--czerwony)] hover:underline"
+              className="focus-ring mt-8 inline-flex border-b border-[var(--czerwony)] pb-0.5 text-sm font-medium text-[var(--czerwony)]"
             >
               {t.education.workshopsCta}
             </a>
-          </div>
+          </Reveal>
 
-          <div className="space-y-6">
-            <article className="rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)] p-5 sm:p-6">
+          <Reveal delay={0.12} className="space-y-6">
+            <article className="editorial-card p-5 sm:p-6">
               <h3 className="font-serif text-xl">{patroniteTitle}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
+              <p className="mt-3 text-sm leading-relaxed text-[var(--czarny)]/75">
                 {patroniteDesc}
               </p>
               <a
                 href={settings.patronite_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-ring mt-5 inline-flex items-center gap-2 rounded-sm bg-[var(--czerwony)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-white hover:bg-[var(--czerwony-hover)]"
+                className="btn-primary mt-5 inline-flex items-center gap-2"
               >
                 {t.education.patroniteCta}
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden />
               </a>
             </article>
 
-            <article className="rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)] p-5 sm:p-6">
+            <article className="editorial-card p-5 sm:p-6">
               <h3 className="font-serif text-xl">{t.education.newsletterTitle}</h3>
-              <p className="mt-2 text-sm text-[var(--tekst-pomocniczy)]">{t.education.newsletterBody}</p>
+              <p className="mt-2 text-sm text-[var(--czarny)]/75">{t.education.newsletterBody}</p>
               <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3 sm:flex-row">
                 <label className="sr-only" htmlFor="newsletter-email">
                   E-mail
@@ -137,7 +139,7 @@ export function EducationSection({ settings }: EducationSectionProps) {
                 </p>
               ) : null}
             </article>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

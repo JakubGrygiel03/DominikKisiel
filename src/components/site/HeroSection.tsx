@@ -1,16 +1,21 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import { EditorialArtwork } from "@/components/EditorialArtwork";
 import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
 import type { Album, SiteSettings } from "@/lib/cms/types";
+import { FadeIn } from "./motion";
 
 type HeroSectionProps = {
   settings: SiteSettings;
   featuredAlbum: Album | undefined;
 };
 
+const ease = [0.22, 1, 0.36, 1] as const;
+
 export function HeroSection({ settings, featuredAlbum }: HeroSectionProps) {
   const { lang, t } = useLanguage();
+  const reduce = useReducedMotion();
 
   const eyebrow = pickLocalized(lang, settings.hero_eyebrow_pl, settings.hero_eyebrow_en);
   const title = pickLocalized(lang, settings.hero_title_pl, settings.hero_title_en);
@@ -22,70 +27,99 @@ export function HeroSection({ settings, featuredAlbum }: HeroSectionProps) {
     settings.featured_release_label_en,
   );
 
+  const item = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 22 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.75, delay, ease },
+        };
+
   return (
-    <section id="hero" className="border-b border-[var(--obramowanie)] bg-[var(--papier)]">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-14">
-        <div className="order-2 space-y-6 lg:order-1">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--czerwony)]">
+    <section id="hero" className="relative overflow-hidden border-b border-[var(--obramowanie)]">
+      <div
+        className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(156,100,78,0.12),transparent_68%)]"
+        aria-hidden
+      />
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-24">
+        <div className="order-2 space-y-7 lg:order-1">
+          <motion.p className="section-eyebrow" {...item(0.05)}>
             {eyebrow}
-          </p>
-          <h1 className="font-serif text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+          </motion.p>
+          <motion.h1
+            className="font-serif text-5xl font-medium leading-[0.98] tracking-[-0.03em] text-[var(--czarny)] sm:text-6xl lg:text-7xl"
+            {...item(0.12)}
+          >
             {title}
-          </h1>
-          <p className="max-w-xl text-base leading-relaxed text-[var(--tekst-pomocniczy)] sm:text-lg">
+          </motion.h1>
+          <motion.p
+            className="max-w-xl text-base leading-relaxed text-[var(--tekst-pomocniczy)] sm:text-lg"
+            {...item(0.2)}
+          >
             {subtitle}
-          </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <a
-              href="#odsluch"
-              className="focus-ring inline-flex items-center justify-center rounded-sm bg-[var(--czerwony)] px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-white transition-colors hover:bg-[var(--czerwony-hover)]"
-            >
+          </motion.p>
+          <motion.div className="flex flex-wrap gap-3 pt-1" {...item(0.28)}>
+            <a href="#odsluch" className="focus-ring btn-primary">
               {t.hero.listen}
             </a>
-            <a
-              href="#kontakt"
-              className="focus-ring inline-flex items-center justify-center rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)] px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--czarny)] transition-colors hover:border-[var(--czerwony)]"
-            >
+            <a href="#kontakt" className="focus-ring btn-ghost">
               {t.hero.booking}
             </a>
-          </div>
+          </motion.div>
 
           {settings.featured_release_visible && featuredAlbum ? (
-            <div className="mt-4 rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)] p-4 sm:p-5">
-              <div className="flex flex-wrap items-start justify-between gap-3">
+            <motion.div
+              className="relative mt-2 overflow-hidden border border-[var(--obramowanie)] bg-[var(--bialy)] p-5 sm:p-6"
+              {...item(0.36)}
+            >
+              <div className="absolute inset-y-0 left-0 w-[3px] bg-[var(--czerwony)]" aria-hidden />
+              <div className="flex flex-wrap items-start justify-between gap-3 pl-2">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--czerwony)]">
-                    {releaseLabel}
-                  </span>
-                  <p className="mt-1 font-serif text-lg leading-snug">{featuredAlbum.title}</p>
-                  <p className="mt-1 text-sm text-[var(--tekst-pomocniczy)]">
+                  <span className="section-eyebrow">{releaseLabel}</span>
+                  <p className="mt-2 font-serif text-xl leading-snug text-[var(--czarny)] sm:text-2xl">
+                    {featuredAlbum.title}
+                  </p>
+                  <p className="mt-2 text-sm text-[var(--tekst-pomocniczy)]">
                     {[featuredAlbum.year, featuredAlbum.label, featuredAlbum.ensemble]
                       .filter(Boolean)
                       .join(" · ")}
                   </p>
                 </div>
                 {featuredAlbum.year === "2026" ? (
-                  <span className="rounded-sm bg-[var(--czerwony)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white">
+                  <span className="bg-[var(--czerwony)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white">
                     {lang === "pl" ? "Nowe" : "New"}
                   </span>
                 ) : null}
               </div>
-            </div>
+            </motion.div>
           ) : null}
         </div>
 
-        <div className="order-1 lg:order-2">
-          <EditorialArtwork
-            src={settings.portrait_url}
-            title={title}
-            subtitle={caption}
-            year={settings.portrait_year}
-            alt={title}
-            aspect="hero"
-            className="shadow-sm"
-            priority
-          />
-        </div>
+        <FadeIn className="order-1 lg:order-2" delay={0.15}>
+          <div className="relative">
+            <div
+              className="absolute -inset-3 -z-10 bg-[linear-gradient(145deg,rgba(156,100,78,0.12),transparent_55%)]"
+              aria-hidden
+            />
+            <EditorialArtwork
+              src={settings.portrait_url}
+              title={title}
+              subtitle={caption}
+              year={settings.portrait_year}
+              alt={title}
+              aspect="hero"
+              className="shadow-[0_30px_60px_-36px_rgba(1,1,1,0.55)]"
+              priority
+            />
+            {caption ? (
+              <p className="mt-4 max-w-sm font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--tekst-pomocniczy)]">
+                {caption}
+                {settings.portrait_year ? ` · ${settings.portrait_year}` : ""}
+              </p>
+            ) : null}
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

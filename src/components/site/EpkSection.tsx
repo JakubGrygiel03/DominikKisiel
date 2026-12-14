@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
 import type { SiteSettings } from "@/lib/cms/types";
+import { Reveal } from "./motion";
 
 type BioMode = "short" | "long";
 
@@ -33,9 +34,13 @@ export function EpkSection({ settings }: EpkSectionProps) {
   }
 
   return (
-    <section id="epk" className="border-b border-[var(--obramowanie)] bg-[var(--papier)]">
+    <section id="epk" className="border-b border-[var(--obramowanie)]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <h2 className="font-serif text-3xl font-medium sm:text-4xl">{t.epk.title}</h2>
+        <Reveal>
+          <p className="section-eyebrow">EPK</p>
+          <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-5xl">{t.epk.title}</h2>
+          <div className="hairline mt-8 max-w-md" />
+        </Reveal>
 
         <div className="mt-8 flex gap-2">
           {(["short", "long"] as const).map((mode) => (
@@ -79,7 +84,7 @@ export function EpkSection({ settings }: EpkSectionProps) {
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
                 href="/rider"
-                className="focus-ring inline-flex rounded-sm bg-[var(--czerwony)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-white hover:bg-[var(--czerwony-hover)]"
+                className="btn-primary inline-flex"
               >
                 {t.epk.openRider}
               </Link>

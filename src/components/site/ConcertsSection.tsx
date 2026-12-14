@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
 import type { Concert, SiteSettings } from "@/lib/cms/types";
+import { Reveal } from "./motion";
 
 type ConcertsSectionProps = {
   concerts: Concert[];
@@ -46,9 +47,13 @@ export function ConcertsSection({ concerts, settings }: ConcertsSectionProps) {
   const list = tab === "upcoming" ? upcoming : archive;
 
   return (
-    <section id="koncerty" className="border-b border-[var(--obramowanie)] bg-[var(--papier)]">
+    <section id="koncerty" className="border-b border-[var(--obramowanie)]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <h2 className="font-serif text-3xl font-medium sm:text-4xl">{t.concerts.title}</h2>
+        <Reveal>
+          <p className="section-eyebrow">{lang === "pl" ? "Kalendarium" : "Calendar"}</p>
+          <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-5xl">{t.concerts.title}</h2>
+          <div className="hairline mt-8 max-w-md" />
+        </Reveal>
 
         <div
           className="mt-8 flex gap-2 border-b border-[var(--obramowanie)]"
@@ -75,8 +80,8 @@ export function ConcertsSection({ concerts, settings }: ConcertsSectionProps) {
 
         <div className="mt-8" role="tabpanel">
           {tab === "upcoming" && upcoming.length === 0 ? (
-            <div className="rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)] p-6 sm:p-8">
-              <h3 className="font-serif text-2xl">{t.concerts.emptyTitle}</h3>
+            <div className="editorial-card p-6 sm:p-8">
+              <h3 className="font-serif text-2xl font-medium">{t.concerts.emptyTitle}</h3>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
                 {t.concerts.emptyBody}
               </p>

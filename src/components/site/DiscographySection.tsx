@@ -6,6 +6,7 @@ import { EditorialArtwork } from "@/components/EditorialArtwork";
 import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
 import type { Album, AlbumCategory } from "@/lib/cms/types";
 import { bandcampAlbumEmbedUrl } from "@/lib/site/embeds";
+import { Reveal, Stagger, StaggerItem } from "./motion";
 
 type Filter = "all" | AlbumCategory;
 
@@ -51,17 +52,21 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
   ];
 
   return (
-    <section id="dyskografia" className="border-b border-[var(--obramowanie)] bg-[var(--papier)]">
+    <section id="dyskografia" className="border-b border-[var(--obramowanie)]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <h2 className="font-serif text-3xl font-medium sm:text-4xl">{t.discography.title}</h2>
+        <Reveal>
+          <p className="section-eyebrow">{lang === "pl" ? "Katalog" : "Catalog"}</p>
+          <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-5xl">{t.discography.title}</h2>
+          <div className="hairline mt-8 max-w-md" />
+        </Reveal>
 
-        <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label={t.discography.title}>
+        <Reveal className="mt-8 flex flex-wrap gap-2" role="group" aria-label={t.discography.title} delay={0.08}>
           {filters.map((f) => (
             <button
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`focus-ring rounded-sm border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
+              className={`focus-ring border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
                 filter === f.id
                   ? "border-[var(--czerwony)] bg-[var(--czerwony)] text-white"
                   : "border-[var(--obramowanie)] bg-[var(--bialy)] text-[var(--tekst-pomocniczy)] hover:border-[var(--czerwony)]"
@@ -71,23 +76,27 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
               {f.label}
             </button>
           ))}
-        </div>
+        </Reveal>
 
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" delay={0.1}>
           {filtered.map((album) => (
-            <li key={album.id}>
-              <article className="flex h-full flex-col rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)]">
-                <EditorialArtwork
-                  src={album.cover_url}
-                  title={album.title}
-                  subtitle={album.ensemble}
-                  year={album.year}
-                  label={album.label}
-                  aspect="square"
-                  className="rounded-none border-0 border-b border-[var(--obramowanie)]"
-                />
-                <div className="flex flex-1 flex-col p-4">
-                  <h3 className="font-serif text-lg leading-snug">{album.title}</h3>
+            <StaggerItem key={album.id}>
+              <article className="editorial-card flex h-full flex-col overflow-hidden">
+                <div className="overflow-hidden">
+                  <EditorialArtwork
+                    src={album.cover_url}
+                    title={album.title}
+                    subtitle={album.ensemble}
+                    year={album.year}
+                    label={album.label}
+                    aspect="square"
+                    className="rounded-none border-0 border-b border-[var(--obramowanie)] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <h3 className="font-serif text-lg font-medium leading-snug text-[var(--czarny)]">
+                    {album.title}
+                  </h3>
                   <p className="mt-1 font-mono text-[11px] text-[var(--tekst-pomocniczy)]">
                     {[album.year, album.label].filter(Boolean).join(" · ")}
                   </p>
@@ -95,15 +104,15 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
                   <button
                     type="button"
                     onClick={() => setSelected(album)}
-                    className="focus-ring mt-4 self-start font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--czerwony)] hover:underline"
+                    className="focus-ring mt-4 self-start border-b border-[var(--czerwony)] pb-0.5 text-sm font-medium text-[var(--czerwony)]"
                   >
                     {t.discography.details}
                   </button>
                 </div>
               </article>
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
       </div>
 
       {selected ? (

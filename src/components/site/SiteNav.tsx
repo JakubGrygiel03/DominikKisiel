@@ -18,8 +18,16 @@ const NAV_LINKS = [
 export function SiteNav() {
   const { lang, setLang, t } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const close = useCallback(() => setOpen(false), []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -51,10 +59,16 @@ export function SiteNav() {
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--obramowanie)] bg-[var(--bialy)]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <header
+      className={`sticky top-0 z-50 border-b transition-[background,box-shadow,border-color] duration-300 ${
+        scrolled
+          ? "border-[var(--obramowanie)] bg-[rgba(255,255,255,0.9)] shadow-[0_10px_30px_-24px_rgba(1,1,1,0.45)] backdrop-blur-md"
+          : "border-transparent bg-[var(--bialy)]"
+      }`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         <Link href="/#hero" className="focus-ring group min-w-0" onClick={close}>
-          <span className="font-serif text-xl tracking-wide text-[var(--czarny)] sm:text-2xl">
+          <span className="font-serif text-xl tracking-wide text-[var(--czarny)] transition-colors group-hover:text-[var(--czerwony)] sm:text-2xl">
             DOMINIK KISIEL
           </span>
           <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--tekst-pomocniczy)]">
@@ -67,7 +81,7 @@ export function SiteNav() {
             <a
               key={item.hash}
               href={item.hash}
-              className="focus-ring text-sm text-[var(--czarny)] transition-colors hover:text-[var(--czerwony)]"
+              className="focus-ring relative text-sm text-[var(--czarny)] transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-[var(--czerwony)] after:transition-[width] after:duration-300 hover:text-[var(--czerwony)] hover:after:w-full"
             >
               {t.nav[item.key]}
             </a>
@@ -83,7 +97,7 @@ export function SiteNav() {
           <LangBtn code="en" />
           <button
             type="button"
-            className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded border border-[var(--obramowanie)]"
+            className="focus-ring inline-flex h-10 w-10 items-center justify-center border border-[var(--obramowanie)]"
             aria-expanded={open}
             aria-label={open ? t.nav.close : t.nav.menu}
             onClick={() => setOpen((v) => !v)}

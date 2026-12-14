@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { InquiryIntent, SiteSettings } from "@/lib/cms/types";
+import { Reveal } from "./motion";
 
 const INTENTS: InquiryIntent[] = ["booking", "workshops", "media", "collaboration"];
 
@@ -83,12 +84,16 @@ export function ContactSection({ settings }: ContactSectionProps) {
   )}&body=${encodeURIComponent(briefText)}`;
 
   const inputClass =
-    "focus-ring w-full rounded-sm border border-[var(--obramowanie)] bg-[var(--bialy)] px-3 py-2.5 text-sm";
+    "focus-ring w-full border border-[var(--obramowanie)] bg-[var(--bialy)] px-3 py-2.5 text-sm transition-colors focus:border-[var(--czerwony)]";
 
   return (
     <section id="kontakt" className="bg-[var(--papier)]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <h2 className="font-serif text-3xl font-medium sm:text-4xl">{t.contact.title}</h2>
+        <Reveal>
+          <p className="section-eyebrow">{lang === "pl" ? "Booking" : "Booking"}</p>
+          <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-5xl">{t.contact.title}</h2>
+          <div className="hairline mt-8 max-w-md" />
+        </Reveal>
 
         <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label={t.contact.title}>
           {INTENTS.map((key) => (
@@ -220,7 +225,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
             <button
               type="submit"
               disabled={submitting}
-              className="focus-ring rounded-sm bg-[var(--czerwony)] px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-white hover:bg-[var(--czerwony-hover)] disabled:opacity-60"
+              className="btn-primary disabled:opacity-60"
             >
               {t.contact.send}
             </button>
