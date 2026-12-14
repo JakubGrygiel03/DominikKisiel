@@ -5,14 +5,17 @@ alwaysApply: true
 
 # Visual Identity & Factual Integrity Guardrails (Dominik Kisiel)
 
-## 1. Exact Color Palette (from Trzy Wiatry — NEVER revert to dark-only/purple/gold-only mocks)
-- Primary page background (public & CMS workspace): `#F4EFE8` (`--papier` / `--krem`)
-- Sticky navigation, CMS sidebar, primary cards & inputs: `#FFFFFF` (`--bialy` / `--nav`)
-- Primary ink text & dark contrast sections (Listening section, Footer): `#010101` (`--czarny`)
-- Primary accent (CTAs, active tabs/filters, unread badges, scrollbar): `#9C644E` (`--czerwony`, hover `#83513D`)
-- Secondary accent (hover highlights, `::selection`, dark-section accents): `#D39058` (`--ceglany`)
-- Muted stone hairlines/borders: `#AAA9A5` (`--szary`)
-- Muted body text for WCAG AA contrast: `#57534D` on light, `#B8B4AC` on `#010101`.
+## 1. Exact Color Palette — "ECM Editorial Silence" (Walnut, Cream, Beige & Espresso)
+- Primary page background (public & CMS workspace): `#FAF3E5` (warm cream paper)
+- Sticky navigation, CMS sidebar, elevated cards, inputs & Projects section surface: `#FFFFFF` (crisp white)
+- Elevated warm surface (Philosophy/Education section, hover tints): `#EFE7D9` (warm beige)
+- Primary ink text: `#1E1B13` (deep espresso brown)
+- Secondary muted text (WCAG AA): `#4F453C` (muted taupe-brown)
+- Primary accent (CTAs, active tabs/filters, unread badges, scrollbar): `#604528` (walnut brown, hover `#4A341D`)
+- Secondary warm accent (selection, dark-section highlights, subtle lines): `#C8A878` (warm brass / muted ochre) and `#857465` (dim walnut)
+- Hairline borders: `#D8CFC2` (light surface) / `rgba(250, 243, 229, 0.16)` (dark surface)
+- Dark contrast sections (`#odsluch` Listening section & Footer): `#181510` (deep espresso-black) with `#FAF3E5` primary text, `#C7BFAF` muted text, and `#C8A878` highlights.
+- Status colors: success `#4A6B4E`, warning `#B57234`, destructive `#A63D3D`.
 
 ## 2. Typography & Mobile CSS Rules
 - Load Google Fonts via `next/font/google` with `subsets: ["latin", "latin-ext"]`: `Cormorant Garamond` (headings), `Geist` or `Inter` (body/UI), `Space Mono` (labels/dates/rider).

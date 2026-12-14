@@ -31,7 +31,7 @@ function LangBtn({
       className={`focus-ring rounded px-2 py-1 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
         active === code
           ? "bg-[var(--czerwony)] text-white"
-          : "text-[var(--czarny)]/70 hover:text-[var(--czarny)]"
+          : "text-[var(--tekst-pomocniczy)] hover:text-[var(--czarny)]"
       }`}
       aria-pressed={active === code}
     >
@@ -72,7 +72,7 @@ export function SiteNav() {
     <header
       className={`sticky top-0 z-50 border-b transition-[background,box-shadow,border-color] duration-300 ${
         scrolled
-          ? "border-[var(--obramowanie)] bg-[rgba(255,255,255,0.9)] shadow-[0_10px_30px_-24px_rgba(1,1,1,0.45)] backdrop-blur-md"
+          ? "border-[var(--obramowanie)] bg-[rgba(255,255,255,0.9)] shadow-[0_10px_30px_-24px_rgba(30,27,19,0.45)] backdrop-blur-md"
           : "border-transparent bg-[var(--bialy)]"
       }`}
     >

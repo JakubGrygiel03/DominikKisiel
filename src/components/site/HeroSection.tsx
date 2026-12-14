@@ -37,9 +37,9 @@ export function HeroSection({ settings, featuredAlbum }: HeroSectionProps) {
         };
 
   return (
-    <section id="hero" className="relative overflow-hidden border-b border-[var(--obramowanie)]">
+    <section id="hero" className="relative overflow-hidden border-b border-[var(--obramowanie)] bg-[var(--papier)]">
       <div
-        className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(156,100,78,0.12),transparent_68%)]"
+        className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(96,69,40,0.12),transparent_68%)]"
         aria-hidden
       />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-24">
@@ -99,7 +99,7 @@ export function HeroSection({ settings, featuredAlbum }: HeroSectionProps) {
         <FadeIn className="order-1 lg:order-2" delay={0.15}>
           <div className="relative">
             <div
-              className="absolute -inset-3 -z-10 bg-[linear-gradient(145deg,rgba(156,100,78,0.12),transparent_55%)]"
+              className="absolute -inset-3 -z-10 bg-[linear-gradient(145deg,rgba(96,69,40,0.12),transparent_55%)]"
               aria-hidden
             />
             <EditorialArtwork
@@ -109,7 +109,7 @@ export function HeroSection({ settings, featuredAlbum }: HeroSectionProps) {
               year={settings.portrait_year}
               alt={title}
               aspect="hero"
-              className="shadow-[0_30px_60px_-36px_rgba(1,1,1,0.55)]"
+              className="shadow-[0_30px_60px_-36px_rgba(30,27,19,0.55)]"
               priority
             />
             {caption ? (

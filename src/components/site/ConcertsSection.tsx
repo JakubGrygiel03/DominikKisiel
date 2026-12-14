@@ -60,7 +60,7 @@ export function ConcertsSection({ concerts, settings }: ConcertsSectionProps) {
   const list = tab === "upcoming" ? upcoming : archive;
 
   return (
-    <section id="koncerty" className="border-b border-[var(--obramowanie)]">
+    <section id="koncerty" className="border-b border-[var(--obramowanie)] bg-[var(--papier)]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <Reveal>
           <p className="section-eyebrow">{lang === "pl" ? "Kalendarium" : "Calendar"}</p>

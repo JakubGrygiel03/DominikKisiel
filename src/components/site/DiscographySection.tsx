@@ -52,7 +52,7 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
   ];
 
   return (
-    <section id="dyskografia" className="border-b border-[var(--obramowanie)]">
+    <section id="dyskografia" className="border-b border-[var(--obramowanie)] bg-[var(--papier)]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <Reveal>
           <p className="section-eyebrow">{lang === "pl" ? "Katalog" : "Catalog"}</p>

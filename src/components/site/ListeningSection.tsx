@@ -24,7 +24,7 @@ export function ListeningSection({ settings, featuredAlbum }: ListeningSectionPr
   return (
     <section
       id="odsluch"
-      className="border-b border-[var(--obramowanie-ciemne)] bg-[var(--czarny)] text-white"
+      className="border-b border-[var(--obramowanie-ciemne)] bg-[var(--ciemna-sekcja)] text-[var(--papier)]"
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <Reveal>
@@ -55,7 +55,7 @@ export function ListeningSection({ settings, featuredAlbum }: ListeningSectionPr
                 height="352"
                 loading="lazy"
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                className="block min-h-[352px] w-full border-0 bg-[#151513]"
+                className="block min-h-[352px] w-full border-0 bg-[var(--ciemna-sekcja)]"
               />
             </div>
           </aside>

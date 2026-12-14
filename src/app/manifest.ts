@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Oficjalna strona i Studio CMS Dominika Kisiela",
     start_url: "/",
     display: "standalone",
-    background_color: "#F4EFE8",
-    theme_color: "#9C644E",
+    background_color: "#FAF3E5",
+    theme_color: "#604528",
     lang: "pl",
     icons: [
       {

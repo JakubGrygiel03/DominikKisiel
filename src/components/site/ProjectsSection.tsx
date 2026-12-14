@@ -24,7 +24,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
   };
 
   return (
-    <section id="projekty" className="border-b border-[var(--obramowanie)]">
+    <section id="projekty" className="border-b border-[var(--obramowanie)] bg-[var(--bialy)]">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <Reveal>
           <p className="section-eyebrow">{lang === "pl" ? "Projekty" : "Projects"}</p>
@@ -38,7 +38,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             const description = pickLocalized(lang, project.description_pl, project.description_en);
             return (
               <StaggerItem key={project.id}>
-                <article className="editorial-card flex h-full flex-col p-5 sm:p-7">
+                <article className="editorial-card flex h-full flex-col bg-[var(--papier)] p-5 sm:p-7">
                   <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--czerwony)]">
                     {project.tag}
                   </span>

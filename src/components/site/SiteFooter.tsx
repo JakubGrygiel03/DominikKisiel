@@ -22,7 +22,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
   const city = pickLocalized(lang, settings.city_country_pl, settings.city_country_en);
 
   return (
-    <footer className="border-t border-[var(--obramowanie-ciemne)] bg-[var(--czarny)] text-white">
+    <footer className="border-t border-[var(--obramowanie-ciemne)] bg-[var(--ciemna-sekcja)] text-[var(--papier)]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-3">
@@ -44,14 +44,14 @@ export function SiteFooter({ settings }: SiteFooterProps) {
             </p>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/rider" className="focus-ring text-[var(--tekst-ciemne-muted)] hover:text-white">
+                <Link href="/rider" className="focus-ring text-[var(--tekst-ciemne-muted)] hover:text-[var(--papier)]">
                   {t.footer.rider}
                 </Link>
               </li>
               <li>
                 <Link
                   href="/polityka-prywatnosci"
-                  className="focus-ring text-[var(--tekst-ciemne-muted)] hover:text-white"
+                  className="focus-ring text-[var(--tekst-ciemne-muted)] hover:text-[var(--papier)]"
                 >
                   {t.footer.privacy}
                 </Link>
@@ -59,7 +59,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
               <li>
                 <Link
                   href="/admin"
-                  className="focus-ring text-[var(--tekst-ciemne-muted)] hover:text-white"
+                  className="focus-ring text-[var(--tekst-ciemne-muted)] hover:text-[var(--papier)]"
                 >
                   {t.footer.artistPanel}
                 </Link>

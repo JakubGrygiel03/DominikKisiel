@@ -68,14 +68,14 @@ export function EditorialArtwork({
         <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
           <div className="pointer-events-none absolute inset-0 opacity-40" aria-hidden>
             <svg className="h-full w-full" viewBox="0 0 200 200" preserveAspectRatio="none">
-              <line x1="24" y1="20" x2="24" y2="180" stroke="#9C644E" strokeWidth="0.6" />
-              <line x1="48" y1="20" x2="48" y2="180" stroke="#AAA9A5" strokeWidth="0.5" />
-              <line x1="72" y1="20" x2="72" y2="180" stroke="#9C644E" strokeWidth="0.6" />
-              <line x1="96" y1="20" x2="96" y2="180" stroke="#AAA9A5" strokeWidth="0.5" />
-              <line x1="120" y1="20" x2="120" y2="180" stroke="#D39058" strokeWidth="0.6" />
-              <line x1="144" y1="20" x2="144" y2="180" stroke="#AAA9A5" strokeWidth="0.5" />
-              <line x1="168" y1="20" x2="168" y2="180" stroke="#9C644E" strokeWidth="0.6" />
-              <circle cx="100" cy="100" r="36" fill="none" stroke="#D39058" strokeWidth="0.5" opacity="0.5" />
+              <line x1="24" y1="20" x2="24" y2="180" stroke="#604528" strokeWidth="0.6" />
+              <line x1="48" y1="20" x2="48" y2="180" stroke="#D8CFC2" strokeWidth="0.5" />
+              <line x1="72" y1="20" x2="72" y2="180" stroke="#604528" strokeWidth="0.6" />
+              <line x1="96" y1="20" x2="96" y2="180" stroke="#D8CFC2" strokeWidth="0.5" />
+              <line x1="120" y1="20" x2="120" y2="180" stroke="#C8A878" strokeWidth="0.6" />
+              <line x1="144" y1="20" x2="144" y2="180" stroke="#D8CFC2" strokeWidth="0.5" />
+              <line x1="168" y1="20" x2="168" y2="180" stroke="#604528" strokeWidth="0.6" />
+              <circle cx="100" cy="100" r="36" fill="none" stroke="#C8A878" strokeWidth="0.5" opacity="0.5" />
             </svg>
           </div>
           <div className="relative z-10">
