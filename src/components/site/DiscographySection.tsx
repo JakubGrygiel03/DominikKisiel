@@ -14,10 +14,14 @@ type DiscographySectionProps = {
   albums: Album[];
 };
 
+const MOBILE_PREVIEW = 4;
+
 export function DiscographySection({ albums }: DiscographySectionProps) {
   const { lang, t } = useLanguage();
   const [filter, setFilter] = useState<Filter>("all");
   const [selected, setSelected] = useState<Album | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [isPhone, setIsPhone] = useState(false);
 
   const sorted = useMemo(
     () => [...albums].sort((a, b) => a.sort_order - b.sort_order),
@@ -29,7 +33,26 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
     return sorted.filter((a) => a.category === filter);
   }, [filter, sorted]);
 
+  const visible = useMemo(() => {
+    if (!isPhone || expanded) return filtered;
+    return filtered.slice(0, MOBILE_PREVIEW);
+  }, [filtered, isPhone, expanded]);
+
+  const canToggle = isPhone && filtered.length > MOBILE_PREVIEW;
+
   const closeModal = useCallback(() => setSelected(null), []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsPhone(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    setExpanded(false);
+  }, [filter]);
 
   useEffect(() => {
     if (!selected) return;
@@ -78,8 +101,13 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
           ))}
         </Reveal>
 
-        <Stagger className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" delay={0.1}>
-          {filtered.map((album) => (
+        {/* key={filter} remounts stagger so filtered cards aren't stuck at opacity:0 */}
+        <Stagger
+          key={`${filter}-${expanded ? "open" : "peek"}-${visible.length}`}
+          className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          delay={0.1}
+        >
+          {visible.map((album) => (
             <StaggerItem key={album.id}>
               <article className="editorial-card group flex h-full flex-col overflow-hidden">
                 <div className="overflow-hidden">
@@ -113,6 +141,21 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
             </StaggerItem>
           ))}
         </Stagger>
+
+        {canToggle ? (
+          <div className="mt-8 flex justify-center md:hidden">
+            <button
+              type="button"
+              onClick={() => setExpanded((v) => !v)}
+              className="focus-ring border border-[var(--obramowanie)] bg-[var(--papier)] px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--czarny)] transition-colors hover:border-[var(--czerwony)] hover:text-[var(--czerwony)]"
+              aria-expanded={expanded}
+            >
+              {expanded
+                ? t.discography.showLess
+                : `${t.discography.showMore} (${filtered.length - MOBILE_PREVIEW})`}
+            </button>
+          </div>
+        ) : null}
       </div>
 
       {selected ? (

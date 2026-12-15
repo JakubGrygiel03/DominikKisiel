@@ -43,6 +43,8 @@ export const dictionaries = {
       collab: "Duety i współprace",
       details: "Szczegóły",
       close: "Zamknij",
+      showMore: "Rozwiń katalog",
+      showLess: "Zwiń",
     },
     education: {
       workshopsCta: "Zaproś na warsztaty →",
@@ -143,6 +145,8 @@ export const dictionaries = {
       collab: "Duos & collaborations",
       details: "Details",
       close: "Close",
+      showMore: "Show more",
+      showLess: "Show less",
     },
     education: {
       workshopsCta: "Invite for workshops →",
