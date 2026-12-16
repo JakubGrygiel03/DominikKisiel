@@ -9,11 +9,11 @@ export function PrivacyPage() {
   const pl = (
     <>
       <p>
-        Niniejsza polityka opisuje przetwarzanie danych na oficjalnej stronie dominikkisiel.pl
+        Niniejsza polityka opisuje przetwarzanie danych na oficjalnej stronie kisieldominik.pl
         (formularz kontaktowy, zapis do powiadomień o koncertach, pliki techniczne).
       </p>
       <h2 className="mt-8 font-serif text-xl">Administrator</h2>
-      <p className="mt-2">Dominik Kisiel, Gdańsk, Polska — kontakt: kontakt@dominikkisiel.pl</p>
+      <p className="mt-2">Dominik Kisiel, Gdańsk, Polska — kontakt: booking@kisieldominik.pl</p>
       <h2 className="mt-8 font-serif text-xl">Zakres danych</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5">
         <li>Formularz bookingowy: imię, e-mail, treść wiadomości, opcjonalnie projekt i termin.</li>
@@ -41,11 +41,11 @@ export function PrivacyPage() {
   const en = (
     <>
       <p>
-        This policy describes data processing on the official dominikkisiel.pl website (contact
+        This policy describes data processing on the official kisieldominik.pl website (contact
         form, concert notifications signup, technical logs).
       </p>
       <h2 className="mt-8 font-serif text-xl">Controller</h2>
-      <p className="mt-2">Dominik Kisiel, Gdańsk, Poland — kontakt@dominikkisiel.pl</p>
+      <p className="mt-2">Dominik Kisiel, Gdańsk, Poland — booking@kisieldominik.pl</p>
       <h2 className="mt-8 font-serif text-xl">Data we collect</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5">
         <li>Booking form: name, email, message, optional project and date.</li>

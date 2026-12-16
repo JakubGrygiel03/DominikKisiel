@@ -15,7 +15,7 @@ insert into public.site_settings (
   patronite_description_pl, patronite_description_en, patronite_url,
   bio_short_pl, bio_short_en, bio_long_pl, bio_long_en,
   stages_strip_pl, stages_strip_en,
-  booking_email, city_country_pl, city_country_en,
+  booking_email, management_line_pl, management_line_en, contract_note_pl, contract_note_en, city_country_pl, city_country_en,
   bandcamp_url, spotify_url, spotify_embed_url, youtube_url, youtube_video_url, instagram_url, facebook_url,
   seo_title_pl, seo_title_en, seo_description_pl, seo_description_en,
   section_order,
@@ -46,7 +46,12 @@ insert into public.site_settings (
   'Dominik Kisiel was born in 1994 in Lublin and has long lived, created and taught in Gdańsk.',
   'Kalisz CKiS · Akademia Muzyczna w Gdańsku · Bielska Zadymka Jazzowa · Jazz nad Odrą · Polskie Radio Katowice · NOVUM Jazz Festival',
   'Kalisz CKiS · Academy of Music in Gdańsk · Bielska Zadymka Jazzowa · Jazz on the Odra · Polish Radio Katowice · NOVUM Jazz Festival',
-  'kontakt@dominikkisiel.pl', 'Gdańsk, Polska', 'Gdańsk, Poland',
+  'booking@kisieldominik.pl',
+  'Management & Booking: Jakub Grygiel',
+  'Management & Booking: Jakub Grygiel',
+  'Koncerty realizowane na podstawie umowy o dzieło. ZAiKS po stronie organizatora.',
+  'Concerts are performed under a contract for a specific work (umowa o dzieło). ZAiKS clearance is the organiser’s responsibility.',
+  'Gdańsk, Polska', 'Gdańsk, Poland',
   'https://dominikkisiel.bandcamp.com',
   'https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ',
   'https://open.spotify.com/embed/artist/0z9KFAGvboZjTA1Li0OYuJ?utm_source=generator&theme=0',
@@ -85,9 +90,22 @@ on conflict (id) do update set
 -- Hide legacy inactive booking cards if they still exist in an older DB
 update public.projects set is_visible = false where id in ('p-duo', 'p-collab');
 
-insert into public.concerts (id, event_date, city, venue, project_name, details_pl, details_en, kind, status, sort_order) values
-('c-kalisz-2025', '2025-11-22', 'Kalisz', 'Centrum Kultury i Sztuki', 'Solo Piano', 'Inauguracja 52. MFPJ — Live in Kalisz, Pieśni vol. II', 'Inauguration of the 52nd International Jazz Pianists Festival', 'archive', 'published', 1)
-on conflict (id) do nothing;
+insert into public.concerts (id, event_date, event_time, city, venue, project_name, details_pl, details_en, ticket_url, event_url, kind, status, sort_order) values
+('c-oliva-2027', '2027-01-10', '', 'Gdańsk', 'Oliwski Ratusz Kultury', 'Dominik Kisiel / Dominik Bukowski — Nowe Trio', 'Godzina do potwierdzenia w CMS (planowane 18:00 lub 19:00).', 'Start time to be confirmed in CMS (planned 18:00 or 19:00).', '', '', 'upcoming', 'published', 1),
+('c-piano-perspectives-2027', '2027-04', '', 'Gdynia', 'Piano Perspectives', 'Solo Piano + Warsztaty', 'Data dzienna do uzupełnienia w CMS.', 'Exact day to be filled in via CMS.', '', '', 'upcoming', 'published', 2),
+('c-kalisz-2025', '2025-11-22', '', 'Kalisz', 'Centrum Kultury i Sztuki', 'Solo Piano', 'Inauguracja 52. MFPJ — Live in Kalisz, Pieśni vol. II', 'Inauguration of the 52nd International Jazz Pianists Festival', '', '', 'archive', 'published', 10)
+on conflict (id) do update set
+  event_date = excluded.event_date,
+  city = excluded.city,
+  venue = excluded.venue,
+  project_name = excluded.project_name,
+  details_pl = excluded.details_pl,
+  details_en = excluded.details_en,
+  ticket_url = excluded.ticket_url,
+  event_url = excluded.event_url,
+  kind = excluded.kind,
+  status = excluded.status,
+  sort_order = excluded.sort_order;
 
 insert into public.albums (id, title, year, label, category, ensemble, description_pl, description_en, cover_url, bandcamp_url, bandcamp_album_id, spotify_url, is_featured_hero, is_vibrant_records, sort_order) values
 ('al-kalisz', 'Live in Kalisz, Pieśni – vol. II (Pieśni Mocy)', '2026', 'Vibrant Records', 'autorskie', 'Solo Piano', 'Rejestracja z inauguracji 52. MFPJ w Kaliszu (22.11.2025). Część artystyczna przewodu doktorskiego.', 'Recording from the inauguration of the 52nd International Jazz Pianists Festival in Kalisz (22.11.2025). Artistic component of the PhD.', '/images/albums/live-in-kalisz-vol-2.jpg', 'https://dominikkisiel.bandcamp.com/album/live-in-kalisz-pie-ni-vol-ii', '1949714841', 'https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ', true, true, 1),

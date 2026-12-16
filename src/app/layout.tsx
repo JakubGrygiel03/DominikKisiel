@@ -28,11 +28,15 @@ export const metadata: Metadata = {
   },
   description:
     "Oficjalna strona Dominika Kisiela — pianisty jazzowego, improwizatora i wykładowcy Akademii Muzycznej w Gdańsku.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://dominikkisiel.pl"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://kisieldominik.pl"),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Dominik Kisiel — Pianist · Improviser",
     description:
       "Koncerty, dyskografia, EPK i booking — Dominik Kisiel, Gdańsk.",
+    url: "https://kisieldominik.pl",
     locale: "pl_PL",
     alternateLocale: "en_GB",
     type: "website",

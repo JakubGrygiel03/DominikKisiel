@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
 import type { InquiryIntent, SiteSettings } from "@/lib/cms/types";
 import { Reveal } from "./motion";
 
@@ -270,14 +271,36 @@ export function ContactSection({ settings }: ContactSectionProps) {
               </p>
               <a
                 href={`mailto:${settings.booking_email}`}
-                className="focus-ring mt-3 block font-serif text-2xl text-[var(--czarny)] hover:text-[var(--czerwony)]"
+                className="focus-ring mt-3 block break-all font-serif text-2xl text-[var(--czarny)] hover:text-[var(--czerwony)]"
               >
                 {settings.booking_email}
               </a>
-              <p className="mt-4 text-[0.95rem] text-[var(--tekst-pomocniczy)]">
+              <p className="mt-3 text-[0.95rem] text-[var(--tekst-pomocniczy)]">
+                {pickLocalized(lang, settings.management_line_pl, settings.management_line_en)}
+              </p>
+              <p className="mt-2 text-[0.95rem] text-[var(--tekst-pomocniczy)]">
                 {pickCity(lang, settings)}
               </p>
+              <p className="mt-4 text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
+                {pickLocalized(lang, settings.contract_note_pl, settings.contract_note_en)}
+              </p>
               <ul className="mt-6 space-y-2 border-t border-[var(--obramowanie)] pt-5">
+                <li>
+                  <Link
+                    href="/rider"
+                    className="focus-ring inline-flex text-[0.95rem] font-medium text-[var(--czarny)] underline-offset-4 hover:text-[var(--czerwony)] hover:underline"
+                  >
+                    {t.footer.rider}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/press-kit"
+                    className="focus-ring inline-flex text-[0.95rem] font-medium text-[var(--czarny)] underline-offset-4 hover:text-[var(--czerwony)] hover:underline"
+                  >
+                    {t.footer.pressKit}
+                  </Link>
+                </li>
                 {socialLinks.map((link) => (
                   <li key={link.label}>
                     <a

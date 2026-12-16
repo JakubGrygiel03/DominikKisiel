@@ -74,53 +74,71 @@ export function EpkSection({ settings }: EpkSectionProps) {
         </div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-2">
-          <div>
-            <h3 className="font-serif text-xl">{t.epk.riderTitle}</h3>
-            <p className="mt-2 text-sm text-[var(--tekst-pomocniczy)]">
-              {lang === "pl"
-                ? "Techniczny rider fortepianowy i press sheet do wydruku."
-                : "Technical piano rider and press sheet for print."}
-            </p>
-            {settings.rider_items.length > 0 ? (
-              <ul className="mt-4 list-disc space-y-1.5 pl-5 text-[0.95rem] leading-relaxed text-[var(--czarny)]">
-                {[...settings.rider_items]
-                  .sort((a, b) => a.sort_order - b.sort_order)
-                  .slice(0, 4)
-                  .map((item) => (
-                    <li key={item.id}>{pickLocalized(lang, item.text_pl, item.text_en)}</li>
-                  ))}
-              </ul>
-            ) : null}
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link
-                href="/rider"
-                className="btn-primary inline-flex"
-              >
-                {t.epk.openRider}
-              </Link>
-              {settings.rider_pdf_url ? (
-                <a
-                  href={settings.rider_pdf_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="focus-ring inline-flex items-center gap-1 rounded-sm border border-[var(--obramowanie)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] hover:border-[var(--czerwony)]"
-                >
-                  {t.epk.downloadPdf}
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                </a>
+          <div className="space-y-8">
+            <div>
+              <h3 className="font-serif text-xl">{t.epk.riderTitle}</h3>
+              <p className="mt-2 text-sm text-[var(--tekst-pomocniczy)]">
+                {lang === "pl"
+                  ? "Wyłącznie technikalia dla realizatorów i organizatorów — Solo Piano oraz Kwartet / Trio."
+                  : "Technical requirements for production and organisers only — Solo Piano and Quartet / Trio."}
+              </p>
+              {settings.rider_items.length > 0 ? (
+                <ul className="mt-4 list-disc space-y-1.5 pl-5 text-[0.95rem] leading-relaxed text-[var(--czarny)]">
+                  {[...settings.rider_items]
+                    .sort((a, b) => a.sort_order - b.sort_order)
+                    .slice(0, 4)
+                    .map((item) => (
+                      <li key={item.id}>{pickLocalized(lang, item.text_pl, item.text_en)}</li>
+                    ))}
+                </ul>
+              ) : null}
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link href="/rider" className="btn-primary inline-flex">
+                  {t.epk.openRider}
+                </Link>
+                {settings.rider_pdf_url ? (
+                  <a
+                    href={settings.rider_pdf_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-ring inline-flex items-center gap-1 rounded-sm border border-[var(--obramowanie)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] hover:border-[var(--czerwony)]"
+                  >
+                    {t.epk.downloadPdf}
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                  </a>
+                ) : null}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="font-serif text-xl">{t.epk.pressKitTitle}</h3>
+              <p className="mt-2 text-sm text-[var(--tekst-pomocniczy)]">
+                {lang === "pl"
+                  ? "Pakiet dla mediów i festiwali: bio, wyróżnienia, albumy, linki i zdjęcia z podpisami."
+                  : "Media pack for press and festivals: bio, highlights, albums, links and credited photos."}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link href="/press-kit" className="btn-ghost inline-flex">
+                  {t.epk.openPressKit}
+                </Link>
+                {settings.press_photos_url ? (
+                  <a
+                    href={settings.press_photos_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-ring inline-flex items-center gap-1 text-sm text-[var(--czerwony)]"
+                  >
+                    {t.epk.photos}
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                  </a>
+                ) : null}
+              </div>
+              {settings.press_photos_credit ? (
+                <p className="mt-2 font-mono text-[11px] text-[var(--tekst-pomocniczy)]">
+                  {lang === "pl" ? "Fot." : "Photo"}: {settings.press_photos_credit}
+                </p>
               ) : null}
             </div>
-            {settings.press_photos_url ? (
-              <a
-                href={settings.press_photos_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="focus-ring mt-3 inline-flex items-center gap-1 text-sm text-[var(--czerwony)]"
-              >
-                {t.epk.photos}
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-              </a>
-            ) : null}
           </div>
 
           <div className="space-y-8">

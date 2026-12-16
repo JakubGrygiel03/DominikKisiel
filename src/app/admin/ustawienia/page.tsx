@@ -149,6 +149,25 @@ function AdminSettingsEditor({
             onChangeEn={(v) => setSettings({ ...settings, city_country_en: v })}
           />
         </div>
+        <div className="mt-4">
+          <LocalizedInput
+            label="Management & Booking"
+            valuePl={settings.management_line_pl || ""}
+            valueEn={settings.management_line_en || ""}
+            onChangePl={(v) => setSettings({ ...settings, management_line_pl: v })}
+            onChangeEn={(v) => setSettings({ ...settings, management_line_en: v })}
+          />
+        </div>
+        <div className="mt-4">
+          <LocalizedTextarea
+            label="Uwaga umowna (umowa o dzieło / ZAiKS)"
+            valuePl={settings.contract_note_pl || ""}
+            valueEn={settings.contract_note_en || ""}
+            onChangePl={(v) => setSettings({ ...settings, contract_note_pl: v })}
+            onChangeEn={(v) => setSettings({ ...settings, contract_note_en: v })}
+            rows={3}
+          />
+        </div>
       </AdminCard>
 
       <AdminCard title="Linki zewnętrzne">

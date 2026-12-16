@@ -6,9 +6,14 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Rider techniczny",
+  description:
+    "Rider techniczny Dominika Kisiela — wymagania dla Solo Piano oraz Kwartetu / Tria.",
+  alternates: {
+    canonical: "/rider",
+  },
 };
 
 export default async function RiderPage() {
   const store = await getPublicStore();
-  return <RiderView settings={store.settings} projects={store.projects} />;
+  return <RiderView settings={store.settings} />;
 }

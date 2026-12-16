@@ -12,6 +12,38 @@ type ConcertsSectionProps = {
 
 type Tab = "upcoming" | "archive";
 
+const MONTHS_PL = [
+  "",
+  "Styczeń",
+  "Luty",
+  "Marzec",
+  "Kwiecień",
+  "Maj",
+  "Czerwiec",
+  "Lipiec",
+  "Sierpień",
+  "Wrzesień",
+  "Październik",
+  "Listopad",
+  "Grudzień",
+];
+
+const MONTHS_EN = [
+  "",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
 function formatEventDate(
   dateStr: string,
   lang: "pl" | "en",
@@ -22,6 +54,13 @@ function formatEventDate(
   // Year-only or multi-year label (e.g. "2018", "2024–2025")
   if (/^\d{4}([–-]\d{4})?$/.test(dateStr)) {
     return dateStr.replace("-", "–");
+  }
+  // Month + year without day (e.g. "2027-04" → "Kwiecień 2027")
+  if (/^\d{4}-\d{2}$/.test(dateStr)) {
+    const [y, m] = dateStr.split("-");
+    const monthIndex = Number(m);
+    const monthName = (lang === "pl" ? MONTHS_PL : MONTHS_EN)[monthIndex] || m;
+    return `${monthName} ${y}`;
   }
   const parts = dateStr.split("-");
   if (parts.length === 3 && parts[0].length === 4) {
@@ -125,15 +164,16 @@ export function ConcertsSection({ concerts, settings }: ConcertsSectionProps) {
                   concert.event_time,
                   concert.kind,
                 );
+                const hasLinks = Boolean(concert.ticket_url || concert.event_url);
                 return (
                   <li
                     key={concert.id}
-                    className="grid gap-2 px-5 py-4 sm:grid-cols-[10rem_1fr_auto] sm:items-start sm:gap-6 sm:py-5"
+                    className="grid gap-3 px-5 py-4 sm:grid-cols-[10rem_1fr_auto] sm:items-start sm:gap-6 sm:py-5"
                   >
                     <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--czerwony)]">
                       {dateLabel}
                     </p>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-serif text-lg">
                         {concert.city}
                         {concert.venue ? (
@@ -147,15 +187,29 @@ export function ConcertsSection({ concerts, settings }: ConcertsSectionProps) {
                         <p className="mt-2 text-sm text-[var(--tekst-pomocniczy)]">{details}</p>
                       ) : null}
                     </div>
-                    {concert.ticket_url ? (
-                      <a
-                        href={concert.ticket_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="focus-ring self-start font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--czerwony)] hover:underline"
-                      >
-                        {lang === "pl" ? "Bilety" : "Tickets"}
-                      </a>
+                    {hasLinks ? (
+                      <div className="flex flex-wrap gap-2 sm:justify-end">
+                        {concert.ticket_url ? (
+                          <a
+                            href={concert.ticket_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="focus-ring inline-flex bg-[var(--czerwony)] px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-white hover:bg-[var(--czerwony-hover)]"
+                          >
+                            {t.concerts.tickets}
+                          </a>
+                        ) : null}
+                        {concert.event_url ? (
+                          <a
+                            href={concert.event_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="focus-ring inline-flex border border-[var(--obramowanie)] bg-[var(--bialy)] px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--czarny)] hover:border-[var(--czerwony)]"
+                          >
+                            {t.concerts.event}
+                          </a>
+                        ) : null}
+                      </div>
                     ) : (
                       <span className="hidden sm:block" />
                     )}

@@ -1,24 +1,30 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { Printer } from "lucide-react";
 import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
-import type { Project, SiteSettings } from "@/lib/cms/types";
+import type { SiteSettings } from "@/lib/cms/types";
 
 type RiderViewProps = {
   settings: SiteSettings;
-  projects: Project[];
 };
 
-export function RiderView({ settings, projects }: RiderViewProps) {
-  const { lang, setLang, t } = useLanguage();
+type RiderTab = "solo" | "ensemble";
 
-  const bioShort = pickLocalized(lang, settings.bio_short_pl, settings.bio_short_en);
+export function RiderView({ settings }: RiderViewProps) {
+  const { lang, setLang, t } = useLanguage();
+  const [tab, setTab] = useState<RiderTab>("solo");
+
   const city = pickLocalized(lang, settings.city_country_pl, settings.city_country_en);
+  const management = pickLocalized(
+    lang,
+    settings.management_line_pl,
+    settings.management_line_en,
+  );
   const riderItems = [...settings.rider_items].sort((a, b) => a.sort_order - b.sort_order);
-  const visibleProjects = [...projects]
-    .filter((p) => p.is_visible)
-    .sort((a, b) => a.sort_order - b.sort_order);
+  const soloItems = riderItems.filter((item) => item.id !== "r9");
+  const ensembleItems = riderItems.filter((item) => item.id === "r6" || item.id === "r9");
 
   return (
     <div className="rider-page min-h-full bg-[var(--papier)]">
@@ -73,50 +79,72 @@ export function RiderView({ settings, projects }: RiderViewProps) {
           Dominik Kisiel · {city}
         </p>
         <h1 className="mt-2 font-serif text-3xl font-medium sm:text-4xl">{t.rider.title}</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
+          {lang === "pl"
+            ? "Dokument wyłącznie dla realizatorów i organizatorów koncertu — bez press sheetu i materiałów medialnych."
+            : "Document for production and organisers only — no press sheet or media materials."}
+        </p>
 
-        <section className="mt-10">
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-pomocniczy)]">
-            Bio
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">{bioShort}</p>
-        </section>
+        <div
+          className="no-print mt-8 flex flex-wrap gap-2"
+          role="tablist"
+          aria-label={t.rider.title}
+        >
+          {(
+            [
+              ["solo", t.rider.soloTab],
+              ["ensemble", t.rider.ensembleTab],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              onClick={() => setTab(id)}
+              className={`focus-ring border px-3 py-1.5 font-mono text-[12px] font-bold uppercase tracking-[0.08em] ${
+                tab === id
+                  ? "border-[var(--czerwony)] bg-[var(--czerwony)] text-white"
+                  : "border-[var(--obramowanie)] bg-[var(--bialy)] text-[var(--czarny)]"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
 
-        {visibleProjects.length > 0 ? (
-          <section className="mt-10">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-pomocniczy)]">
-              {lang === "pl" ? "Składy koncertowe" : "Concert ensembles"}
-            </h2>
-            <ul className="mt-4 space-y-4">
-              {visibleProjects.map((project) => (
-                <li key={project.id} className="border-b border-[var(--obramowanie)] pb-4 last:border-0">
-                  <p className="font-serif text-lg">
-                    {pickLocalized(lang, project.title_pl, project.title_en)}
-                  </p>
-                  {project.lineup ? (
-                    <p className="mt-1 text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
-                      {project.lineup}
-                    </p>
-                  ) : null}
-                  {project.subtitle ? (
-                    <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--tekst-pomocniczy)]">
-                      {project.subtitle}
-                    </p>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-
-        <section className="mt-10">
+        {/* Print both sections; screen shows active tab */}
+        <section
+          className={`mt-8 ${tab === "solo" ? "block" : "hidden print:block"}`}
+          role="tabpanel"
+        >
           <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-pomocniczy)]">
             {t.rider.requirements}
           </h2>
-          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
-            {riderItems.map((item) => (
+          <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-[var(--czarny)]">
+            {soloItems.map((item) => (
               <li key={item.id}>{pickLocalized(lang, item.text_pl, item.text_en)}</li>
             ))}
           </ol>
+        </section>
+
+        <section
+          className={`mt-8 ${tab === "ensemble" ? "block" : "hidden print:block"}`}
+          role="tabpanel"
+        >
+          <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-pomocniczy)]">
+            {t.rider.ensembleRequirements}
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
+            {t.rider.ensembleNote}
+          </p>
+          {ensembleItems.length > 0 ? (
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--czarny)]">
+              {ensembleItems.map((item) => (
+                <li key={item.id}>{pickLocalized(lang, item.text_pl, item.text_en)}</li>
+              ))}
+            </ul>
+          ) : null}
         </section>
 
         <section className="mt-10 border-t border-[var(--obramowanie)] pt-8">
@@ -124,32 +152,15 @@ export function RiderView({ settings, projects }: RiderViewProps) {
             {t.rider.contact}
           </h2>
           <p className="mt-3 font-serif text-xl">Dominik Kisiel</p>
+          {management ? (
+            <p className="mt-1 text-sm text-[var(--tekst-pomocniczy)]">{management}</p>
+          ) : null}
           <a
             href={`mailto:${settings.booking_email}`}
-            className="focus-ring mt-1 inline-block text-sm text-[var(--czerwony)]"
+            className="focus-ring mt-2 inline-block text-sm text-[var(--czerwony)]"
           >
             {settings.booking_email}
           </a>
-          <ul className="mt-4 space-y-1 text-sm text-[var(--tekst-pomocniczy)]">
-            <li>
-              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--tekst-pomocniczy)]">
-                Spotify ·
-              </span>{" "}
-              {settings.spotify_url}
-            </li>
-            <li>
-              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--tekst-pomocniczy)]">
-                Bandcamp ·
-              </span>{" "}
-              {settings.bandcamp_url}
-            </li>
-            <li>
-              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--tekst-pomocniczy)]">
-                YouTube ·
-              </span>{" "}
-              {settings.youtube_url}
-            </li>
-          </ul>
         </section>
       </main>
     </div>

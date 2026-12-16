@@ -39,12 +39,10 @@ export function PwaRegister() {
 
 export function PwaInstallButton({ compact = false }: { compact?: boolean }) {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
-  const [installed, setInstalled] = useState(false);
+  const [installed, setInstalled] = useState(() => isStandalone());
   const [iosHint, setIosHint] = useState(false);
 
   useEffect(() => {
-    setInstalled(isStandalone());
-
     const onBip = (event: Event) => {
       event.preventDefault();
       setDeferred(event as BeforeInstallPromptEvent);

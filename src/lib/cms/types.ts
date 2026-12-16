@@ -30,7 +30,10 @@ export type Concert = {
   project_name: string;
   details_pl: string;
   details_en: string;
+  /** Optional primary CTA — „Bilety”. */
   ticket_url: string;
+  /** Optional secondary CTA — „Wydarzenie”. */
+  event_url: string;
   kind: ConcertKind;
   status: ConcertStatus;
   sort_order: number;
@@ -154,6 +157,10 @@ export type SiteSettings = {
   media_mentions: MediaMention[];
   press_quotes: PressQuote[];
   booking_email: string;
+  management_line_pl: string;
+  management_line_en: string;
+  contract_note_pl: string;
+  contract_note_en: string;
   city_country_pl: string;
   city_country_en: string;
   bandcamp_url: string;

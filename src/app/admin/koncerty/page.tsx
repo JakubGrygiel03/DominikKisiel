@@ -95,6 +95,7 @@ function AdminConcertsEditor({
       details_pl: "",
       details_en: "",
       ticket_url: "",
+      event_url: "",
       kind: filterKind === "archive" ? "archive" : "upcoming",
       status: "draft",
       sort_order: concerts.length,
@@ -230,11 +231,11 @@ function ConcertEditor({
       </AdminButton>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <AdminLabel>Data</AdminLabel>
+          <AdminLabel>Data (YYYY-MM-DD lub YYYY-MM)</AdminLabel>
           <AdminInput
-            type="date"
             value={selected.event_date}
             onChange={(e) => onChange({ event_date: e.target.value })}
+            placeholder="2027-01-10"
           />
         </div>
         <div>
@@ -263,10 +264,19 @@ function ConcertEditor({
           />
         </div>
         <div>
-          <AdminLabel>Bilety URL</AdminLabel>
+          <AdminLabel>Bilety URL (ticketUrl)</AdminLabel>
           <AdminInput
             value={selected.ticket_url}
             onChange={(e) => onChange({ ticket_url: e.target.value })}
+            placeholder="https://…"
+          />
+        </div>
+        <div>
+          <AdminLabel>Wydarzenie URL (eventUrl)</AdminLabel>
+          <AdminInput
+            value={selected.event_url || ""}
+            onChange={(e) => onChange({ event_url: e.target.value })}
+            placeholder="https://…"
           />
         </div>
         <div>

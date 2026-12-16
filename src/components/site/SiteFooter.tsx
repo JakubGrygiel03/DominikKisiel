@@ -36,6 +36,9 @@ export function SiteFooter({ settings }: SiteFooterProps) {
             >
               {settings.booking_email}
             </a>
+            <p className="text-sm text-[var(--tekst-ciemne-muted)]">
+              {pickLocalized(lang, settings.management_line_pl, settings.management_line_en)}
+            </p>
           </div>
 
           <div className="space-y-3">
@@ -46,6 +49,14 @@ export function SiteFooter({ settings }: SiteFooterProps) {
               <li>
                 <Link href="/rider" className="focus-ring text-[var(--tekst-ciemne-muted)] hover:text-[var(--papier)]">
                   {t.footer.rider}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/press-kit"
+                  className="focus-ring text-[var(--tekst-ciemne-muted)] hover:text-[var(--papier)]"
+                >
+                  {t.footer.pressKit}
                 </Link>
               </li>
               <li>
@@ -106,9 +117,14 @@ export function SiteFooter({ settings }: SiteFooterProps) {
           </div>
         </div>
 
-        <p className="mt-8 border-t border-[var(--obramowanie-ciemne)] pt-6 font-mono text-[12px] text-[var(--tekst-ciemne-muted)]">
-          {t.footer.copyright}
-        </p>
+        <div className="mt-8 space-y-2 border-t border-[var(--obramowanie-ciemne)] pt-6">
+          <p className="text-sm leading-relaxed text-[var(--tekst-ciemne-muted)]">
+            {pickLocalized(lang, settings.contract_note_pl, settings.contract_note_en)}
+          </p>
+          <p className="font-mono text-[12px] text-[var(--tekst-ciemne-muted)]">
+            {t.footer.copyright}
+          </p>
+        </div>
       </div>
     </footer>
   );

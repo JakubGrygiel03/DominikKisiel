@@ -51,39 +51,71 @@ export const defaultContent: CmsStore = {
     rider_items: [
       {
         id: "r1",
-        text_pl: "Fortepian koncertowy (preferowany Steinway / Yamaha C7 lub równoważny), nastrojony przed próbą i koncertem.",
-        text_en: "Concert grand piano (preferred Steinway / Yamaha C7 or equivalent), tuned before soundcheck and concert.",
+        text_pl:
+          "Instrument: wyłącznie akustyczny — preferowany fortepian koncertowy/gabinetowy lub sprawne pianino akustyczne. Brak możliwości zagrania recitalu solo na pianinie cyfrowym / stage piano.",
+        text_en:
+          "Instrument: acoustic only — preferred concert/cabinet grand or a well-maintained upright. Solo recital on a digital / stage piano is not possible.",
         sort_order: 1,
       },
       {
         id: "r2",
-        text_pl: "Dostęp do otwartego fortepianu (pokrywa / lid propped) — możliwość subtelnej preparacji strun.",
-        text_en: "Access to an open piano (lid propped) — subtle string preparation may be used.",
+        text_pl:
+          "Opcja specjalna: możliwość przywiezienia własnego pianina akustycznego artysty na wózku (wyłącznie sale na parterze / maks. kilka schodków + dodatkowy czas przed koncertem na nastrojenie).",
+        text_en:
+          "Special option: the artist may bring his own acoustic upright on a trolley (ground-floor venues / a few steps max + extra pre-concert time for tuning).",
         sort_order: 2,
       },
       {
         id: "r3",
-        text_pl: "Mikrofonowanie fortepianu wysokiej jakości (para stereofoniczna + opcjonalnie wewnątrz pudła).",
-        text_en: "High-quality piano miking (stereo pair + optional inside-lid mic).",
+        text_pl: "Strojenie: po stronie organizatora w dniu koncertu (440 Hz lub 442 Hz — dowolnie).",
+        text_en: "Tuning: organiser’s responsibility on the concert day (440 Hz or 442 Hz — either is fine).",
         sort_order: 3,
       },
       {
         id: "r4",
-        text_pl: "Cicha, skupiona sala; unikać głośnego klimatyzatora nad sceną.",
-        text_en: "Quiet, focused hall; avoid loud HVAC over the stage.",
+        text_pl:
+          "Preparacja strun: delikatna, nieinwazyjna, zawsze konsultowana wcześniej z opiekunem instrumentu (na fabrycznie nowych / prestiżowych fortepianach klasy Steinway artysta gra bez ingerencji w struny).",
+        text_en:
+          "String preparation: gentle and non-invasive, always agreed in advance with the instrument technician (on brand-new / prestige Steinway-class grands the artist plays without string intervention).",
         sort_order: 4,
       },
       {
         id: "r5",
-        text_pl: "Ławka fortepianowa regulowana; dobre oświetlenie klawiatury bez oślepiania artysty.",
-        text_en: "Adjustable piano bench; clear keyboard lighting without glare.",
+        text_pl:
+          "Nagłośnienie i odsłuchy: mikrofony po stronie sali (w kameralnych wnętrzach koncert w pełni akustyczny); brak potrzeby odsłuchów scenicznych (monitorów) w Solo Piano.",
+        text_en:
+          "PA & monitors: house mics (fully acoustic in intimate rooms); no stage monitors required for Solo Piano.",
         sort_order: 5,
       },
       {
         id: "r6",
-        text_pl: "Próba dźwiękowa min. 45–60 minut; woda niegazowana na scenie.",
-        text_en: "Soundcheck min. 45–60 minutes; still water on stage.",
+        text_pl: "Próba dźwięku: Solo Piano min. 30–60 min; Kwartet / Trio 60–120 min. Woda niegazowana na scenie.",
+        text_en: "Soundcheck: Solo Piano min. 30–60 min; Quartet / Trio 60–120 min. Still water on stage.",
         sort_order: 6,
+      },
+      {
+        id: "r7",
+        text_pl:
+          "Oświetlenie i akustyka: przyciemniona widownia, stonowane światło na fortepian, wyciszenie głośnej klimatyzacji/wentylacji na czas recitalu.",
+        text_en:
+          "Lighting & acoustics: dimmed house, soft light on the piano, loud HVAC/ventilation muted for the recital.",
+        sort_order: 7,
+      },
+      {
+        id: "r8",
+        text_pl:
+          "Format koncertu: ok. 60 min (elastycznie 1 ciągły set lub 2 części z krótkim komentarzem).",
+        text_en:
+          "Concert format: approx. 60 min (flexibly one continuous set or two parts with a short spoken intro).",
+        sort_order: 8,
+      },
+      {
+        id: "r9",
+        text_pl:
+          "Kwartet / Trio: pełny stageplot i lista kanałów aktualizowane w CMS — prosimy o kontakt bookingowy przed produkcją.",
+        text_en:
+          "Quartet / Trio: full stage plot and channel list are updated in the CMS — please contact booking before production.",
+        sort_order: 9,
       },
     ],
     rider_pdf_url: "",
@@ -157,7 +189,13 @@ export const defaultContent: CmsStore = {
       },
     ],
     press_quotes: [],
-    booking_email: "kontakt@dominikkisiel.pl",
+    booking_email: "booking@kisieldominik.pl",
+    management_line_pl: "Management & Booking: Jakub Grygiel",
+    management_line_en: "Management & Booking: Jakub Grygiel",
+    contract_note_pl:
+      "Koncerty realizowane na podstawie umowy o dzieło. ZAiKS po stronie organizatora.",
+    contract_note_en:
+      "Concerts are performed under a contract for a specific work (umowa o dzieło). ZAiKS clearance is the organiser’s responsibility.",
     city_country_pl: "Gdańsk, Polska",
     city_country_en: "Gdańsk, Poland",
     bandcamp_url: "https://dominikkisiel.bandcamp.com",
@@ -248,6 +286,36 @@ export const defaultContent: CmsStore = {
   ],
   concerts: [
     {
+      id: "c-oliva-2027",
+      event_date: "2027-01-10",
+      event_time: "",
+      city: "Gdańsk",
+      venue: "Oliwski Ratusz Kultury",
+      project_name: "Dominik Kisiel / Dominik Bukowski — Nowe Trio",
+      details_pl: "Godzina do potwierdzenia w CMS (planowane 18:00 lub 19:00).",
+      details_en: "Start time to be confirmed in CMS (planned 18:00 or 19:00).",
+      ticket_url: "",
+      event_url: "",
+      kind: "upcoming",
+      status: "published",
+      sort_order: 1,
+    },
+    {
+      id: "c-piano-perspectives-2027",
+      event_date: "2027-04",
+      event_time: "",
+      city: "Gdynia",
+      venue: "Piano Perspectives",
+      project_name: "Solo Piano + Warsztaty",
+      details_pl: "Data dzienna do uzupełnienia w CMS.",
+      details_en: "Exact day to be filled in via CMS.",
+      ticket_url: "",
+      event_url: "",
+      kind: "upcoming",
+      status: "published",
+      sort_order: 2,
+    },
+    {
       id: "c-kalisz-2025",
       event_date: "2025-11-22",
       event_time: "",
@@ -259,9 +327,10 @@ export const defaultContent: CmsStore = {
       details_en:
         "Inauguration of the 52nd International Jazz Pianists Festival — recording of Live in Kalisz, Pieśni vol. II",
       ticket_url: "",
+      event_url: "",
       kind: "archive",
       status: "published",
-      sort_order: 1,
+      sort_order: 10,
     },
     {
       id: "c-gdansk",
@@ -273,9 +342,10 @@ export const defaultContent: CmsStore = {
       details_pl: "PIANOWORKS, Pulse of Awareness, projekty kameralne i trio",
       details_en: "PIANOWORKS, Pulse of Awareness, chamber projects and trio",
       ticket_url: "",
+      event_url: "",
       kind: "archive",
       status: "published",
-      sort_order: 2,
+      sort_order: 11,
     },
     {
       id: "c-bielsko",
@@ -287,9 +357,10 @@ export const defaultContent: CmsStore = {
       details_pl: "Aniołek Jazzowy 2018 & I miejsce",
       details_en: "Aniołek Jazzowy 2018 & 1st Prize",
       ticket_url: "",
+      event_url: "",
       kind: "archive",
       status: "published",
-      sort_order: 3,
+      sort_order: 12,
     },
     {
       id: "c-wroclaw",
@@ -301,9 +372,10 @@ export const defaultContent: CmsStore = {
       details_pl: "Występ na Festiwalu Jazz nad Odrą",
       details_en: "Performance at Jazz on the Odra Festival",
       ticket_url: "",
+      event_url: "",
       kind: "archive",
       status: "published",
-      sort_order: 4,
+      sort_order: 13,
     },
     {
       id: "c-katowice",
@@ -315,9 +387,10 @@ export const defaultContent: CmsStore = {
       details_pl: "Live at Radio Katowice",
       details_en: "Live at Radio Katowice",
       ticket_url: "",
+      event_url: "",
       kind: "archive",
       status: "published",
-      sort_order: 5,
+      sort_order: 14,
     },
     {
       id: "c-lomza",
@@ -329,9 +402,10 @@ export const defaultContent: CmsStore = {
       details_pl: "I miejsce — Nowa Nadzieja Jazzu",
       details_en: "1st Prize — New Hope of Jazz",
       ticket_url: "",
+      event_url: "",
       kind: "archive",
       status: "published",
-      sort_order: 6,
+      sort_order: 15,
     },
   ],
   albums: [

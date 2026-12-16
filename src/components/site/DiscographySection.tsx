@@ -60,10 +60,6 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
   }, []);
 
   useEffect(() => {
-    setExpanded(false);
-  }, [filter]);
-
-  useEffect(() => {
     if (!selected) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeModal();
@@ -98,7 +94,10 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
             <button
               key={f.id}
               type="button"
-              onClick={() => setFilter(f.id)}
+              onClick={() => {
+                setFilter(f.id);
+                setExpanded(false);
+              }}
               className={`focus-ring border px-3 py-1.5 font-mono text-[12px] font-bold uppercase tracking-[0.08em] transition-colors ${
                 filter === f.id
                   ? "border-[var(--czerwony)] bg-[var(--czerwony)] text-white"

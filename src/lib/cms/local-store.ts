@@ -2,9 +2,10 @@ import { promises as fs } from "fs";
 import path from "path";
 import { defaultContent } from "@/data/default-content";
 import { normalizeSectionOrder } from "@/lib/site/sections";
-import type { Album, CmsStore, Project, SiteSettings } from "./types";
+import type { Album, CmsStore, Concert, Project, SiteSettings } from "./types";
 
 const LEGACY_BOOKING_PROJECT_IDS = new Set(["p-duo", "p-collab"]);
+const SEED_UPCOMING_IDS = new Set(["c-oliva-2027", "c-piano-perspectives-2027"]);
 
 function normalizeAlbum(album: Album): Album {
   const label = album.label ?? "";
@@ -31,14 +32,41 @@ function normalizeProject(project: Project): Project {
   };
 }
 
+function normalizeConcert(concert: Concert): Concert {
+  return {
+    ...concert,
+    ticket_url: concert.ticket_url || "",
+    event_url: concert.event_url || "",
+  };
+}
+
 function normalizeSettings(settings: SiteSettings): SiteSettings {
+  const defaults = defaultContent.settings;
+  const booking =
+    settings.booking_email && !/kontakt@dominikkisiel\.pl/i.test(settings.booking_email)
+      ? settings.booking_email
+      : defaults.booking_email;
+
+  const riderItems = settings.rider_items || [];
+  const hasStaleRider =
+    riderItems.length === 0 ||
+    riderItems.some((item) =>
+      /Steinway \/ Yamaha C7 lub równoważny|preferred Steinway \/ Yamaha C7 or equivalent/i.test(
+        `${item.text_pl} ${item.text_en}`,
+      ),
+    );
+
   return {
     ...settings,
     section_order: normalizeSectionOrder(settings.section_order),
     youtube_video_url:
-      settings.youtube_video_url ||
-      settings.youtube_url ||
-      defaultContent.settings.youtube_video_url,
+      settings.youtube_video_url || settings.youtube_url || defaults.youtube_video_url,
+    booking_email: booking,
+    management_line_pl: settings.management_line_pl || defaults.management_line_pl,
+    management_line_en: settings.management_line_en || defaults.management_line_en,
+    contract_note_pl: settings.contract_note_pl || defaults.contract_note_pl,
+    contract_note_en: settings.contract_note_en || defaults.contract_note_en,
+    rider_items: hasStaleRider ? defaults.rider_items : riderItems,
   };
 }
 
@@ -50,7 +78,6 @@ function mergeDefaultProjects(projects: Project[]): Project[] {
     (p) => /flet barokowy|baroque flute/i.test(p.lineup || ""),
   );
 
-  // One-shot refresh of the 2027 booking lineup after the Dec 2026 artist review.
   if (hasLegacyBookingCards || hasStaleFluteCopy || !(projects || []).some((p) => p.id === "p-trio")) {
     const custom = (projects || []).filter(
       (p) =>
@@ -71,11 +98,34 @@ function mergeDefaultProjects(projects: Project[]): Project[] {
   return [...byId.values()].sort((a, b) => a.sort_order - b.sort_order);
 }
 
+function mergeDefaultConcerts(concerts: Concert[]): Concert[] {
+  const list = (concerts || []).map(normalizeConcert);
+  const byId = new Map(list.map((c) => [c.id, c]));
+  const hasSeedUpcoming = [...SEED_UPCOMING_IDS].every((id) => byId.has(id));
+
+  if (!hasSeedUpcoming) {
+    for (const seed of defaultContent.concerts) {
+      if (SEED_UPCOMING_IDS.has(seed.id) || !byId.has(seed.id)) {
+        byId.set(seed.id, seed);
+      }
+    }
+  } else {
+    for (const seed of defaultContent.concerts) {
+      if (!byId.has(seed.id)) byId.set(seed.id, seed);
+    }
+  }
+
+  return [...byId.values()]
+    .map(normalizeConcert)
+    .sort((a, b) => a.sort_order - b.sort_order);
+}
+
 function normalizeStore(store: CmsStore): CmsStore {
   return {
     ...store,
     settings: normalizeSettings(store.settings),
     projects: mergeDefaultProjects(store.projects || []),
+    concerts: mergeDefaultConcerts(store.concerts || []),
     albums: (store.albums || []).map(normalizeAlbum),
   };
 }

@@ -279,4 +279,8 @@ h3 {
   .rider-page {
     padding: 0 !important;
   }
+
+  .rider-page a[href]::after {
+    content: none;
+  }
 }

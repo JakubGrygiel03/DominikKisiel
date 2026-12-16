@@ -95,7 +95,7 @@ Wszystkie dane w `src/data/default-content.ts` oraz `supabase/seed.sql` muszą b
 * **Instagram:** `https://www.instagram.com/dominik.kisiel.piano/`
 * **Facebook:** `https://www.facebook.com/dominikkisielpiano/`
 * **Patronite:** `https://patronite.pl/dominikkisiel`
-* **E-mail bookingowy:** domyślnie `kontakt@dominikkisiel.pl` (edytowalny z poziomu `/admin/ustawienia`, z komentarzem w kodzie do potwierdzenia z artystą przed wdrożeniem domeny).
+* **E-mail bookingowy:** domyślnie `booking@kisieldominik.pl` (edytowalny z poziomu `/admin/ustawienia`). Canonical / domena docelowa: `https://kisieldominik.pl`. Management & Booking: Jakub Grygiel.
 
 ### Zweryfikowane nagrody i stypendia
 1. **Laureat Nagrody Fryderyk** — jako członek *Szymon Zawodny Quintet* za album *Zero Waste*.

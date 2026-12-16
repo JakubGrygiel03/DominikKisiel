@@ -44,6 +44,10 @@ create table if not exists public.site_settings (
   media_mentions jsonb not null default '[]'::jsonb,
   press_quotes jsonb not null default '[]'::jsonb,
   booking_email text not null default '',
+  management_line_pl text not null default '',
+  management_line_en text not null default '',
+  contract_note_pl text not null default '',
+  contract_note_en text not null default '',
   city_country_pl text not null default '',
   city_country_en text not null default '',
   bandcamp_url text not null default '',
@@ -83,7 +87,7 @@ create table if not exists public.projects (
 -- ─── concerts ────────────────────────────────────────────────────────────────
 create table if not exists public.concerts (
   id text primary key,
-  event_date date,
+  event_date text not null default '',
   event_time text not null default '',
   city text not null default '',
   venue text not null default '',
@@ -91,10 +95,19 @@ create table if not exists public.concerts (
   details_pl text not null default '',
   details_en text not null default '',
   ticket_url text not null default '',
+  event_url text not null default '',
   kind text not null check (kind in ('upcoming', 'archive')) default 'upcoming',
   status text not null check (status in ('published', 'draft')) default 'published',
   sort_order integer not null default 0
 );
+
+-- Existing DBs: run once if upgrading
+-- alter table public.concerts alter column event_date type text using event_date::text;
+-- alter table public.concerts add column if not exists event_url text not null default '';
+-- alter table public.site_settings add column if not exists management_line_pl text not null default '';
+-- alter table public.site_settings add column if not exists management_line_en text not null default '';
+-- alter table public.site_settings add column if not exists contract_note_pl text not null default '';
+-- alter table public.site_settings add column if not exists contract_note_en text not null default '';
 
 -- ─── albums ──────────────────────────────────────────────────────────────────
 create table if not exists public.albums (

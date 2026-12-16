@@ -19,6 +19,7 @@ function revalidatePublic() {
   try {
     revalidatePath("/");
     revalidatePath("/rider");
+    revalidatePath("/press-kit");
   } catch {
     /* ignore outside request context */
   }
@@ -29,6 +30,23 @@ function normalizeSettings(settings: SiteSettings): SiteSettings {
     ...settings,
     section_order: normalizeSectionOrder(settings.section_order),
     youtube_video_url: settings.youtube_video_url || settings.youtube_url || "",
+    management_line_pl: settings.management_line_pl || "Management & Booking: Jakub Grygiel",
+    management_line_en: settings.management_line_en || "Management & Booking: Jakub Grygiel",
+    contract_note_pl:
+      settings.contract_note_pl ||
+      "Koncerty realizowane na podstawie umowy o dzieło. ZAiKS po stronie organizatora.",
+    contract_note_en:
+      settings.contract_note_en ||
+      "Concerts are performed under a contract for a specific work (umowa o dzieło). ZAiKS clearance is the organiser’s responsibility.",
+    booking_email: settings.booking_email || "booking@kisieldominik.pl",
+  };
+}
+
+function normalizeConcert(concert: Concert): Concert {
+  return {
+    ...concert,
+    ticket_url: concert.ticket_url || "",
+    event_url: concert.event_url || "",
   };
 }
 
@@ -57,7 +75,9 @@ function toPublicStore(store: CmsStore): PublicCmsStore {
   return {
     settings: normalizeSettings(store.settings),
     projects: store.projects.filter((p) => p.is_visible).map(normalizeProjectLineup),
-    concerts: store.concerts.filter((c) => c.status === "published"),
+    concerts: store.concerts
+      .filter((c) => c.status === "published")
+      .map(normalizeConcert),
     albums: store.albums.map(normalizeAlbum),
   };
 }
@@ -210,7 +230,7 @@ async function supabaseGetStore(): Promise<CmsStore> {
       press_quotes: (row.press_quotes as SiteSettings["press_quotes"]) || [],
     }),
     projects: ((projectsRes.data as Project[]) || []).map(normalizeProjectLineup),
-    concerts: (concertsRes.data as Concert[]) || [],
+    concerts: ((concertsRes.data as Concert[]) || []).map(normalizeConcert),
     albums: ((albumsRes.data as Album[]) || []).map(normalizeAlbum),
     inquiries: (inquiriesRes.data as Inquiry[]) || [],
     newsletter: (newsletterRes.data as NewsletterSubscriber[]) || [],
@@ -246,7 +266,7 @@ async function supabaseGetPublicStore(): Promise<PublicCmsStore> {
       press_quotes: (row.press_quotes as SiteSettings["press_quotes"]) || [],
     }),
     projects: ((projectsRes.data as Project[]) || []).map(normalizeProjectLineup),
-    concerts: (concertsRes.data as Concert[]) || [],
+    concerts: ((concertsRes.data as Concert[]) || []).map(normalizeConcert),
     albums: ((albumsRes.data as Album[]) || []).map(normalizeAlbum),
   };
 }
