@@ -52,6 +52,8 @@ export type Album = {
   bandcamp_album_id: string;
   spotify_url: string;
   is_featured_hero: boolean;
+  /** Autorska wytwórnia Dominika Kisiela — filtr / badge Vibrant Records. */
+  is_vibrant_records: boolean;
   sort_order: number;
 };
 
@@ -158,6 +160,8 @@ export type SiteSettings = {
   spotify_url: string;
   spotify_embed_url: string;
   youtube_url: string;
+  /** Embeddable YouTube watch/shorts/@ URL for #odsluch (editable in CMS). */
+  youtube_video_url: string;
   instagram_url: string;
   facebook_url: string;
   seo_title_pl: string;

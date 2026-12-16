@@ -3,7 +3,7 @@
 import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { Album, SiteSettings } from "@/lib/cms/types";
-import { bandcampAlbumEmbedUrl } from "@/lib/site/embeds";
+import { DEFAULT_SPOTIFY_EMBED, youtubeEmbedUrl } from "@/lib/site/embeds";
 import { Reveal } from "./motion";
 
 type ListeningSectionProps = {
@@ -14,12 +14,13 @@ type ListeningSectionProps = {
 export function ListeningSection({ settings, featuredAlbum }: ListeningSectionProps) {
   const { lang, t } = useLanguage();
 
-  const spotifyEmbed =
-    settings.spotify_embed_url ||
-    "https://open.spotify.com/embed/artist/0z9KFAGvboZjTA1Li0OYuJ?utm_source=generator&theme=0";
-
+  const spotifyEmbed = settings.spotify_embed_url || DEFAULT_SPOTIFY_EMBED;
+  const youtubeSource =
+    settings.youtube_video_url || settings.youtube_url || "https://www.youtube.com/@DominikKisielPiano";
+  const youtubeEmbed = youtubeEmbedUrl(youtubeSource);
+  const youtubeLink = youtubeSource || settings.youtube_url;
+  const bandcampHref = featuredAlbum?.bandcamp_url || settings.bandcamp_url;
   const featuredTitle = featuredAlbum?.title;
-  const bandcampId = featuredAlbum?.bandcamp_album_id;
 
   return (
     <section
@@ -60,53 +61,82 @@ export function ListeningSection({ settings, featuredAlbum }: ListeningSectionPr
             </div>
           </aside>
 
-          {bandcampId ? (
-            <aside>
-              <h3 className="mb-3 font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--ceglany)]">
-                Bandcamp
-              </h3>
+          <aside>
+            <h3 className="mb-3 font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--ceglany)]">
+              {t.listening.youtube}
+            </h3>
+            {youtubeEmbed ? (
               <div className="overflow-hidden rounded-sm border border-[var(--obramowanie-ciemne)]">
-                <iframe
-                  title={`Bandcamp — ${featuredTitle ?? "Album"}`}
-                  src={bandcampAlbumEmbedUrl(bandcampId, true)}
-                  seamless
-                  width="100%"
-                  height="352"
-                  loading="lazy"
-                  className="block min-h-[352px] w-full border-0 bg-transparent"
-                />
+                <div className="relative aspect-video w-full bg-black">
+                  <iframe
+                    title="YouTube — Dominik Kisiel"
+                    src={youtubeEmbed}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="absolute inset-0 h-full w-full border-0"
+                  />
+                </div>
               </div>
-            </aside>
-          ) : (
-            <aside className="flex flex-col justify-center rounded-sm border border-[var(--obramowanie-ciemne)] p-6">
-              <p className="text-sm text-[var(--tekst-ciemne-muted)]">
-                {lang === "pl"
-                  ? "Pełna dyskografia na Bandcamp."
-                  : "Full discography on Bandcamp."}
-              </p>
-            </aside>
-          )}
+            ) : (
+              <div className="flex min-h-[220px] flex-col justify-between gap-4 rounded-sm border border-[var(--obramowanie-ciemne)] p-5 sm:min-h-[280px] sm:p-6">
+                <div>
+                  <p className="font-serif text-xl text-[var(--papier)] sm:text-2xl">
+                    {lang === "pl" ? "Wideo live & Pianoworks" : "Live video & Pianoworks"}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--tekst-ciemne-muted)]">
+                    {lang === "pl"
+                      ? "Wklej w CMS link do konkretnego filmu (np. Live in Kalisz), aby pojawił się tu odtwarzacz 16:9. Na razie otwórz oficjalny kanał."
+                      : "Paste a specific video URL in the CMS (e.g. Live in Kalisz) to show a 16:9 player here. For now, open the official channel."}
+                  </p>
+                </div>
+                <a
+                  href={youtubeLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring inline-flex w-fit items-center gap-2 border border-[var(--obramowanie-ciemne)] px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--papier)] transition-colors hover:border-[var(--ceglany)] hover:text-[var(--ceglany)]"
+                >
+                  {t.listening.youtubeFallback}
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                </a>
+              </div>
+            )}
+          </aside>
         </Reveal>
 
-        <Reveal className="mt-8 flex flex-wrap gap-4" delay={0.2}>
+        <Reveal className="mt-8" delay={0.2}>
           <a
-            href={settings.youtube_url}
+            href={bandcampHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="focus-ring inline-flex items-center gap-2 border border-[var(--obramowanie-ciemne)] px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--papier)] transition-colors hover:border-[var(--ceglany)] hover:text-[var(--ceglany)]"
+            className="group flex flex-col gap-3 border border-[var(--obramowanie-ciemne)] bg-[rgba(250,243,229,0.04)] p-5 transition-colors hover:border-[var(--ceglany)] sm:flex-row sm:items-center sm:justify-between sm:p-6"
           >
-            {t.listening.youtube}
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+            <div className="min-w-0">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ceglany)]">
+                Vibrant Records
+              </p>
+              <p className="mt-2 font-serif text-xl text-[var(--papier)] sm:text-2xl">
+                {t.listening.bandcampBuy}
+              </p>
+              <p className="mt-2 text-sm text-[var(--tekst-ciemne-muted)]">{t.listening.bandcampNote}</p>
+            </div>
+            <span className="focus-ring inline-flex w-fit shrink-0 items-center gap-2 border border-[var(--ceglany)] px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--ceglany)] transition-colors group-hover:bg-[var(--ceglany)] group-hover:text-[var(--ciemna-sekcja)]">
+              Bandcamp
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+            </span>
           </a>
-          <a
-            href={featuredAlbum?.bandcamp_url || settings.bandcamp_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="focus-ring inline-flex items-center gap-2 border border-[var(--obramowanie-ciemne)] px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--papier)] transition-colors hover:border-[var(--ceglany)] hover:text-[var(--ceglany)]"
-          >
-            {t.listening.bandcamp}
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-          </a>
+
+          <div className="mt-4">
+            <a
+              href={settings.youtube_url || youtubeLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--tekst-ciemne-muted)] transition-colors hover:text-[var(--ceglany)]"
+            >
+              {t.listening.openChannel}
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+            </a>
+          </div>
         </Reveal>
       </div>
     </section>

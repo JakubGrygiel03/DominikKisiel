@@ -20,7 +20,8 @@ type EditorialArtworkProps = {
 const aspectClass: Record<Aspect, string> = {
   portrait: "aspect-[3/4]",
   square: "aspect-square",
-  hero: "aspect-[4/5] sm:aspect-[4/4]",
+  // Balanced for 1366×768 / mobile 375: keep hands visible, avoid dominating the fold.
+  hero: "aspect-[4/5] w-full max-w-[min(100%,340px)] sm:aspect-[4/4] sm:max-w-[min(100%,420px)] lg:max-w-[460px]",
 };
 
 export function EditorialArtwork({
@@ -49,7 +50,7 @@ export function EditorialArtwork({
           <img
             src={src!}
             alt={alt || title}
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className={`absolute inset-0 h-full w-full object-cover ${aspect === "hero" ? "object-[50%_28%]" : "object-center"}`}
             onError={() => setFailed(true)}
           />
         ) : (
@@ -57,7 +58,7 @@ export function EditorialArtwork({
             src={src!}
             alt={alt || title}
             fill
-            className="object-cover object-center"
+            className={`object-cover ${aspect === "hero" ? "object-[50%_28%]" : "object-center"}`}
             sizes="(max-width: 768px) 100vw, 40vw"
             priority={priority}
             unoptimized={false}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DK">
+  <rect width="64" height="64" rx="4" fill="#181510"/>
+  <rect x="3" y="3" width="58" height="58" rx="2" fill="none" stroke="#C8A878" stroke-width="1.5"/>
+  <text
+    x="32"
+    y="40"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="26"
+    font-weight="600"
+    letter-spacing="0.04em"
+    fill="#FAF3E5"
+  >DK</text>
+</svg>

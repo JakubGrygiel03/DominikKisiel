@@ -38,3 +38,10 @@ alwaysApply: true
   - Hero portrait: `/images/dominik-hero.jpg` (frame gently as `aspect-[4/4]` or `aspect-[4/5]` so hands over piano strings aren't cropped!)
   - Real album covers: `/images/albums/live-in-kalisz-vol-2.jpg`, `/images/albums/pulse-of-awareness.jpg`, `/images/albums/piesni-hymns.jpg`, `/images/albums/late-summer.jpg`, `/images/albums/stop.jpg`, `/images/albums/exploration.jpg` + exact Bandcamp album URLs and `album_id` embeds!
 - For any remaining albums without a local file yet, render `<EditorialArtwork />` (tasteful ECM-style typographic cover in Trzy Wiatry colors).
+- **POST-MEETING FACTUAL GUARDRAILS (verified directly with Dominik Kisiel on 15.12.2026):**
+  - **Liubou Tsudzila (Luba)** plays **`flety` / `flet`** (EN: `flutes`) — **NEVER** write `flet barokowy` / `baroque flute`!
+  - **`Vibrant Records`** is **Dominik Kisiel's OWN independent record label** (not an external label) — highlight it with a dedicated filter/badge in Discography.
+  - **Active 2027 booking priority:** `#1 Solo Piano`, `#2 New Trio (with Dominik Bukowski)`, `#3 Dominik Kisiel Quartet` (optional add-on). Do NOT list inactive duets (*Delta Scuti* with Bukowski was replaced by New Trio; *Late Summer* with Pawłocki and *Cassubia* with Klemensiewicz belong in Discography only, not active booking cards).
+  - **Keep `/rider` (Technical Rider) and `/press-kit` (Press Kit / Media Pack) strictly separate** — both printable as clean PDFs.
+  - **Concerts:** Support both `ticketUrl` and `eventUrl`. Confirmed 2027 dates only: `10.01.2027` Gdańsk (Oliwski Ratusz Kultury — New Trio) and `April 2027` Gdynia (Piano Perspectives — Solo Piano + Workshops).
+  - **Bandcamp** (`https://dominikkisiel.bandcamp.com`) is the artist's ONLY online store (CD + digital) — display prominently as "Kup płytę / Buy album", while `#odsluch` pairs **Spotify + YouTube video**.

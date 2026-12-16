@@ -16,7 +16,7 @@ insert into public.site_settings (
   bio_short_pl, bio_short_en, bio_long_pl, bio_long_en,
   stages_strip_pl, stages_strip_en,
   booking_email, city_country_pl, city_country_en,
-  bandcamp_url, spotify_url, spotify_embed_url, youtube_url, instagram_url, facebook_url,
+  bandcamp_url, spotify_url, spotify_embed_url, youtube_url, youtube_video_url, instagram_url, facebook_url,
   seo_title_pl, seo_title_en, seo_description_pl, seo_description_en,
   section_order,
   rider_items, awards, media_mentions, press_quotes
@@ -51,6 +51,7 @@ insert into public.site_settings (
   'https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ',
   'https://open.spotify.com/embed/artist/0z9KFAGvboZjTA1Li0OYuJ?utm_source=generator&theme=0',
   'https://www.youtube.com/@DominikKisielPiano',
+  'https://www.youtube.com/@DominikKisielPiano',
   'https://www.instagram.com/dominik.kisiel.piano/',
   'https://www.facebook.com/dominikkisielpiano/',
   'Dominik Kisiel — Pianista · Improwizator · Gdańsk',
@@ -66,21 +67,38 @@ insert into public.site_settings (
 on conflict (id) do update set updated_at = now();
 
 insert into public.projects (id, tag, title_pl, title_en, subtitle, lineup, description_pl, description_en, sort_order, is_visible) values
-('p-solo', 'SOLO', 'Solo Piano', 'Solo Piano', 'Live in Kalisz, Pieśni vol. II (2026) · Pieśni / Hymns (2024) · STOP (2021)', 'Dominik Kisiel — fortepian', 'Recitale solowe na fortepian akustyczny.', 'Solo recitals on acoustic grand piano.', 1, true),
-('p-quartet', 'QUARTET', 'Dominik Kisiel Quartet', 'Dominik Kisiel Quartet', 'Pulse of Awareness · Exploration', 'Dominik Kisiel, Liubou Tsudzila, Jakub Klemensiewicz, Michał Bąk', 'Aktualny skład kameralny.', 'Current chamber lineup.', 2, true),
-('p-duo', 'DUO', 'Duety kameralne', 'Chamber Duos', 'Delta Scuti · Late Summer · Cassubia', 'Bukowski · Pawłocki · Klemensiewicz', 'Kameralne duety.', 'Chamber duos.', 3, true),
-('p-collab', 'COLLABORATIONS', 'Współprace', 'Collaborations', 'Zero Waste · Húrra · Magda Kuraś Quintet', 'Szymon Zawodny Quintet · Húrra · Magda Kuraś Quintet', 'Współprace zespołowe.', 'Ensemble collaborations.', 4, true)
-on conflict (id) do nothing;
+('p-solo', 'SOLO · #1', 'Dominik Kisiel Solo Piano', 'Dominik Kisiel Solo Piano', 'Live in Kalisz, Pieśni vol. II · Pieśni / Hymns · STOP', 'Dominik Kisiel — fortepian', 'Priorytet bookingowy #1 na 2027. Recitale solowe w duchu współczesnej improwizacji akustycznej.', '2027 booking priority #1. Solo recitals in contemporary acoustic improvisation.', 1, true),
+('p-trio', 'TRIO · #2', 'Nowe Trio (z Dominikiem Bukowskim)', 'New Trio (with Dominik Bukowski)', 'Nowy projekt triowy — zastąpił dawny duet Delta Scuti', 'Dominik Kisiel — fortepian · Dominik Bukowski — wibrafon / instrumenty melodyczne · trzeci muzyk (edytowalny w CMS)', 'Priorytet bookingowy #2 na 2027. Nowy projekt triowy z Dominikiem Bukowskim.', '2027 booking priority #2. New trio project with Dominik Bukowski.', 2, true),
+('p-quartet', 'QUARTET · #3', 'Dominik Kisiel Quartet', 'Dominik Kisiel Quartet', 'Pulse of Awareness (Vibrant Records) · Exploration', 'Dominik Kisiel (fortepian, perkusja, głos), Liubou Tsudzila (klarnet basowy, flety), Jakub Klemensiewicz (saksofony sopranowy i tenorowy), Michał Bąk (kontrabas)', 'Priorytet #3 — dostępny na wybrane koncerty i festiwale.', 'Priority #3 — available for selected concerts and festivals.', 3, true),
+('p-workshops', 'NA ZAPYTANIE', 'Warsztaty i praca akademicka', 'Workshops & academic work', 'Akademia Muzyczna w Gdańsku · Piano Perspectives 2027', 'Dominik Kisiel — warsztaty improwizacji, wykłady, masterclasses', 'Opcjonalnie / na zapytanie — nie jest to główny produkt sprzedażowy.', 'Optional / on request — not a primary booking product.', 4, true)
+on conflict (id) do update set
+  tag = excluded.tag,
+  title_pl = excluded.title_pl,
+  title_en = excluded.title_en,
+  subtitle = excluded.subtitle,
+  lineup = excluded.lineup,
+  description_pl = excluded.description_pl,
+  description_en = excluded.description_en,
+  sort_order = excluded.sort_order,
+  is_visible = excluded.is_visible;
+
+-- Hide legacy inactive booking cards if they still exist in an older DB
+update public.projects set is_visible = false where id in ('p-duo', 'p-collab');
 
 insert into public.concerts (id, event_date, city, venue, project_name, details_pl, details_en, kind, status, sort_order) values
 ('c-kalisz-2025', '2025-11-22', 'Kalisz', 'Centrum Kultury i Sztuki', 'Solo Piano', 'Inauguracja 52. MFPJ — Live in Kalisz, Pieśni vol. II', 'Inauguration of the 52nd International Jazz Pianists Festival', 'archive', 'published', 1)
 on conflict (id) do nothing;
 
-insert into public.albums (id, title, year, label, category, ensemble, description_pl, description_en, cover_url, bandcamp_url, bandcamp_album_id, spotify_url, is_featured_hero, sort_order) values
-('al-kalisz', 'Live in Kalisz, Pieśni – vol. II (Pieśni Mocy)', '2026', 'Vibrant Records', 'autorskie', 'Solo Piano', 'Rejestracja z inauguracji 52. MFPJ w Kaliszu (22.11.2025). Część artystyczna przewodu doktorskiego.', 'Recording from the inauguration of the 52nd International Jazz Pianists Festival in Kalisz (22.11.2025). Artistic component of the PhD.', '/images/albums/live-in-kalisz-vol-2.jpg', 'https://dominikkisiel.bandcamp.com/album/live-in-kalisz-pie-ni-vol-ii', '1949714841', 'https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ', true, 1),
-('al-pulse', 'Pulse of Awareness', '', 'Vibrant Records', 'autorskie', 'Dominik Kisiel Quartet', 'Quartet.', 'Quartet.', '/images/albums/pulse-of-awareness.jpg', 'https://dominikkisiel.bandcamp.com/album/pulse-of-awareness', '2375724079', '', false, 2),
-('al-piesni', 'Pieśni (vol. I – Pieśni Czasu / Hymns)', '2024', 'Vibrant Records', 'autorskie', 'Solo Piano', 'Solo.', 'Solo.', '/images/albums/piesni-hymns.jpg', 'https://dominikkisiel.bandcamp.com/album/pie-ni-hymns', '1072816658', '', false, 3),
-('al-stop', 'STOP', '2021', 'Alpaka Records', 'autorskie', 'Solo Piano', 'Solo.', 'Solo.', '/images/albums/stop.jpg', 'https://dominikkisiel.bandcamp.com/album/stop', '1348432884', '', false, 4),
-('al-exploration', 'Exploration', '2018', 'Alpaka Records', 'autorskie', 'Dominik Kisiel Exploration Quartet', 'Nominacja Fryderyk 2019.', 'Fryderyk 2019 Nominee.', '/images/albums/exploration.jpg', 'https://dominikkisiel.bandcamp.com/album/exploration-2', '3414421592', '', false, 5),
-('al-late', 'Late Summer', '', '', 'wspolprace', 'Dominik Kisiel & Krzysztof Pawłocki', 'Duo.', 'Duo.', '/images/albums/late-summer.jpg', 'https://dominikkisiel.bandcamp.com/album/late-summer', '2112272732', '', false, 9)
-on conflict (id) do nothing;
+insert into public.albums (id, title, year, label, category, ensemble, description_pl, description_en, cover_url, bandcamp_url, bandcamp_album_id, spotify_url, is_featured_hero, is_vibrant_records, sort_order) values
+('al-kalisz', 'Live in Kalisz, Pieśni – vol. II (Pieśni Mocy)', '2026', 'Vibrant Records', 'autorskie', 'Solo Piano', 'Rejestracja z inauguracji 52. MFPJ w Kaliszu (22.11.2025). Część artystyczna przewodu doktorskiego.', 'Recording from the inauguration of the 52nd International Jazz Pianists Festival in Kalisz (22.11.2025). Artistic component of the PhD.', '/images/albums/live-in-kalisz-vol-2.jpg', 'https://dominikkisiel.bandcamp.com/album/live-in-kalisz-pie-ni-vol-ii', '1949714841', 'https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ', true, true, 1),
+('al-pulse', 'Pulse of Awareness', '', 'Vibrant Records', 'autorskie', 'Dominik Kisiel Quartet', 'Quartet.', 'Quartet.', '/images/albums/pulse-of-awareness.jpg', 'https://dominikkisiel.bandcamp.com/album/pulse-of-awareness', '2375724079', '', false, true, 2),
+('al-piesni', 'Pieśni (vol. I – Pieśni Czasu / Hymns)', '2024', 'Vibrant Records', 'autorskie', 'Solo Piano', 'Solo.', 'Solo.', '/images/albums/piesni-hymns.jpg', 'https://dominikkisiel.bandcamp.com/album/pie-ni-hymns', '1072816658', '', false, true, 3),
+('al-stop', 'STOP', '2021', 'Alpaka Records', 'autorskie', 'Solo Piano', 'Solo.', 'Solo.', '/images/albums/stop.jpg', 'https://dominikkisiel.bandcamp.com/album/stop', '1348432884', '', false, false, 4),
+('al-exploration', 'Exploration', '2018', 'Alpaka Records', 'autorskie', 'Dominik Kisiel Exploration Quartet', 'Nominacja Fryderyk 2019.', 'Fryderyk 2019 Nominee.', '/images/albums/exploration.jpg', 'https://dominikkisiel.bandcamp.com/album/exploration-2', '3414421592', '', false, false, 5),
+('al-late', 'Late Summer', '', '', 'wspolprace', 'Dominik Kisiel & Krzysztof Pawłocki', 'Duo.', 'Duo.', '/images/albums/late-summer.jpg', 'https://dominikkisiel.bandcamp.com/album/late-summer', '2112272732', '', false, false, 9)
+on conflict (id) do update set
+  label = excluded.label,
+  is_vibrant_records = excluded.is_vibrant_records,
+  cover_url = excluded.cover_url,
+  bandcamp_url = excluded.bandcamp_url,
+  bandcamp_album_id = excluded.bandcamp_album_id;

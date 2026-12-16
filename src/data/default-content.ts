@@ -165,6 +165,7 @@ export const defaultContent: CmsStore = {
     spotify_embed_url:
       "https://open.spotify.com/embed/artist/0z9KFAGvboZjTA1Li0OYuJ?utm_source=generator&theme=0",
     youtube_url: "https://www.youtube.com/@DominikKisielPiano",
+    youtube_video_url: "https://www.youtube.com/@DominikKisielPiano",
     instagram_url: "https://www.instagram.com/dominik.kisiel.piano/",
     facebook_url: "https://www.facebook.com/dominikkisielpiano/",
     seo_title_pl: "Dominik Kisiel — Pianista · Improwizator · Gdańsk",
@@ -188,60 +189,59 @@ export const defaultContent: CmsStore = {
   projects: [
     {
       id: "p-solo",
-      tag: "SOLO",
-      title_pl: "Solo Piano",
-      title_en: "Solo Piano",
-      subtitle: "Live in Kalisz, Pieśni vol. II (2026) · Pieśni / Hymns (2024) · STOP (2021)",
+      tag: "SOLO · #1",
+      title_pl: "Dominik Kisiel Solo Piano",
+      title_en: "Dominik Kisiel Solo Piano",
+      subtitle: "Live in Kalisz, Pieśni vol. II · Pieśni / Hymns · STOP",
       lineup: "Dominik Kisiel — fortepian",
       description_pl:
-        "Recitale solowe na fortepian akustyczny: swobodna improwizacja, subtelna preparacja strun i praca z rezonansem sali.",
+        "Priorytet bookingowy #1 na 2027. Recitale solowe w duchu współczesnej improwizacji akustycznej: swobodna forma, subtelna preparacja strun i praca z rezonansem sali — wokół albumu Live in Kalisz, Pieśni vol. II.",
       description_en:
-        "Solo recitals on acoustic grand piano: free improvisation, subtle string preparation and working with hall resonance.",
+        "2027 booking priority #1. Solo recitals in the spirit of contemporary acoustic improvisation: free form, subtle string preparation and hall resonance — around Live in Kalisz, Pieśni vol. II.",
       sort_order: 1,
       is_visible: true,
     },
     {
-      id: "p-quartet",
-      tag: "QUARTET",
-      title_pl: "Dominik Kisiel Quartet",
-      title_en: "Dominik Kisiel Quartet",
-      subtitle: "Pulse of Awareness (Vibrant Records) · Exploration (nominacja Fryderyk)",
+      id: "p-trio",
+      tag: "TRIO · #2",
+      title_pl: "Nowe Trio (z Dominikiem Bukowskim)",
+      title_en: "New Trio (with Dominik Bukowski)",
+      subtitle: "Nowy projekt triowy — zastąpił dawny duet Delta Scuti",
       lineup:
-        "Dominik Kisiel (fortepian, perkusja, głos), Liubou Tsudzila (klarnet basowy, flet barokowy), Jakub Klemensiewicz (saksofony sopranowy i tenorowy), Michał Bąk (kontrabas)",
+        "Dominik Kisiel — fortepian · Dominik Bukowski — wibrafon / instrumenty melodyczne · trzeci muzyk (edytowalny w CMS)",
       description_pl:
-        "Aktualny skład kameralny wokół albumu Pulse of Awareness. Wcześniejsza odsłona Exploration Quartet: Michał Jan Ciesielski, Piotr Szajrych, Antoni Wojnar / Adam Golicki.",
+        "Priorytet bookingowy #2 na 2027. Nowy projekt triowy z Dominikiem Bukowskim — rozwinięcie dawnego duetu Delta Scuti. Trzeci muzyk do uzupełnienia i łatwej edycji w panelu CMS.",
       description_en:
-        "Current chamber lineup around Pulse of Awareness. Earlier Exploration Quartet: Michał Jan Ciesielski, Piotr Szajrych, Antoni Wojnar / Adam Golicki.",
+        "2027 booking priority #2. A new trio project with Dominik Bukowski — evolved from the former Delta Scuti duo. Third musician left editable in the CMS panel.",
       sort_order: 2,
       is_visible: true,
     },
     {
-      id: "p-duo",
-      tag: "DUO",
-      title_pl: "Duety kameralne",
-      title_en: "Chamber Duos",
-      subtitle: "Delta Scuti · Late Summer · Cassubia",
+      id: "p-quartet",
+      tag: "QUARTET · #3",
+      title_pl: "Dominik Kisiel Quartet",
+      title_en: "Dominik Kisiel Quartet",
+      subtitle: "Pulse of Awareness (Vibrant Records) · Exploration (nominacja Fryderyk)",
       lineup:
-        "Dominik Bukowski & Dominik Kisiel · Dominik Kisiel & Krzysztof Pawłocki · Jakub Klemensiewicz & Dominik Kisiel",
+        "Dominik Kisiel (fortepian, perkusja, głos), Liubou Tsudzila (klarnet basowy, flety), Jakub Klemensiewicz (saksofony sopranowy i tenorowy), Michał Bąk (kontrabas)",
       description_pl:
-        "Kameralne duety: wibrafon i fortepian (Delta Scuti), fortepian i gitara (Late Summer), saksofon i fortepian (Cassubia).",
+        "Priorytet bookingowy #3 — dostępny na wybrane koncerty i festiwale wokół albumu Pulse of Awareness. Wcześniejsza odsłona Exploration Quartet: Michał Jan Ciesielski, Piotr Szajrych, Antoni Wojnar / Adam Golicki.",
       description_en:
-        "Chamber duos: vibraphone and piano (Delta Scuti), piano and guitar (Late Summer), saxophone and piano (Cassubia).",
+        "Booking priority #3 — available for selected concerts and festivals around Pulse of Awareness. Earlier Exploration Quartet: Michał Jan Ciesielski, Piotr Szajrych, Antoni Wojnar / Adam Golicki.",
       sort_order: 3,
       is_visible: true,
     },
     {
-      id: "p-collab",
-      tag: "COLLABORATIONS",
-      title_pl: "Współprace",
-      title_en: "Collaborations",
-      subtitle: "Zero Waste · Húrra · Magda Kuraś Quintet · Adam Skorczewski Quintet",
-      lineup:
-        "Szymon Zawodny Quintet · Húrra · Magda Kuraś Quintet · Adam Skorczewski Quintet",
+      id: "p-workshops",
+      tag: "NA ZAPYTANIE",
+      title_pl: "Warsztaty i praca akademicka",
+      title_en: "Workshops & academic work",
+      subtitle: "Akademia Muzyczna w Gdańsku · Piano Perspectives 2027",
+      lineup: "Dominik Kisiel — warsztaty improwizacji, wykłady, masterclasses",
       description_pl:
-        "Współprace zespołowe, w tym Zero Waste (Szymon Zawodny Quintet — Nagroda Fryderyk), In Search of Waves (Húrra), Tryptyk Biłgorajski oraz Stream of Consciousness.",
+        "Opcjonalnie / na zapytanie. Wykłady i warsztaty w Akademii Muzycznej w Gdańsku oraz zaplanowane warsztaty na Piano Perspectives 2027. Nie jest to główny produkt sprzedażowy — dostępne na indywidualne zaproszenie.",
       description_en:
-        "Ensemble collaborations including Zero Waste (Szymon Zawodny Quintet — Fryderyk Award), In Search of Waves (Húrra), Tryptyk Biłgorajski and Stream of Consciousness.",
+        "Optional / on request. Lectures and workshops at the Academy of Music in Gdańsk and planned sessions at Piano Perspectives 2027. Not a primary booking product — available by individual invitation.",
       sort_order: 4,
       is_visible: true,
     },
@@ -351,6 +351,7 @@ export const defaultContent: CmsStore = {
       bandcamp_album_id: "1949714841",
       spotify_url: "https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ",
       is_featured_hero: true,
+      is_vibrant_records: true,
       sort_order: 1,
     },
     {
@@ -369,6 +370,7 @@ export const defaultContent: CmsStore = {
       bandcamp_album_id: "2375724079",
       spotify_url: "https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ",
       is_featured_hero: false,
+      is_vibrant_records: true,
       sort_order: 2,
     },
     {
@@ -385,6 +387,7 @@ export const defaultContent: CmsStore = {
       bandcamp_album_id: "1072816658",
       spotify_url: "https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ",
       is_featured_hero: false,
+      is_vibrant_records: true,
       sort_order: 3,
     },
     {
@@ -401,6 +404,7 @@ export const defaultContent: CmsStore = {
       bandcamp_album_id: "1348432884",
       spotify_url: "https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ",
       is_featured_hero: false,
+      is_vibrant_records: false,
       sort_order: 4,
     },
     {
@@ -417,6 +421,7 @@ export const defaultContent: CmsStore = {
       bandcamp_album_id: "3414421592",
       spotify_url: "https://open.spotify.com/artist/0z9KFAGvboZjTA1Li0OYuJ",
       is_featured_hero: false,
+      is_vibrant_records: false,
       sort_order: 5,
     },
     {
@@ -433,6 +438,7 @@ export const defaultContent: CmsStore = {
       bandcamp_album_id: "",
       spotify_url: "",
       is_featured_hero: false,
+      is_vibrant_records: false,
       sort_order: 6,
     },
     {
@@ -451,6 +457,7 @@ export const defaultContent: CmsStore = {
       bandcamp_album_id: "",
       spotify_url: "",
       is_featured_hero: false,
+      is_vibrant_records: false,
       sort_order: 7,
     },
     {
@@ -469,6 +476,7 @@ export const defaultContent: CmsStore = {
       bandcamp_album_id: "",
       spotify_url: "",
       is_featured_hero: false,
+      is_vibrant_records: false,
       sort_order: 8,
     },
     {
@@ -485,6 +493,7 @@ export const defaultContent: CmsStore = {
       bandcamp_album_id: "2112272732",
       spotify_url: "",
       is_featured_hero: false,
+      is_vibrant_records: false,
       sort_order: 9,
     },
     {
@@ -501,6 +510,7 @@ export const defaultContent: CmsStore = {
       bandcamp_album_id: "",
       spotify_url: "",
       is_featured_hero: false,
+      is_vibrant_records: false,
       sort_order: 10,
     },
     {
@@ -517,6 +527,7 @@ export const defaultContent: CmsStore = {
       bandcamp_album_id: "",
       spotify_url: "",
       is_featured_hero: false,
+      is_vibrant_records: false,
       sort_order: 11,
     },
     {
@@ -533,6 +544,7 @@ export const defaultContent: CmsStore = {
       bandcamp_album_id: "",
       spotify_url: "",
       is_featured_hero: false,
+      is_vibrant_records: false,
       sort_order: 12,
     },
   ],

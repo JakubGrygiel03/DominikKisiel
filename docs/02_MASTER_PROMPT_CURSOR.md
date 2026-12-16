@@ -108,9 +108,9 @@ Wszystkie dane w `src/data/default-content.ts` oraz `supabase/seed.sql` muszą b
 
 ### 4 główne projekty koncertowe (domyślne wpisy w CMS)
 1. **Solo Piano** (`SOLO`) — *Live in Kalisz, Pieśni vol. II (2026) · Pieśni / Hymns (2024) · STOP (2021)*. Recitale solowe na fortepian akustyczny, swobodna improwizacja, subtelna preparacja i praca z rezonansem sali.
-2. **Dominik Kisiel Quartet** (`QUARTET`) — *Pulse of Awareness (Vibrant Records) · Exploration (nominacja do Fryderyka)*. Aktualny skład kameralny (*Pulse of Awareness*): **Dominik Kisiel** (fortepian, instrumenty perkusyjne, głos), **Liubou Tsudzila** (klarnet basowy, flet barokowy), **Jakub Klemensiewicz** (saksofony sopranowy i tenorowy), **Michał Bąk** (kontrabas). *(Wcześniejsza odsłona Exploration Quartet: Michał Jan Ciesielski, Piotr Szajrych, Antoni Wojnar / Adam Golicki).*
-3. **Duety kameralne** (`DUO`) — **Dominik Bukowski & Dominik Kisiel** (*Delta Scuti*, wibrafon i fortepian), **Dominik Kisiel & Krzysztof Pawłocki** (*Late Summer*, fortepian i gitara), **Jakub Klemensiewicz & Dominik Kisiel** (*Cassubia*, saksofon i fortepian).
-4. **Współprace** (`COLLABORATIONS`) — **Szymon Zawodny Quintet** (*Zero Waste* — laureat Nagrody Fryderyk), **Húrra** (*In Search of Waves*), **Magda Kuraś Quintet** (*Tryptyk Biłgorajski*), **Adam Skorczewski Quintet** (*Stream of Consciousness*).
+2. **Nowe Trio (z Dominikiem Bukowskim)** (`TRIO`) — priorytet bookingowy #2 na 2027; zastąpiło dawny duet *Delta Scuti*. Trzeci muzyk edytowalny w CMS.
+3. **Dominik Kisiel Quartet** (`QUARTET`) — *Pulse of Awareness (Vibrant Records) · Exploration (nominacja do Fryderyka)*. Skład: **Dominik Kisiel** (fortepian, instrumenty perkusyjne, głos), **Liubou Tsudzila** (klarnet basowy, flety), **Jakub Klemensiewicz** (saksofony sopranowy i tenorowy), **Michał Bąk** (kontrabas). *(Wcześniejsza odsłona Exploration Quartet: Michał Jan Ciesielski, Piotr Szajrych, Antoni Wojnar / Adam Golicki).*
+4. **Warsztaty i praca akademicka** — opcjonalnie / na zapytanie (Akademia Muzyczna w Gdańsku, Piano Perspectives 2027). Nieaktywne duety (*Late Summer*, *Cassubia*) i współprace (*Húrra* itd.) wyłącznie w Dyskografii.
 
 ### 12 zweryfikowanych albumów w dyskografii (domyślne wpisy w CMS)
 **Autorskie (`autorskie`):**

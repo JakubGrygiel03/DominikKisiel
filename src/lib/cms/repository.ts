@@ -28,15 +28,37 @@ function normalizeSettings(settings: SiteSettings): SiteSettings {
   return {
     ...settings,
     section_order: normalizeSectionOrder(settings.section_order),
+    youtube_video_url: settings.youtube_video_url || settings.youtube_url || "",
+  };
+}
+
+function normalizeAlbum(album: Album): Album {
+  const label = album.label ?? "";
+  return {
+    ...album,
+    label,
+    is_vibrant_records:
+      typeof album.is_vibrant_records === "boolean"
+        ? album.is_vibrant_records
+        : /vibrant\s*records/i.test(label),
+  };
+}
+
+function normalizeProjectLineup(project: Project): Project {
+  return {
+    ...project,
+    lineup: (project.lineup || "")
+      .replace(/flet barokowy/gi, "flety")
+      .replace(/baroque flute/gi, "flutes"),
   };
 }
 
 function toPublicStore(store: CmsStore): PublicCmsStore {
   return {
     settings: normalizeSettings(store.settings),
-    projects: store.projects.filter((p) => p.is_visible),
+    projects: store.projects.filter((p) => p.is_visible).map(normalizeProjectLineup),
     concerts: store.concerts.filter((c) => c.status === "published"),
-    albums: store.albums,
+    albums: store.albums.map(normalizeAlbum),
   };
 }
 
@@ -187,9 +209,9 @@ async function supabaseGetStore(): Promise<CmsStore> {
       media_mentions: (row.media_mentions as SiteSettings["media_mentions"]) || [],
       press_quotes: (row.press_quotes as SiteSettings["press_quotes"]) || [],
     }),
-    projects: (projectsRes.data as Project[]) || [],
+    projects: ((projectsRes.data as Project[]) || []).map(normalizeProjectLineup),
     concerts: (concertsRes.data as Concert[]) || [],
-    albums: (albumsRes.data as Album[]) || [],
+    albums: ((albumsRes.data as Album[]) || []).map(normalizeAlbum),
     inquiries: (inquiriesRes.data as Inquiry[]) || [],
     newsletter: (newsletterRes.data as NewsletterSubscriber[]) || [],
   };
@@ -223,9 +245,9 @@ async function supabaseGetPublicStore(): Promise<PublicCmsStore> {
       media_mentions: (row.media_mentions as SiteSettings["media_mentions"]) || [],
       press_quotes: (row.press_quotes as SiteSettings["press_quotes"]) || [],
     }),
-    projects: (projectsRes.data as Project[]) || [],
+    projects: ((projectsRes.data as Project[]) || []).map(normalizeProjectLineup),
     concerts: (concertsRes.data as Concert[]) || [],
-    albums: (albumsRes.data as Album[]) || [],
+    albums: ((albumsRes.data as Album[]) || []).map(normalizeAlbum),
   };
 }
 

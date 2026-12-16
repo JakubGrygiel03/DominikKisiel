@@ -50,6 +50,7 @@ create table if not exists public.site_settings (
   spotify_url text not null default '',
   spotify_embed_url text not null default '',
   youtube_url text not null default '',
+  youtube_video_url text not null default '',
   instagram_url text not null default '',
   facebook_url text not null default '',
   seo_title_pl text not null default '',
@@ -110,8 +111,13 @@ create table if not exists public.albums (
   bandcamp_album_id text not null default '',
   spotify_url text not null default '',
   is_featured_hero boolean not null default false,
+  is_vibrant_records boolean not null default false,
   sort_order integer not null default 0
 );
+
+-- Existing DBs: run once if upgrading
+-- alter table public.site_settings add column if not exists youtube_video_url text not null default '';
+-- alter table public.albums add column if not exists is_vibrant_records boolean not null default false;
 
 -- ─── inquiries ───────────────────────────────────────────────────────────────
 create table if not exists public.inquiries (

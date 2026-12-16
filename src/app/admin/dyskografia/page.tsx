@@ -93,6 +93,7 @@ function AdminDiscographyEditor({
         bandcamp_album_id: "",
         spotify_url: "",
         is_featured_hero: false,
+        is_vibrant_records: false,
         sort_order: a.length,
       },
     ]);
@@ -192,15 +193,23 @@ function AlbumEditor({
       <div className="grid gap-3 sm:grid-cols-2">
         <TextField label="Tytuł" value={album.title} onChange={(v) => onPatch({ title: v })} />
         <TextField label="Rok" value={album.year} onChange={(v) => onPatch({ year: v })} />
-        <TextField label="Wydawnictwo" value={album.label} onChange={(v) => onPatch({ label: v })} />
+        <TextField
+          label="Wydawnictwo (label)"
+          value={album.label}
+          onChange={(v) => {
+            const next = { label: v } as Partial<Album>;
+            if (/vibrant\s*records/i.test(v)) next.is_vibrant_records = true;
+            onPatch(next);
+          }}
+        />
         <div>
           <AdminLabel>Kategoria</AdminLabel>
           <AdminSelect
             value={album.category}
             onChange={(e) => onPatch({ category: e.target.value as AlbumCategory })}
           >
-            <option value="autorskie">Autorskie</option>
-            <option value="wspolprace">Współprace</option>
+            <option value="autorskie">Autorskie / Solo</option>
+            <option value="wspolprace">Zespoły / współprace</option>
           </AdminSelect>
         </div>
         <div className="sm:col-span-2">
@@ -265,6 +274,16 @@ function AlbumEditor({
           className="accent-[var(--czerwony)]"
         />
         Wyróżniony w Hero (tylko jeden)
+      </label>
+
+      <label className="flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={Boolean(album.is_vibrant_records)}
+          onChange={(e) => onPatch({ is_vibrant_records: e.target.checked })}
+          className="accent-[var(--czerwony)]"
+        />
+        Vibrant Records — autorska wytwórnia Dominika Kisiela
       </label>
     </div>
   );

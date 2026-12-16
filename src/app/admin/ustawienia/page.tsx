@@ -156,11 +156,21 @@ function AdminSettingsEditor({
           {field("bandcamp_url", "Bandcamp")}
           {field("spotify_url", "Spotify")}
           {field("spotify_embed_url", "Spotify Embed URL")}
-          {field("youtube_url", "YouTube")}
+          {field("youtube_url", "YouTube — kanał")}
+          {field(
+            "youtube_video_url",
+            "YouTube — wideo w sekcji Odsłuch (wklej link watch / youtu.be)",
+          )}
           {field("instagram_url", "Instagram")}
           {field("facebook_url", "Facebook")}
           {field("patronite_url", "Patronite")}
         </div>
+        <p className="mt-3 text-sm leading-relaxed text-tekst-pomocniczy">
+          Pole wideo w Odsłuchu przyjmuje pełny link YouTube. Po wklejeniu konkretnego filmu
+          (np. nadchodzące <em>Live in Kalisz</em>) po prawej stronie `#odsluch` pojawi się
+          responsywny odtwarzacz 16:9. Link do kanału `@DominikKisielPiano` działa jako
+          fallback CTA.
+        </p>
       </AdminCard>
 
       <AdminCard title="SEO">

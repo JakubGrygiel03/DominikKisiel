@@ -102,10 +102,10 @@ export function EducationSection({ settings }: EducationSectionProps) {
                 href={settings.patronite_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary mt-5 inline-flex items-center gap-2"
+                className="btn-ghost focus-ring mt-5 inline-flex w-fit items-center gap-2 self-start"
               >
                 {t.education.patroniteCta}
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
               </a>
             </article>
 

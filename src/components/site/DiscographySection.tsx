@@ -8,13 +8,19 @@ import type { Album, AlbumCategory } from "@/lib/cms/types";
 import { bandcampAlbumEmbedUrl } from "@/lib/site/embeds";
 import { Reveal, Stagger, StaggerItem } from "./motion";
 
-type Filter = "all" | AlbumCategory;
+type Filter = "all" | AlbumCategory | "vibrant";
 
 type DiscographySectionProps = {
   albums: Album[];
 };
 
 const MOBILE_PREVIEW = 4;
+const DESKTOP_PREVIEW = 6;
+
+function isVibrantAlbum(album: Album): boolean {
+  if (typeof album.is_vibrant_records === "boolean") return album.is_vibrant_records;
+  return /vibrant\s*records/i.test(album.label || "");
+}
 
 export function DiscographySection({ albums }: DiscographySectionProps) {
   const { lang, t } = useLanguage();
@@ -30,15 +36,18 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
 
   const filtered = useMemo(() => {
     if (filter === "all") return sorted;
+    if (filter === "vibrant") return sorted.filter(isVibrantAlbum);
     return sorted.filter((a) => a.category === filter);
   }, [filter, sorted]);
 
-  const visible = useMemo(() => {
-    if (!isPhone || expanded) return filtered;
-    return filtered.slice(0, MOBILE_PREVIEW);
-  }, [filtered, isPhone, expanded]);
+  const previewLimit = isPhone ? MOBILE_PREVIEW : DESKTOP_PREVIEW;
 
-  const canToggle = isPhone && filtered.length > MOBILE_PREVIEW;
+  const visible = useMemo(() => {
+    if (expanded) return filtered;
+    return filtered.slice(0, previewLimit);
+  }, [expanded, filtered, previewLimit]);
+
+  const canToggle = filtered.length > previewLimit;
 
   const closeModal = useCallback(() => setSelected(null), []);
 
@@ -72,6 +81,7 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
     { id: "all", label: t.discography.all },
     { id: "autorskie", label: t.discography.own },
     { id: "wspolprace", label: t.discography.collab },
+    { id: "vibrant", label: t.discography.vibrant },
   ];
 
   return (
@@ -101,7 +111,12 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
           ))}
         </Reveal>
 
-        {/* key={filter} remounts stagger so filtered cards aren't stuck at opacity:0 */}
+        {filter === "vibrant" ? (
+          <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--tekst-pomocniczy)]">
+            {t.discography.vibrantHint}
+          </p>
+        ) : null}
+
         <Stagger
           key={`${filter}-${expanded ? "open" : "peek"}-${visible.length}`}
           className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
@@ -110,7 +125,7 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
           {visible.map((album) => (
             <StaggerItem key={album.id}>
               <article className="editorial-card group flex h-full flex-col overflow-hidden">
-                <div className="overflow-hidden">
+                <div className="relative overflow-hidden">
                   <EditorialArtwork
                     src={album.cover_url}
                     title={album.title}
@@ -120,6 +135,11 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
                     aspect="square"
                     className="rounded-none border-0 border-b border-[var(--obramowanie)] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
+                  {isVibrantAlbum(album) ? (
+                    <span className="absolute left-3 top-3 bg-[var(--czerwony)] px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-white">
+                      Vibrant Records
+                    </span>
+                  ) : null}
                 </div>
                 <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <h3 className="font-serif text-lg font-medium leading-snug text-[var(--czarny)]">
@@ -143,7 +163,7 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
         </Stagger>
 
         {canToggle ? (
-          <div className="mt-8 flex justify-center md:hidden">
+          <div className="mt-8 flex justify-center">
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
@@ -152,7 +172,7 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
             >
               {expanded
                 ? t.discography.showLess
-                : `${t.discography.showMore} (${filtered.length - MOBILE_PREVIEW})`}
+                : `${t.discography.showMore} (${filtered.length - previewLimit})`}
             </button>
           </div>
         ) : null}
@@ -180,6 +200,11 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
                 <p className="mt-1 font-mono text-[11px] text-[var(--tekst-pomocniczy)]">
                   {selected.ensemble}
                 </p>
+                {isVibrantAlbum(selected) ? (
+                  <p className="mt-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--czerwony)]">
+                    Vibrant Records · {t.discography.vibrantHint}
+                  </p>
+                ) : null}
               </div>
               <button
                 type="button"

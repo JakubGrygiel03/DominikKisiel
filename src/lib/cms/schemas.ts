@@ -79,6 +79,7 @@ export const albumSchema = z.object({
   bandcamp_album_id: z.string().max(100),
   spotify_url: z.string().max(500),
   is_featured_hero: z.boolean(),
+  is_vibrant_records: z.boolean().optional().default(false),
   sort_order: z.number().int(),
 });
 
@@ -160,6 +161,7 @@ export const siteSettingsPatchSchema = z
     spotify_url: z.string().max(500).optional(),
     spotify_embed_url: z.string().max(1000).optional(),
     youtube_url: z.string().max(500).optional(),
+    youtube_video_url: z.string().max(1000).optional(),
     instagram_url: z.string().max(500).optional(),
     facebook_url: z.string().max(500).optional(),
     seo_title_pl: z.string().max(200).optional(),

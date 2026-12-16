@@ -23,8 +23,11 @@ export const dictionaries = {
     listening: {
       title: "Odsłuch i wideo live",
       subtitle: "Spotify · YouTube · Bandcamp",
-      youtube: "YouTube — Live & Pianoworks",
-      bandcamp: "Bandcamp — CD / FLAC / WAV",
+      youtube: "Wideo — YouTube",
+      youtubeFallback: "Otwórz kanał YouTube",
+      bandcampBuy: "Kup płytę (CD / Digital) — Bandcamp",
+      bandcampNote: "Oficjalny sklep Vibrant Records — płyty fizyczne i cyfrowe.",
+      openChannel: "Kanał YouTube",
     },
     concerts: {
       title: "Koncerty i wybrane sceny",
@@ -39,11 +42,13 @@ export const dictionaries = {
     discography: {
       title: "Dyskografia",
       all: "Wszystkie",
-      own: "Autorskie",
-      collab: "Duety i współprace",
+      own: "Solo / Autorskie",
+      collab: "Zespoły",
+      vibrant: "Vibrant Records",
+      vibrantHint: "Autorska wytwórnia Dominika Kisiela",
       details: "Szczegóły",
       close: "Zamknij",
-      showMore: "Rozwiń katalog",
+      showMore: "Pokaż pełną dyskografię",
       showLess: "Zwiń",
     },
     education: {
@@ -125,8 +130,11 @@ export const dictionaries = {
     listening: {
       title: "Listening & live video",
       subtitle: "Spotify · YouTube · Bandcamp",
-      youtube: "YouTube — Live & Pianoworks",
-      bandcamp: "Bandcamp — CD / FLAC / WAV",
+      youtube: "Video — YouTube",
+      youtubeFallback: "Open YouTube channel",
+      bandcampBuy: "Buy album (CD / Digital) — Bandcamp",
+      bandcampNote: "Official Vibrant Records store — physical and digital releases.",
+      openChannel: "YouTube channel",
     },
     concerts: {
       title: "Concerts & selected stages",
@@ -141,12 +149,14 @@ export const dictionaries = {
     discography: {
       title: "Discography",
       all: "All",
-      own: "Own releases",
-      collab: "Duos & collaborations",
+      own: "Solo / Own",
+      collab: "Ensembles",
+      vibrant: "Vibrant Records",
+      vibrantHint: "Dominik Kisiel’s own label",
       details: "Details",
       close: "Close",
-      showMore: "Show more",
-      showLess: "Show less",
+      showMore: "Show full discography",
+      showLess: "Collapse",
     },
     education: {
       workshopsCta: "Invite for workshops →",
