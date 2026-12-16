@@ -23,13 +23,13 @@ W trybie demo dane zapisują się w `.local-cms-data/cms-store.json`. Upload pli
 4. W Vercel → Environment Variables (skopiuj z `.env.example`):
 
 ```
-NEXT_PUBLIC_SITE_URL=https://twoja-domena.pl
+NEXT_PUBLIC_SITE_URL=https://kisieldominik.pl
 NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_ANON_KEY=...
 SUPABASE_SERVICE_ROLE_KEY=...
 RESEND_API_KEY=...          # opcjonalnie
 CONTACT_FROM_EMAIL=...
-CONTACT_TO_EMAIL=kontakt@dominikkisiel.pl
+CONTACT_TO_EMAIL=booking@kisieldominik.pl
 ```
 
 5. Redeploy. Po ustawieniu kluczy Supabase aplikacja przełącza się z trybu demo na produkcję (Auth + PostgreSQL + Storage).

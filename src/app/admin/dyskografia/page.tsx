@@ -255,9 +255,14 @@ function AlbumEditor({
 
       <div className="grid gap-3 sm:grid-cols-2">
         <TextField
-          label="Bandcamp"
+          label="Bandcamp URL"
           value={album.bandcamp_url}
           onChange={(v) => onPatch({ bandcamp_url: v })}
+        />
+        <TextField
+          label="Bandcamp album ID (embed)"
+          value={album.bandcamp_album_id}
+          onChange={(v) => onPatch({ bandcamp_album_id: v })}
         />
         <TextField
           label="Spotify"

@@ -42,7 +42,7 @@ export function HeroSection({ settings, featuredAlbum }: HeroSectionProps) {
         className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(96,69,40,0.12),transparent_68%)]"
         aria-hidden
       />
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-8 gap-y-3 px-4 pt-2 pb-5 sm:px-6 sm:pt-5 sm:pb-7 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-[auto_auto] lg:gap-x-10 lg:py-7">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-8 gap-y-4 px-4 pt-3 pb-5 sm:px-6 sm:pt-5 sm:pb-7 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-[auto_auto] lg:gap-x-10 lg:py-7">
         {/* Left copy — stretches to photo row height, then centers evenly */}
         <div className="order-2 flex flex-col justify-center space-y-5 self-stretch lg:order-1 lg:row-start-1">
           <motion.p className="section-eyebrow" {...item(0.05)}>
@@ -98,10 +98,13 @@ export function HeroSection({ settings, featuredAlbum }: HeroSectionProps) {
         </div>
 
         {/* Photo alone defines row 1 height (caption lives in row 2) */}
-        <FadeIn className="order-1 mx-auto w-full max-w-md lg:order-2 lg:mx-0 lg:max-w-none lg:row-start-1" delay={0.15}>
-          <div className="relative">
+        <FadeIn
+          className="order-1 mx-auto w-full max-w-[min(100%,22rem)] sm:max-w-md lg:order-2 lg:mx-0 lg:max-w-none lg:row-start-1"
+          delay={0.15}
+        >
+          <div className="relative border border-[var(--obramowanie)] bg-[var(--bialy)] p-2 sm:p-2.5">
             <div
-              className="absolute -inset-2 -z-10 bg-[linear-gradient(145deg,rgba(96,69,40,0.1),transparent_55%)] sm:-inset-3"
+              className="pointer-events-none absolute -inset-3 -z-10 bg-[linear-gradient(145deg,rgba(96,69,40,0.08),transparent_55%)]"
               aria-hidden
             />
             <EditorialArtwork
@@ -111,7 +114,7 @@ export function HeroSection({ settings, featuredAlbum }: HeroSectionProps) {
               year={settings.portrait_year}
               alt={title}
               aspect="hero"
-              className="mx-auto shadow-[0_24px_48px_-32px_rgba(30,27,19,0.5)]"
+              className="mx-auto border-0 shadow-none"
               priority
             />
           </div>
