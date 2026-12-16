@@ -280,8 +280,8 @@ export function PressKitView({ settings, projects, albums }: PressKitViewProps) 
           ) : (
             <p className="mt-4 text-sm text-[var(--tekst-pomocniczy)]">
               {lang === "pl"
-                ? "Zdjęcia prasowe HD z podpisem fotografa — do uzupełnienia w CMS (EPK)."
-                : "HD press photos with photographer credit — to be added in CMS (EPK)."}
+                ? "Zdjęcia prasowe w wysokiej rozdzielczości (z podpisami autorów) udostępniane bezpośrednio przez management: booking@kisieldominik.pl."
+                : "High-resolution press photos (with photographer credits) available directly from management: booking@kisieldominik.pl."}
             </p>
           )}
           {settings.portrait_url ? (

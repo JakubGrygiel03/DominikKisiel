@@ -112,7 +112,7 @@ export const dictionaries = {
       soloTab: "Solo Piano",
       ensembleTab: "Kwartet / Trio",
       ensembleNote:
-        "Pełny stageplot i lista kanałów dla Kwartetu / Tria są aktualizowane w CMS. Przed produkcją prosimy o kontakt bookingowy.",
+        "Kwartet / Trio: aktualny stageplot i lista kanałów udostępniane bezpośrednio przez management przed produkcją koncertu.",
     },
     pressKit: {
       print: "Pobierz / Drukuj PDF",
@@ -245,7 +245,7 @@ export const dictionaries = {
       soloTab: "Solo Piano",
       ensembleTab: "Quartet / Trio",
       ensembleNote:
-        "The full Quartet / Trio stage plot and channel list are updated in the CMS. Please contact booking before production.",
+        "Quartet / Trio: current stage plot and channel list provided directly by management prior to concert production.",
     },
     pressKit: {
       print: "Download / Print PDF",

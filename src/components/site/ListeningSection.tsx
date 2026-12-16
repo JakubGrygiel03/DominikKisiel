@@ -86,8 +86,8 @@ export function ListeningSection({ settings, featuredAlbum }: ListeningSectionPr
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-[var(--tekst-ciemne-muted)]">
                     {lang === "pl"
-                      ? "Wklej w CMS link do konkretnego filmu (np. Live in Kalisz), aby pojawił się tu odtwarzacz 16:9. Na razie otwórz oficjalny kanał."
-                      : "Paste a specific video URL in the CMS (e.g. Live in Kalisz) to show a 16:9 player here. For now, open the official channel."}
+                      ? "Nagrania koncertowe i wideo — wkrótce premierowy zapis Live in Kalisz. Zapraszamy na oficjalny kanał YouTube."
+                      : "Live performances and video — Live in Kalisz concert footage coming soon. Visit the official YouTube channel."}
                   </p>
                 </div>
                 <a

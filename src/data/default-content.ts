@@ -112,9 +112,9 @@ export const defaultContent: CmsStore = {
       {
         id: "r9",
         text_pl:
-          "Kwartet / Trio: pełny stageplot i lista kanałów aktualizowane w CMS — prosimy o kontakt bookingowy przed produkcją.",
+          "Kwartet / Trio: aktualny stageplot i lista kanałów udostępniane bezpośrednio przez management przed produkcją koncertu.",
         text_en:
-          "Quartet / Trio: full stage plot and channel list are updated in the CMS — please contact booking before production.",
+          "Quartet / Trio: current stage plot and channel list provided directly by management prior to concert production.",
         sort_order: 9,
       },
     ],
@@ -227,45 +227,45 @@ export const defaultContent: CmsStore = {
   projects: [
     {
       id: "p-solo",
-      tag: "SOLO · #1",
+      tag: "SOLO PIANO",
       title_pl: "Dominik Kisiel Solo Piano",
       title_en: "Dominik Kisiel Solo Piano",
       subtitle: "Live in Kalisz, Pieśni vol. II · Pieśni / Hymns · STOP",
       lineup: "Dominik Kisiel — fortepian",
       description_pl:
-        "Priorytet bookingowy #1 na 2027. Recitale solowe w duchu współczesnej improwizacji akustycznej: swobodna forma, subtelna preparacja strun i praca z rezonansem sali — wokół albumu Live in Kalisz, Pieśni vol. II.",
+        "Recitale solowe w duchu współczesnej improwizacji akustycznej: swobodna forma, subtelna preparacja strun i praca z rezonansem sali — wokół albumu Live in Kalisz, Pieśni vol. II.",
       description_en:
-        "2027 booking priority #1. Solo recitals in the spirit of contemporary acoustic improvisation: free form, subtle string preparation and hall resonance — around Live in Kalisz, Pieśni vol. II.",
+        "Solo recitals in the spirit of contemporary acoustic improvisation: free form, subtle string preparation and hall resonance — around Live in Kalisz, Pieśni vol. II.",
       sort_order: 1,
       is_visible: true,
     },
     {
       id: "p-trio",
-      tag: "TRIO · #2",
+      tag: "TRIO",
       title_pl: "Nowe Trio (z Dominikiem Bukowskim)",
       title_en: "New Trio (with Dominik Bukowski)",
       subtitle: "Nowy projekt triowy — zastąpił dawny duet Delta Scuti",
       lineup:
-        "Dominik Kisiel — fortepian · Dominik Bukowski — wibrafon / instrumenty melodyczne · trzeci muzyk (edytowalny w CMS)",
+        "Dominik Kisiel — fortepian · Dominik Bukowski — wibrafon (nowy projekt triowy)",
       description_pl:
-        "Priorytet bookingowy #2 na 2027. Nowy projekt triowy z Dominikiem Bukowskim — rozwinięcie dawnego duetu Delta Scuti. Trzeci muzyk do uzupełnienia i łatwej edycji w panelu CMS.",
+        "Nowy projekt triowy z Dominikiem Bukowskim — rozwinięcie dawnego duetu Delta Scuti. Improwizacja akustyczna, przestrzeń i dialog instrumentów melodycznych.",
       description_en:
-        "2027 booking priority #2. A new trio project with Dominik Bukowski — evolved from the former Delta Scuti duo. Third musician left editable in the CMS panel.",
+        "A new trio project with Dominik Bukowski — evolved from the former Delta Scuti duo. Acoustic improvisation, space and dialogue between melodic instruments.",
       sort_order: 2,
       is_visible: true,
     },
     {
       id: "p-quartet",
-      tag: "QUARTET · #3",
+      tag: "QUARTET",
       title_pl: "Dominik Kisiel Quartet",
       title_en: "Dominik Kisiel Quartet",
       subtitle: "Pulse of Awareness (Vibrant Records) · Exploration (nominacja Fryderyk)",
       lineup:
         "Dominik Kisiel (fortepian, perkusja, głos), Liubou Tsudzila (klarnet basowy, flety), Jakub Klemensiewicz (saksofony sopranowy i tenorowy), Michał Bąk (kontrabas)",
       description_pl:
-        "Priorytet bookingowy #3 — dostępny na wybrane koncerty i festiwale wokół albumu Pulse of Awareness. Wcześniejsza odsłona Exploration Quartet: Michał Jan Ciesielski, Piotr Szajrych, Antoni Wojnar / Adam Golicki.",
+        "Dostępny na wybrane koncerty i festiwale wokół albumu Pulse of Awareness. Wcześniejsza odsłona Exploration Quartet: Michał Jan Ciesielski, Piotr Szajrych, Antoni Wojnar / Adam Golicki.",
       description_en:
-        "Booking priority #3 — available for selected concerts and festivals around Pulse of Awareness. Earlier Exploration Quartet: Michał Jan Ciesielski, Piotr Szajrych, Antoni Wojnar / Adam Golicki.",
+        "Available for selected concerts and festivals around Pulse of Awareness. Earlier Exploration Quartet: Michał Jan Ciesielski, Piotr Szajrych, Antoni Wojnar / Adam Golicki.",
       sort_order: 3,
       is_visible: true,
     },
@@ -277,9 +277,9 @@ export const defaultContent: CmsStore = {
       subtitle: "Akademia Muzyczna w Gdańsku · Piano Perspectives 2027",
       lineup: "Dominik Kisiel — warsztaty improwizacji, wykłady, masterclasses",
       description_pl:
-        "Opcjonalnie / na zapytanie. Wykłady i warsztaty w Akademii Muzycznej w Gdańsku oraz zaplanowane warsztaty na Piano Perspectives 2027. Nie jest to główny produkt sprzedażowy — dostępne na indywidualne zaproszenie.",
+        "Wykłady i warsztaty improwizacji w Akademii Muzycznej w Gdańsku oraz Piano Perspectives 2027 — dostępne na indywidualne zaproszenie.",
       description_en:
-        "Optional / on request. Lectures and workshops at the Academy of Music in Gdańsk and planned sessions at Piano Perspectives 2027. Not a primary booking product — available by individual invitation.",
+        "Lectures and improvisation workshops at the Academy of Music in Gdańsk and Piano Perspectives 2027 — available by individual invitation.",
       sort_order: 4,
       is_visible: true,
     },
@@ -292,8 +292,8 @@ export const defaultContent: CmsStore = {
       city: "Gdańsk",
       venue: "Oliwski Ratusz Kultury",
       project_name: "Dominik Kisiel / Dominik Bukowski — Nowe Trio",
-      details_pl: "Godzina do potwierdzenia w CMS (planowane 18:00 lub 19:00).",
-      details_en: "Start time to be confirmed in CMS (planned 18:00 or 19:00).",
+      details_pl: "Szczegóły i godzina wydarzenia wkrótce.",
+      details_en: "Event details and start time coming soon.",
       ticket_url: "",
       event_url: "",
       kind: "upcoming",
@@ -307,8 +307,8 @@ export const defaultContent: CmsStore = {
       city: "Gdynia",
       venue: "Piano Perspectives",
       project_name: "Solo Piano + Warsztaty",
-      details_pl: "Data dzienna do uzupełnienia w CMS.",
-      details_en: "Exact day to be filled in via CMS.",
+      details_pl: "Koncert solowy i warsztaty w ramach festiwalu — dokładna data wkrótce.",
+      details_en: "Solo concert and workshops as part of the festival — exact date coming soon.",
       ticket_url: "",
       event_url: "",
       kind: "upcoming",
