@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { DEMO_SESSION_COOKIE, verifyDemoSessionTokenEdge } from "@/lib/cms/demo-session-edge";
-import { isSupabaseConfigured } from "@/lib/cms/env";
+import { isAllowedAdminEmail, isSupabaseConfigured } from "@/lib/cms/env";
 
 const ADMIN_LOGIN = "/admin/logowanie";
 
@@ -13,6 +13,16 @@ function isProtectedCmsApi(pathname: string): boolean {
   if (!pathname.startsWith("/api/cms")) return false;
   if (pathname.startsWith("/api/cms/auth/login")) return false;
   return true;
+}
+
+function denyAccess(request: NextRequest, pathname: string) {
+  if (isProtectedAdminPath(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = ADMIN_LOGIN;
+    url.searchParams.set("next", pathname);
+    return NextResponse.redirect(url);
+  }
+  return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 }
 
 export async function proxy(request: NextRequest) {
@@ -48,18 +58,15 @@ export async function proxy(request: NextRequest) {
       data: { user },
     } = await supabase.auth.getUser();
 
-    if (user) {
+    if (user && isAllowedAdminEmail(user.email)) {
       return response;
     }
 
-    if (isProtectedAdminPath(pathname)) {
-      const url = request.nextUrl.clone();
-      url.pathname = ADMIN_LOGIN;
-      url.searchParams.set("next", pathname);
-      return NextResponse.redirect(url);
-    }
+    return denyAccess(request, pathname);
+  }
 
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (process.env.NODE_ENV === "production") {
+    return denyAccess(request, pathname);
   }
 
   const demoToken = request.cookies.get(DEMO_SESSION_COOKIE)?.value;
@@ -67,14 +74,7 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  if (isProtectedAdminPath(pathname)) {
-    const url = request.nextUrl.clone();
-    url.pathname = ADMIN_LOGIN;
-    url.searchParams.set("next", pathname);
-    return NextResponse.redirect(url);
-  }
-
-  return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  return denyAccess(request, pathname);
 }
 
 export const config = {

@@ -85,7 +85,7 @@ export function LoginForm({
           onChange={(e) => setPassword(e.target.value)}
           required
         />
-        {mode === "demo" ? (
+        {mode === "demo" && Boolean(demoPasswordHint) ? (
           <p className="mt-2 text-xs text-tekst-pomocniczy">
             Podpowiedź lokalna: <span className="font-mono">{demoPasswordHint}</span>
           </p>
@@ -98,7 +98,7 @@ export function LoginForm({
         {busy ? "Logowanie…" : "Zaloguj"}
       </AdminButton>
 
-      {mode === "demo" ? (
+      {mode === "demo" && Boolean(demoPasswordHint) ? (
         <AdminButton
           type="button"
           variant="secondary"

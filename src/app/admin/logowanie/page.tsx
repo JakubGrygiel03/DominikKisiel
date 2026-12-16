@@ -5,7 +5,8 @@ import { LoginForm } from "./LoginForm";
 
 export default async function AdminLoginPage() {
   const mode = await getAuthMode();
-  const demoPasswordHint = getDemoPassword();
+  const demoPasswordHint =
+    process.env.NODE_ENV === "production" ? "" : getDemoPassword();
 
   return (
     <Suspense fallback={<div className="text-sm text-tekst-pomocniczy">Ładowanie…</div>}>

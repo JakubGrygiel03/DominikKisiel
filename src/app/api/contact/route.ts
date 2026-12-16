@@ -1,9 +1,22 @@
 import { NextResponse } from "next/server";
 import { createInquiry } from "@/lib/cms/repository";
 import { contactSchema } from "@/lib/cms/schemas";
+import {
+  checkRateLimit,
+  getClientIp,
+  rateLimitResponse,
+} from "@/lib/security/rate-limit";
+
+const CONTACT_WINDOW_MS = 15 * 60 * 1000;
+const CONTACT_MAX = 5;
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    if (!checkRateLimit(`contact:${ip}`, CONTACT_MAX, CONTACT_WINDOW_MS)) {
+      return rateLimitResponse();
+    }
+
     const body = await request.json();
     const parsed = contactSchema.safeParse(body);
     if (!parsed.success) {
@@ -13,9 +26,14 @@ export async function POST(request: Request) {
       );
     }
 
-    const inquiry = await createInquiry(parsed.data);
+    // Honeypot: bots that fill hidden "website" field get a silent success.
+    if (parsed.data.website.trim()) {
+      return NextResponse.json({ ok: true });
+    }
 
-    // Optional Resend notification
+    const { website: _honeypot, ...inquiryData } = parsed.data;
+    await createInquiry(inquiryData);
+
     if (process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL) {
       try {
         await fetch("https://api.resend.com/emails", {
@@ -27,8 +45,8 @@ export async function POST(request: Request) {
           body: JSON.stringify({
             from: process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev",
             to: process.env.CONTACT_TO_EMAIL,
-            subject: `[Dominik Kisiel] Nowe zapytanie: ${parsed.data.intent}`,
-            text: `${parsed.data.sender_name} <${parsed.data.sender_email}>\n${parsed.data.project_name}\n${parsed.data.city_date}\n\n${parsed.data.message}`,
+            subject: `[Dominik Kisiel] Nowe zapytanie: ${inquiryData.intent}`,
+            text: `${inquiryData.sender_name} <${inquiryData.sender_email}>\n${inquiryData.project_name}\n${inquiryData.city_date}\n\n${inquiryData.message}`,
           }),
         });
       } catch {
@@ -36,7 +54,7 @@ export async function POST(request: Request) {
       }
     }
 
-    return NextResponse.json({ ok: true, inquiry });
+    return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }

@@ -16,6 +16,51 @@ const ALLOWED: Record<string, string[]> = {
   ".zip": ["application/zip", "application/x-zip-compressed"],
 };
 
+function matchesMagicBytes(ext: string, bytes: Buffer): boolean {
+  if (bytes.length < 4) return false;
+
+  switch (ext) {
+    case ".jpg":
+    case ".jpeg":
+      return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+    case ".png":
+      return (
+        bytes[0] === 0x89 &&
+        bytes[1] === 0x50 &&
+        bytes[2] === 0x4e &&
+        bytes[3] === 0x47
+      );
+    case ".webp":
+      // RIFF....WEBP
+      return (
+        bytes.length >= 12 &&
+        bytes[0] === 0x52 &&
+        bytes[1] === 0x49 &&
+        bytes[2] === 0x46 &&
+        bytes[3] === 0x46 &&
+        bytes[8] === 0x57 &&
+        bytes[9] === 0x45 &&
+        bytes[10] === 0x42 &&
+        bytes[11] === 0x50
+      );
+    case ".pdf": {
+      // %PDF-
+      const head = bytes.subarray(0, 5).toString("ascii");
+      return head === "%PDF-";
+    }
+    case ".zip":
+      // PK\x03\x04 (local file) or PK\x05\x06 (empty archive)
+      return (
+        bytes[0] === 0x50 &&
+        bytes[1] === 0x4b &&
+        ((bytes[2] === 0x03 && bytes[3] === 0x04) ||
+          (bytes[2] === 0x05 && bytes[3] === 0x06))
+      );
+    default:
+      return false;
+  }
+}
+
 export async function POST(request: Request) {
   const denied = await requireAdminResponse();
   if (denied) return denied;
@@ -54,6 +99,16 @@ export async function POST(request: Request) {
   }
 
   const bytes = Buffer.from(await file.arrayBuffer());
+  if (!matchesMagicBytes(ext, bytes)) {
+    return NextResponse.json(
+      {
+        error:
+          "Zawartość pliku nie zgadza się z rozszerzeniem (weryfikacja magic bytes).",
+      },
+      { status: 400 },
+    );
+  }
+
   const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
   const filename = `${Date.now()}-${hash}${ext}`;
   const contentType = mime || allowedMimes[0];

@@ -13,7 +13,8 @@ type EducationSectionProps = {
 export function EducationSection({ settings }: EducationSectionProps) {
   const { lang, t } = useLanguage();
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "success" | "exists" | "error">("idle");
+  const [website, setWebsite] = useState("");
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [submitting, setSubmitting] = useState(false);
 
   const heading = pickLocalized(
@@ -42,19 +43,19 @@ export function EducationSection({ settings }: EducationSectionProps) {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, lang, source: "website-education" }),
+        body: JSON.stringify({
+          email,
+          lang,
+          source: "website-education",
+          website,
+        }),
       });
-      const data = await res.json();
       if (!res.ok) {
         setStatus("error");
         return;
       }
-      if (data.exists) {
-        setStatus("exists");
-      } else {
-        setStatus("success");
-        setEmail("");
-      }
+      setStatus("success");
+      setEmail("");
     } catch {
       setStatus("error");
     } finally {
@@ -113,6 +114,21 @@ export function EducationSection({ settings }: EducationSectionProps) {
               <h3 className="font-serif text-xl">{t.education.newsletterTitle}</h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--tekst-pomocniczy)]">{t.education.newsletterBody}</p>
               <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3 sm:flex-row">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+                >
+                  <label htmlFor="newsletter-website">Website</label>
+                  <input
+                    id="newsletter-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
                 <label className="sr-only" htmlFor="newsletter-email">
                   E-mail
                 </label>
@@ -137,11 +153,6 @@ export function EducationSection({ settings }: EducationSectionProps) {
               {status === "success" ? (
                 <p className="mt-3 text-sm text-[var(--sukces)]" role="status">
                   {t.education.newsletterSuccess}
-                </p>
-              ) : null}
-              {status === "exists" ? (
-                <p className="mt-3 text-sm text-[var(--ostrzezenie)]" role="status">
-                  {t.education.newsletterExists}
                 </p>
               ) : null}
               {status === "error" ? (

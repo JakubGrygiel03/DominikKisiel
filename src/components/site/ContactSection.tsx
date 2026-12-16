@@ -25,6 +25,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
   const [projectName, setProjectName] = useState("");
   const [cityDate, setCityDate] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState(false);
@@ -77,6 +78,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
           project_name: projectName,
           city_date: cityDate,
           message,
+          website,
         }),
       });
       if (!res.ok) {
@@ -173,6 +175,21 @@ export function ContactSection({ settings }: ContactSectionProps) {
               </div>
             ) : (
               <form onSubmit={onSubmit} className="mt-8 space-y-4">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+                >
+                  <label htmlFor="contact-website">Website</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
                 <div>
                   <label
                     htmlFor="contact-name"
