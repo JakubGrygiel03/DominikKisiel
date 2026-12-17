@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Geist, Space_Mono } from "next/font/google";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
+import { getSiteUrl } from "@/lib/cms/env";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -21,6 +22,8 @@ const spaceMono = Space_Mono({
   weight: ["400", "700"],
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
   title: {
     default: "Dominik Kisiel — Pianista · Improwizator · Gdańsk",
@@ -28,7 +31,7 @@ export const metadata: Metadata = {
   },
   description:
     "Oficjalna strona Dominika Kisiela — pianisty jazzowego, improwizatora i wykładowcy Akademii Muzycznej w Gdańsku.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://kisieldominik.pl"),
+  metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
   },
@@ -36,10 +39,25 @@ export const metadata: Metadata = {
     title: "Dominik Kisiel — Pianist · Improviser",
     description:
       "Koncerty, dyskografia, EPK i booking — Dominik Kisiel, Gdańsk.",
-    url: "https://kisieldominik.pl",
+    url: siteUrl,
     locale: "pl_PL",
     alternateLocale: "en_GB",
     type: "website",
+    images: [
+      {
+        url: "/images/dominik-hero.jpg",
+        width: 1200,
+        height: 1500,
+        alt: "Dominik Kisiel",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dominik Kisiel — Pianist · Improviser",
+    description:
+      "Koncerty, dyskografia, EPK i booking — Dominik Kisiel, Gdańsk.",
+    images: ["/images/dominik-hero.jpg"],
   },
 };
 
@@ -58,7 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang="pl"
-      className={`${cormorant.variable} ${geistSans.variable} ${spaceMono.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${geistSans.variable} ${spaceMono.variable} h-full`}
     >
       <body className="min-h-full">
         <LanguageProvider>

@@ -31,7 +31,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    const { website: _honeypot, ...subscriberData } = parsed.data;
+    const subscriberData = {
+      email: parsed.data.email,
+      lang: parsed.data.lang,
+      source: parsed.data.source,
+    };
     await subscribeNewsletter(subscriberData);
     // Always neutral — do not reveal whether the email already existed.
     return NextResponse.json({ ok: true });

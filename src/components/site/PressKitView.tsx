@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ExternalLink, Printer } from "lucide-react";
 import { EditorialArtwork } from "@/components/EditorialArtwork";
 import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
+import { localizeSeedText } from "@/lib/i18n/localize-seed";
 import type { Album, Project, SiteSettings } from "@/lib/cms/types";
 
 type PressKitViewProps = {
@@ -166,7 +167,9 @@ export function PressKitView({ settings, projects, albums }: PressKitViewProps) 
                     {pickLocalized(lang, project.title_pl, project.title_en)}
                   </p>
                   {project.subtitle ? (
-                    <p className="mt-1 text-sm text-[var(--tekst-pomocniczy)]">{project.subtitle}</p>
+                    <p className="mt-1 text-sm text-[var(--tekst-pomocniczy)]">
+                      {localizeSeedText(project.subtitle, lang)}
+                    </p>
                   ) : null}
                 </li>
               ))}

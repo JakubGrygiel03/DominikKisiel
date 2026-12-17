@@ -31,7 +31,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    const { website: _honeypot, ...inquiryData } = parsed.data;
+    const inquiryData = {
+      intent: parsed.data.intent,
+      sender_name: parsed.data.sender_name,
+      sender_email: parsed.data.sender_email,
+      project_name: parsed.data.project_name,
+      city_date: parsed.data.city_date,
+      message: parsed.data.message,
+    };
     await createInquiry(inquiryData);
 
     if (process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL) {

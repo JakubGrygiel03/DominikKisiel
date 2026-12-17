@@ -9,7 +9,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https://*.supabase.co https://i.scdn.co https://i.ytimg.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "connect-src 'self' https://*.supabase.co",
-  "frame-src https://open.spotify.com https://www.youtube-nocookie.com https://www.youtube.com https://bandcamp.com",
+  "frame-src https://open.spotify.com https://www.youtube-nocookie.com https://www.youtube.com https://bandcamp.com https://*.bandcamp.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -23,10 +23,14 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=()",
   },
-  {
-    key: "Strict-Transport-Security",
-    value: "max-age=31536000; includeSubDomains",
-  },
+  ...(isDev
+    ? []
+    : [
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=31536000; includeSubDomains",
+        },
+      ]),
   { key: "Content-Security-Policy", value: contentSecurityPolicy },
 ];
 

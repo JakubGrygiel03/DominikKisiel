@@ -1,6 +1,7 @@
 "use client";
 
 import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
+import { localizeSeedText } from "@/lib/i18n/localize-seed";
 import type { Project } from "@/lib/cms/types";
 import { Reveal, Stagger, StaggerItem } from "./motion";
 
@@ -36,17 +37,20 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           {visible.map((project) => {
             const title = pickLocalized(lang, project.title_pl, project.title_en);
             const description = pickLocalized(lang, project.description_pl, project.description_en);
+            const tag = localizeSeedText(project.tag, lang);
+            const subtitle = localizeSeedText(project.subtitle, lang);
+            const lineup = localizeSeedText(project.lineup, lang);
             return (
               <StaggerItem key={project.id}>
                 <article className="editorial-card flex h-full flex-col bg-[var(--papier)] p-5 sm:p-7">
                   <span className="font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--czerwony-hover)]">
-                    {project.tag}
+                    {tag}
                   </span>
                   <h3 className="mt-3 font-serif text-2xl font-semibold text-[var(--czarny)] sm:text-[1.7rem]">
                     {title}
                   </h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--czarny)]">{project.subtitle}</p>
-                  <p className="mt-4 text-[0.95rem] leading-relaxed text-[var(--czarny)]">{project.lineup}</p>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--czarny)]">{subtitle}</p>
+                  <p className="mt-4 text-[0.95rem] leading-relaxed text-[var(--czarny)]">{lineup}</p>
                   <p className="mt-4 flex-1 text-[0.95rem] leading-relaxed text-[var(--tekst-pomocniczy)]">
                     {description}
                   </p>

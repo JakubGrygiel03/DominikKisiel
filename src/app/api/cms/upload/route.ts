@@ -123,13 +123,12 @@ export async function POST(request: Request) {
         upsert: false,
       });
       if (error) {
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        return NextResponse.json({ error: "Upload nie powiódł się" }, { status: 500 });
       }
       const { data } = supabase.storage.from("media").getPublicUrl(storagePath);
       return NextResponse.json({ url: data.publicUrl });
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "Upload failed";
-      return NextResponse.json({ error: message }, { status: 500 });
+    } catch {
+      return NextResponse.json({ error: "Upload nie powiódł się" }, { status: 500 });
     }
   }
 

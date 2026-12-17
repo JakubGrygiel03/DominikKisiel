@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
+import { localizeSeedText } from "@/lib/i18n/localize-seed";
 import type { Concert, SiteSettings } from "@/lib/cms/types";
 import { Reveal } from "./motion";
 
@@ -181,7 +182,7 @@ export function ConcertsSection({ concerts, settings }: ConcertsSectionProps) {
                         ) : null}
                       </p>
                       <p className="mt-1 text-sm text-[var(--tekst-pomocniczy)]">
-                        {concert.project_name}
+                        {localizeSeedText(concert.project_name, lang)}
                       </p>
                       {details ? (
                         <p className="mt-2 text-sm text-[var(--tekst-pomocniczy)]">{details}</p>
