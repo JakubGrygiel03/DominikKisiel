@@ -78,7 +78,10 @@ export async function POST(request: Request) {
   }
 
   if (file.size > MAX_BYTES) {
-    return NextResponse.json({ error: "File too large (max 8MB)" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Plik jest za duży (maks. 8 MB)." },
+      { status: 400 },
+    );
   }
 
   const ext = path.extname(file.name || "").toLowerCase();

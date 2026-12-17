@@ -43,8 +43,14 @@ export function HomePage({ store }: HomePageProps) {
 
   return (
     <>
+      <a
+        href="#tresc"
+        className="absolute left-4 top-4 z-[100] -translate-y-[220%] rounded-sm bg-[var(--czerwony)] px-3 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-white transition-transform focus:translate-y-0 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[var(--ceglany)]"
+      >
+        Przejdź do treści
+      </a>
       <SiteNav sectionOrder={order} />
-      <main>
+      <main id="tresc">
         {order.map((id) => (
           <Fragment key={id}>{sections[id]}</Fragment>
         ))}

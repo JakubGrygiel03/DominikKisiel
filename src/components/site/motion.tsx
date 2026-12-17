@@ -47,15 +47,40 @@ export function Stagger({
   children,
   className = "",
   delay = 0,
+  staggerChildren = 0.1,
+  /** `inView` (default) vs `animate` — use animate for filter/list remounts that must not hide cards. */
+  mode = "inView",
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  staggerChildren?: number;
+  mode?: "inView" | "animate";
 }) {
   const reduce = useReducedMotion();
 
   if (reduce) {
     return <div className={className}>{children}</div>;
+  }
+
+  const variants = {
+    hidden: {},
+    show: {
+      transition: { staggerChildren, delayChildren: delay },
+    },
+  };
+
+  if (mode === "animate") {
+    return (
+      <motion.div
+        className={className}
+        initial="hidden"
+        animate="show"
+        variants={variants}
+      >
+        {children}
+      </motion.div>
+    );
   }
 
   return (
@@ -64,12 +89,7 @@ export function Stagger({
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: "some", margin: "0px 0px -20px 0px" }}
-      variants={{
-        hidden: {},
-        show: {
-          transition: { staggerChildren: 0.1, delayChildren: delay },
-        },
-      }}
+      variants={variants}
     >
       {children}
     </motion.div>

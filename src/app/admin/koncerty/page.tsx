@@ -106,15 +106,26 @@ function AdminConcertsEditor({
 
   async function remove(id: string) {
     if (!confirm("Usunąć koncert?")) return;
-    await deleteConcertById(id);
-    setConcerts((c) => c.filter((x) => x.id !== id));
-    emitCmsRefresh();
-    await reload();
+    try {
+      await deleteConcertById(id);
+      setConcerts((c) => c.filter((x) => x.id !== id));
+      if (selectedId === id) setSelectedId(null);
+      emitCmsRefresh();
+      await reload();
+      setToast("Koncert usunięty.");
+    } catch (err) {
+      setToast(err instanceof Error ? err.message : "Błąd usuwania koncertu.");
+    }
   }
 
   return (
     <div className="space-y-4">
-      {toast ? <AdminToast message={toast} tone={toast.includes("Błąd") ? "err" : "ok"} /> : null}
+      {toast ? (
+        <AdminToast
+          message={toast}
+          tone={/błąd|nie powiódł|failed|error/i.test(toast) ? "err" : "ok"}
+        />
+      ) : null}
 
       <AdminCard title="Pasek scen / stages strip">
         <div className="grid gap-3 md:grid-cols-2">

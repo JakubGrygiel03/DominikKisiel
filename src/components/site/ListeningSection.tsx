@@ -19,7 +19,7 @@ export function ListeningSection({ settings, featuredAlbum }: ListeningSectionPr
     settings.youtube_video_url || settings.youtube_url || "https://www.youtube.com/@DominikKisielPiano";
   const youtubeEmbed = youtubeEmbedUrl(youtubeSource);
   const youtubeLink = youtubeSource || settings.youtube_url;
-  const bandcampHref = featuredAlbum?.bandcamp_url || settings.bandcamp_url;
+  const bandcampHref = settings.bandcamp_url || featuredAlbum?.bandcamp_url || "";
   const featuredTitle = featuredAlbum?.title;
 
   return (
@@ -105,28 +105,30 @@ export function ListeningSection({ settings, featuredAlbum }: ListeningSectionPr
         </Reveal>
 
         <Reveal className="mt-8" delay={0.2}>
-          <a
-            href={bandcampHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col gap-3 border border-[var(--obramowanie-ciemne)] bg-[rgba(250,243,229,0.04)] p-5 transition-colors hover:border-[var(--ceglany)] sm:flex-row sm:items-center sm:justify-between sm:p-6"
-          >
-            <div className="min-w-0">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ceglany)]">
-                Vibrant Records
-              </p>
-              <p className="mt-2 font-serif text-xl text-[var(--papier)] sm:text-2xl">
-                {t.listening.bandcampBuy}
-              </p>
-              <p className="mt-2 text-sm text-[var(--tekst-ciemne-muted)]">{t.listening.bandcampNote}</p>
-            </div>
-            <span className="focus-ring inline-flex w-fit shrink-0 items-center gap-2 border border-[var(--ceglany)] px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--ceglany)] transition-colors group-hover:bg-[var(--ceglany)] group-hover:text-[var(--ciemna-sekcja)]">
-              Bandcamp
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-            </span>
-          </a>
+          {bandcampHref ? (
+            <a
+              href={bandcampHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col gap-3 border border-[var(--obramowanie-ciemne)] bg-[rgba(250,243,229,0.04)] p-5 transition-colors hover:border-[var(--ceglany)] sm:flex-row sm:items-center sm:justify-between sm:p-6"
+            >
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--ceglany)]">
+                  Vibrant Records
+                </p>
+                <p className="mt-2 font-serif text-xl text-[var(--papier)] sm:text-2xl">
+                  {t.listening.bandcampBuy}
+                </p>
+                <p className="mt-2 text-sm text-[var(--tekst-ciemne-muted)]">{t.listening.bandcampNote}</p>
+              </div>
+              <span className="focus-ring inline-flex w-fit shrink-0 items-center gap-2 border border-[var(--ceglany)] px-4 py-2.5 font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--ceglany)] transition-colors group-hover:bg-[var(--ceglany)] group-hover:text-[var(--ciemna-sekcja)]">
+                Bandcamp
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+              </span>
+            </a>
+          ) : null}
 
-          <div className="mt-4">
+          <div className={bandcampHref ? "mt-4" : undefined}>
             <a
               href={settings.youtube_url || youtubeLink}
               target="_blank"

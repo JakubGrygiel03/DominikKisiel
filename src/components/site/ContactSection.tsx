@@ -28,7 +28,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [error, setError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -41,7 +41,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
         setProjectName(detail.project);
       }
       setSuccess(false);
-      setError(false);
+      setErrorMessage(null);
     }
     window.addEventListener("dk:contact-intent", onIntent);
     return () => window.removeEventListener("dk:contact-intent", onIntent);
@@ -66,7 +66,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitting(true);
-    setError(false);
+    setErrorMessage(null);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -81,13 +81,29 @@ export function ContactSection({ settings }: ContactSectionProps) {
           website,
         }),
       });
+      if (res.status === 429) {
+        setErrorMessage(
+          lang === "pl"
+            ? "Zbyt wiele zapytań — spróbuj ponownie za chwilę."
+            : "Too many requests — please try again in a moment.",
+        );
+        return;
+      }
       if (!res.ok) {
-        setError(true);
+        setErrorMessage(
+          lang === "pl"
+            ? "Nie udało się wysłać. Spróbuj ponownie."
+            : "Could not send. Please try again.",
+        );
         return;
       }
       setSuccess(true);
     } catch {
-      setError(true);
+      setErrorMessage(
+        lang === "pl"
+          ? "Nie udało się wysłać. Spróbuj ponownie."
+          : "Could not send. Please try again.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -174,7 +190,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                 </div>
               </div>
             ) : (
-              <form onSubmit={onSubmit} className="mt-8 space-y-4">
+              <form onSubmit={onSubmit} className="relative mt-8 space-y-4">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
@@ -267,11 +283,9 @@ export function ContactSection({ settings }: ContactSectionProps) {
                     className={`${inputClass} resize-y`}
                   />
                 </div>
-                {error ? (
+                {errorMessage ? (
                   <p className="text-sm text-[var(--blad)]" role="alert">
-                    {lang === "pl"
-                      ? "Nie udało się wysłać. Spróbuj ponownie."
-                      : "Could not send. Try again."}
+                    {errorMessage}
                   </p>
                 ) : null}
                 <button type="submit" disabled={submitting} className="btn-primary disabled:opacity-60">

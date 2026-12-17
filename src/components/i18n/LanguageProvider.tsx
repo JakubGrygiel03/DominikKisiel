@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useSyncExternalStore,
   type ReactNode,
@@ -48,6 +49,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = next;
     window.dispatchEvent(new Event(LANG_CHANGE_EVENT));
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const value = useMemo(
     () => ({

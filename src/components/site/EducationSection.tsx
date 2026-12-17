@@ -99,21 +99,23 @@ export function EducationSection({ settings }: EducationSectionProps) {
               <p className="mt-3 text-[0.95rem] leading-relaxed text-[var(--tekst-pomocniczy)]">
                 {patroniteDesc}
               </p>
-              <a
-                href={settings.patronite_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost focus-ring mt-5 inline-flex w-fit items-center gap-2 self-start"
-              >
-                {t.education.patroniteCta}
-                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
-              </a>
+              {settings.patronite_url ? (
+                <a
+                  href={settings.patronite_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost focus-ring mt-5 inline-flex w-fit items-center gap-2 self-start"
+                >
+                  {t.education.patroniteCta}
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                </a>
+              ) : null}
             </article>
 
             <article className="editorial-card p-5 sm:p-6">
               <h3 className="font-serif text-xl">{t.education.newsletterTitle}</h3>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--tekst-pomocniczy)]">{t.education.newsletterBody}</p>
-              <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3 sm:flex-row">
+              <form onSubmit={onSubmit} className="relative mt-4 flex flex-col gap-3 sm:flex-row">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"

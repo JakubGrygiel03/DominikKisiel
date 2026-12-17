@@ -52,6 +52,7 @@ export const dictionaries = {
       close: "Zamknij",
       showMore: "Pokaż pełną dyskografię",
       showLess: "Zwiń",
+      emptyFilter: "Brak albumów w tej kategorii.",
     },
     education: {
       workshopsCta: "Zaproś na warsztaty →",
@@ -185,6 +186,7 @@ export const dictionaries = {
       close: "Close",
       showMore: "Show full discography",
       showLess: "Collapse",
+      emptyFilter: "No albums in this category.",
     },
     education: {
       workshopsCta: "Invite for workshops →",

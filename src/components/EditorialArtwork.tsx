@@ -35,9 +35,12 @@ export function EditorialArtwork({
   className = "",
   priority = false,
 }: EditorialArtworkProps) {
-  const [failed, setFailed] = useState(false);
-  const showImage = Boolean(src) && !failed;
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const showImage = Boolean(src) && failedSrc !== src;
   const isDataUrl = Boolean(src?.startsWith("data:"));
+  const markFailed = () => {
+    if (src) setFailedSrc(src);
+  };
 
   return (
     <div
@@ -51,7 +54,7 @@ export function EditorialArtwork({
             src={src!}
             alt={alt || title}
             className={`absolute inset-0 h-full w-full object-cover ${aspect === "hero" ? "object-[50%_28%]" : "object-center"}`}
-            onError={() => setFailed(true)}
+            onError={markFailed}
           />
         ) : (
           <Image
@@ -62,7 +65,7 @@ export function EditorialArtwork({
             sizes="(max-width: 768px) 100vw, 40vw"
             priority={priority}
             unoptimized={false}
-            onError={() => setFailed(true)}
+            onError={markFailed}
           />
         )
       ) : (

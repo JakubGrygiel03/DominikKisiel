@@ -63,8 +63,16 @@ function AdminDashboardEditor({
   });
 
   async function onPortraitUpload(file: File) {
-    const url = await uploadFile(file);
-    setSettings((s) => ({ ...s, portrait_url: url }));
+    try {
+      const url = await uploadFile(file);
+      setSettings((s) => ({ ...s, portrait_url: url }));
+      setToast({ tone: "ok", msg: "Portret wgrany." });
+    } catch (err) {
+      setToast({
+        tone: "err",
+        msg: err instanceof Error ? err.message : "Błąd uploadu portretu.",
+      });
+    }
   }
 
   const metrics = [

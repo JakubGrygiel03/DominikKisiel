@@ -138,7 +138,18 @@ export async function uploadFile(file: File): Promise<string> {
   const form = new FormData();
   form.append("file", file);
   const res = await fetch("/api/cms/upload", { method: "POST", body: form });
-  if (!res.ok) throw new Error("Upload failed");
+  if (!res.ok) {
+    let message = "Upload nie powiódł się";
+    try {
+      const data = (await res.json()) as { error?: string };
+      if (typeof data.error === "string" && data.error.trim()) {
+        message = data.error;
+      }
+    } catch {
+      /* ignore */
+    }
+    throw new Error(message);
+  }
   const data = await res.json();
   return data.url as string;
 }

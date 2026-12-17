@@ -80,6 +80,10 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
     { id: "vibrant", label: t.discography.vibrant },
   ];
 
+  const selectedBandcampEmbed = selected?.bandcamp_album_id
+    ? bandcampAlbumEmbedUrl(selected.bandcamp_album_id, false)
+    : null;
+
   return (
     <section id="dyskografia" className="border-b border-[var(--obramowanie)] bg-[var(--bialy)]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
@@ -116,50 +120,57 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
           </p>
         ) : null}
 
-        <Stagger
-          key={`${filter}-${expanded ? "open" : "peek"}-${visible.length}`}
-          className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-          delay={0.1}
-        >
-          {visible.map((album) => (
-            <StaggerItem key={album.id}>
-              <article className="editorial-card group flex h-full flex-col overflow-hidden">
-                <div className="relative overflow-hidden">
-                  <EditorialArtwork
-                    src={album.cover_url}
-                    title={album.title}
-                    subtitle={album.ensemble}
-                    year={album.year}
-                    label={album.label}
-                    aspect="square"
-                    className="rounded-none border-0 border-b border-[var(--obramowanie)] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                  {isVibrantAlbum(album) ? (
-                    <span className="absolute left-3 top-3 bg-[var(--czerwony)] px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-white">
-                      Vibrant Records
-                    </span>
-                  ) : null}
-                </div>
-                <div className="flex flex-1 flex-col p-4 sm:p-5">
-                  <h3 className="font-serif text-lg font-medium leading-snug text-[var(--czarny)]">
-                    {album.title}
-                  </h3>
-                  <p className="mt-1 font-mono text-[11px] text-[var(--tekst-pomocniczy)]">
-                    {[album.year, album.label].filter(Boolean).join(" · ")}
-                  </p>
-                  <p className="mt-2 text-sm text-[var(--tekst-pomocniczy)]">{album.ensemble}</p>
-                  <button
-                    type="button"
-                    onClick={() => setSelected(album)}
-                    className="focus-ring mt-4 self-start border-b border-[var(--czerwony)] pb-0.5 text-sm font-medium text-[var(--czerwony)]"
-                  >
-                    {t.discography.details}
-                  </button>
-                </div>
-              </article>
-            </StaggerItem>
-          ))}
-        </Stagger>
+        {filtered.length === 0 ? (
+          <p className="mt-8 text-sm text-[var(--tekst-pomocniczy)]" role="status">
+            {t.discography.emptyFilter}
+          </p>
+        ) : (
+          <Stagger
+            className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+            delay={0.05}
+            staggerChildren={0.04}
+            mode="animate"
+          >
+            {visible.map((album) => (
+              <StaggerItem key={album.id}>
+                <article className="editorial-card group flex h-full flex-col overflow-hidden">
+                  <div className="relative overflow-hidden">
+                    <EditorialArtwork
+                      src={album.cover_url}
+                      title={album.title}
+                      subtitle={album.ensemble}
+                      year={album.year}
+                      label={album.label}
+                      aspect="square"
+                      className="rounded-none border-0 border-b border-[var(--obramowanie)] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                    {isVibrantAlbum(album) ? (
+                      <span className="absolute left-3 top-3 bg-[var(--czerwony)] px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-white">
+                        Vibrant Records
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="flex flex-1 flex-col p-4 sm:p-5">
+                    <h3 className="font-serif text-lg font-medium leading-snug text-[var(--czarny)]">
+                      {album.title}
+                    </h3>
+                    <p className="mt-1 font-mono text-[11px] text-[var(--tekst-pomocniczy)]">
+                      {[album.year, album.label].filter(Boolean).join(" · ")}
+                    </p>
+                    <p className="mt-2 text-sm text-[var(--tekst-pomocniczy)]">{album.ensemble}</p>
+                    <button
+                      type="button"
+                      onClick={() => setSelected(album)}
+                      className="focus-ring mt-4 self-start border-b border-[var(--czerwony)] pb-0.5 text-sm font-medium text-[var(--czerwony)]"
+                    >
+                      {t.discography.details}
+                    </button>
+                  </div>
+                </article>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        )}
 
         {canToggle ? (
           <div className="mt-8 flex justify-center">
@@ -225,11 +236,10 @@ export function DiscographySection({ albums }: DiscographySectionProps) {
               <p className="text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
                 {pickLocalized(lang, selected.description_pl, selected.description_en)}
               </p>
-              {selected.bandcamp_album_id ? (
+              {selectedBandcampEmbed ? (
                 <iframe
                   title={`Bandcamp — ${selected.title}`}
-                  src={bandcampAlbumEmbedUrl(selected.bandcamp_album_id, false)}
-                  seamless
+                  src={selectedBandcampEmbed}
                   width="100%"
                   height="120"
                   loading="lazy"

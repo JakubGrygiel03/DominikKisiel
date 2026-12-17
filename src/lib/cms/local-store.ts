@@ -7,6 +7,11 @@ import type { Album, CmsStore, Concert, Project, SiteSettings } from "./types";
 const LEGACY_BOOKING_PROJECT_IDS = new Set(["p-duo", "p-collab"]);
 const SEED_UPCOMING_IDS = new Set(["c-oliva-2027", "c-piano-perspectives-2027"]);
 
+type LocalCmsFile = CmsStore & {
+  /** Set after one-time seed merge so Demo deletes of projects/concerts persist. */
+  _seedMergedAt?: string;
+};
+
 function normalizeAlbum(album: Album): Album {
   const label = album.label ?? "";
   const isVibrant =
@@ -120,7 +125,19 @@ function mergeDefaultConcerts(concerts: Concert[]): Concert[] {
     .sort((a, b) => a.sort_order - b.sort_order);
 }
 
-function normalizeStore(store: CmsStore): CmsStore {
+/** Field-level normalize only — never re-inject deleted seed rows. */
+function normalizeStoreFields(store: CmsStore): CmsStore {
+  return {
+    ...store,
+    settings: normalizeSettings(store.settings),
+    projects: (store.projects || []).map(normalizeProject),
+    concerts: (store.concerts || []).map(normalizeConcert),
+    albums: (store.albums || []).map(normalizeAlbum),
+  };
+}
+
+/** One-time migration of older local JSON files. */
+function migrateSeedContent(store: CmsStore): CmsStore {
   return {
     ...store,
     settings: normalizeSettings(store.settings),
@@ -150,44 +167,66 @@ async function ensureDir(): Promise<boolean> {
   }
 }
 
-export async function readLocalStore(): Promise<CmsStore> {
-  if (memoryStore) return cloneStore(memoryStore);
-
-  try {
-    const raw = await fs.readFile(STORE_FILE, "utf8");
-    const parsed = normalizeStore(JSON.parse(raw) as CmsStore);
-    memoryStore = parsed;
-    return cloneStore(parsed);
-  } catch {
-    memoryStore = normalizeStore(cloneStore(defaultContent));
-    if (!writeDisabled) {
-      const ok = await ensureDir();
-      if (ok) {
-        try {
-          await fs.writeFile(STORE_FILE, JSON.stringify(memoryStore, null, 2), "utf8");
-        } catch {
-          writeDisabled = true;
-        }
-      }
-    }
-    return cloneStore(memoryStore);
-  }
-}
-
-export async function writeLocalStore(store: CmsStore): Promise<void> {
-  memoryStore = normalizeStore(cloneStore(store));
-  memoryStore.settings.updated_at = new Date().toISOString();
-
-  if (writeDisabled) return;
-
+async function persistMemory(): Promise<void> {
+  if (!memoryStore || writeDisabled) return;
   const ok = await ensureDir();
   if (!ok) return;
-
   try {
     await fs.writeFile(STORE_FILE, JSON.stringify(memoryStore, null, 2), "utf8");
   } catch {
     writeDisabled = true;
   }
+}
+
+function stripLocalMeta(store: LocalCmsFile): CmsStore {
+  const { _seedMergedAt: _flag, ...rest } = store;
+  void _flag;
+  return rest;
+}
+
+export async function readLocalStore(): Promise<CmsStore> {
+  if (memoryStore) return stripLocalMeta(cloneStore(memoryStore) as LocalCmsFile);
+
+  try {
+    const raw = await fs.readFile(STORE_FILE, "utf8");
+    const parsed = JSON.parse(raw) as LocalCmsFile;
+    const needsSeedMerge = !parsed._seedMergedAt;
+    const normalized = needsSeedMerge
+      ? migrateSeedContent(parsed)
+      : normalizeStoreFields(parsed);
+
+    memoryStore = {
+      ...normalized,
+      _seedMergedAt: parsed._seedMergedAt || new Date().toISOString(),
+    } as LocalCmsFile;
+
+    if (needsSeedMerge) {
+      await persistMemory();
+    }
+
+    return stripLocalMeta(cloneStore(memoryStore) as LocalCmsFile);
+  } catch {
+    memoryStore = {
+      ...migrateSeedContent(cloneStore(defaultContent)),
+      _seedMergedAt: new Date().toISOString(),
+    } as LocalCmsFile;
+    if (!writeDisabled) {
+      await persistMemory();
+    }
+    return stripLocalMeta(cloneStore(memoryStore) as LocalCmsFile);
+  }
+}
+
+export async function writeLocalStore(store: CmsStore): Promise<void> {
+  const previousFlag = (memoryStore as LocalCmsFile | null)?._seedMergedAt;
+  const next = normalizeStoreFields(cloneStore(store)) as LocalCmsFile;
+  next.settings.updated_at = new Date().toISOString();
+  // Preserve migration flag so seed merge does not run again on next process start.
+  next._seedMergedAt = previousFlag || new Date().toISOString();
+  memoryStore = next;
+
+  if (writeDisabled) return;
+  await persistMemory();
 }
 
 export function newId(prefix: string): string {

@@ -4,13 +4,20 @@ import Link from "next/link";
 import { useState } from "react";
 import { Printer } from "lucide-react";
 import { pickLocalized, useLanguage } from "@/components/i18n/LanguageProvider";
-import type { SiteSettings } from "@/lib/cms/types";
+import type { RiderItem, SiteSettings } from "@/lib/cms/types";
 
 type RiderViewProps = {
   settings: SiteSettings;
 };
 
 type RiderTab = "solo" | "ensemble";
+
+/** Ensemble-only notes: stageplot / channel list (legacy id r9 or matching copy). */
+function isEnsembleOnlyItem(item: RiderItem): boolean {
+  if (item.id === "r9") return true;
+  const blob = `${item.text_pl}\n${item.text_en}`;
+  return /stageplot|stage plot|lista kanałów|channel list/i.test(blob);
+}
 
 export function RiderView({ settings }: RiderViewProps) {
   const { lang, setLang, t } = useLanguage();
@@ -22,9 +29,16 @@ export function RiderView({ settings }: RiderViewProps) {
     settings.management_line_pl,
     settings.management_line_en,
   );
+  const contractNote = pickLocalized(
+    lang,
+    settings.contract_note_pl,
+    settings.contract_note_en,
+  );
   const riderItems = [...settings.rider_items].sort((a, b) => a.sort_order - b.sort_order);
-  const soloItems = riderItems.filter((item) => item.id !== "r9");
-  const ensembleItems = riderItems.filter((item) => item.id === "r6" || item.id === "r9");
+  const soloItems = riderItems.filter((item) => !isEnsembleOnlyItem(item));
+  const ensembleItems = riderItems.filter((item) => isEnsembleOnlyItem(item));
+  // Avoid duplicating t.rider.ensembleNote when CMS already has the stageplot point.
+  const showEnsembleFallbackNote = ensembleItems.length === 0;
 
   return (
     <div className="rider-page min-h-full bg-[var(--papier)]">
@@ -115,7 +129,7 @@ export function RiderView({ settings }: RiderViewProps) {
 
         {/* Print both sections; screen shows active tab */}
         <section
-          className={`mt-8 ${tab === "solo" ? "block" : "hidden print:block"}`}
+          className={`rider-print-block mt-8 ${tab === "solo" ? "block" : "hidden print:block"}`}
           role="tabpanel"
         >
           <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-pomocniczy)]">
@@ -129,15 +143,17 @@ export function RiderView({ settings }: RiderViewProps) {
         </section>
 
         <section
-          className={`mt-8 ${tab === "ensemble" ? "block" : "hidden print:block"}`}
+          className={`rider-print-block mt-8 ${tab === "ensemble" ? "block" : "hidden print:block"}`}
           role="tabpanel"
         >
           <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-pomocniczy)]">
             {t.rider.ensembleRequirements}
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
-            {t.rider.ensembleNote}
-          </p>
+          {showEnsembleFallbackNote ? (
+            <p className="mt-4 text-sm leading-relaxed text-[var(--tekst-pomocniczy)]">
+              {t.rider.ensembleNote}
+            </p>
+          ) : null}
           {ensembleItems.length > 0 ? (
             <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--czarny)]">
               {ensembleItems.map((item) => (
@@ -147,7 +163,7 @@ export function RiderView({ settings }: RiderViewProps) {
           ) : null}
         </section>
 
-        <section className="mt-10 border-t border-[var(--obramowanie)] pt-8">
+        <section className="rider-print-block mt-10 border-t border-[var(--obramowanie)] pt-8">
           <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-pomocniczy)]">
             {t.rider.contact}
           </h2>
@@ -161,6 +177,9 @@ export function RiderView({ settings }: RiderViewProps) {
           >
             {settings.booking_email}
           </a>
+          {contractNote ? (
+            <p className="mt-4 text-sm text-[var(--tekst-pomocniczy)]">{contractNote}</p>
+          ) : null}
         </section>
       </main>
     </div>

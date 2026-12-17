@@ -255,6 +255,11 @@ h3 {
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
   html {
     scroll-padding-top: 0;
   }
@@ -277,7 +282,14 @@ h3 {
   }
 
   .rider-page {
+    background: white !important;
     padding: 0 !important;
+  }
+
+  .rider-print-block,
+  .rider-page section,
+  .rider-page article {
+    break-inside: avoid;
   }
 
   .rider-page a[href]::after {

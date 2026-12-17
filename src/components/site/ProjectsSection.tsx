@@ -15,10 +15,13 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     .filter((p) => p.is_visible)
     .sort((a, b) => a.sort_order - b.sort_order);
 
-  const ask = (projectTitle: string) => {
+  const ask = (projectId: string, projectTitle: string) => {
     window.dispatchEvent(
       new CustomEvent("dk:contact-intent", {
-        detail: { intent: "booking", project: projectTitle },
+        detail: {
+          intent: projectId === "p-workshops" ? "workshops" : "booking",
+          project: projectTitle,
+        },
       }),
     );
     document.getElementById("kontakt")?.scrollIntoView({ behavior: "smooth" });
@@ -56,7 +59,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                   </p>
                   <button
                     type="button"
-                    onClick={() => ask(title)}
+                    onClick={() => ask(project.id, title)}
                     className="focus-ring mt-6 self-start border-b border-[var(--czerwony-hover)] pb-0.5 text-sm font-semibold text-[var(--czerwony-hover)] transition-colors hover:text-[var(--czerwony)] hover:border-[var(--czerwony)]"
                   >
                     {t.projects.ask}

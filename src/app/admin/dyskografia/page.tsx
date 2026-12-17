@@ -111,15 +111,36 @@ function AdminDiscographyEditor({
 
   async function remove(id: string) {
     if (!confirm("Usunąć album?")) return;
-    await deleteAlbumById(id);
-    setAlbums((a) => a.filter((x) => x.id !== id));
-    emitCmsRefresh();
-    await reload();
+    try {
+      await deleteAlbumById(id);
+      setAlbums((a) => a.filter((x) => x.id !== id));
+      if (selectedId === id) setSelectedId(null);
+      emitCmsRefresh();
+      await reload();
+      setToast("Album usunięty.");
+    } catch (err) {
+      setToast(err instanceof Error ? err.message : "Błąd usuwania albumu.");
+    }
+  }
+
+  async function onCoverUpload(file: File) {
+    try {
+      const url = await uploadFile(file);
+      patchSelected({ cover_url: url });
+      setToast("Okładka wgrana.");
+    } catch (err) {
+      setToast(err instanceof Error ? err.message : "Błąd uploadu okładki.");
+    }
   }
 
   return (
     <div className="space-y-4">
-      {toast ? <AdminToast message={toast} tone={toast.includes("Błąd") ? "err" : "ok"} /> : null}
+      {toast ? (
+        <AdminToast
+          message={toast}
+          tone={/błąd|nie powiódł|failed|error/i.test(toast) ? "err" : "ok"}
+        />
+      ) : null}
 
       <div className="flex flex-wrap gap-2">
         <AdminSelect
@@ -163,6 +184,7 @@ function AdminDiscographyEditor({
               onPatch={patchSelected}
               onRemove={() => void remove(selected.id)}
               onSetFeatured={() => setFeaturedHero(selected.id)}
+              onCoverUpload={(f) => void onCoverUpload(f)}
             />
           </AdminCard>
         ) : (
@@ -178,11 +200,13 @@ function AlbumEditor({
   onPatch,
   onRemove,
   onSetFeatured,
+  onCoverUpload,
 }: {
   album: Album;
   onPatch: (p: Partial<Album>) => void;
   onRemove: () => void;
   onSetFeatured: () => void;
+  onCoverUpload: (file: File) => void;
 }) {
   return (
     <div className="space-y-3">
@@ -248,7 +272,8 @@ function AlbumEditor({
           className="mt-2 text-sm"
           onChange={(e) => {
             const f = e.target.files?.[0];
-            if (f) void uploadFile(f).then((url) => onPatch({ cover_url: url }));
+            if (f) onCoverUpload(f);
+            e.target.value = "";
           }}
         />
       </div>

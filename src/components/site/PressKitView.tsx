@@ -34,13 +34,12 @@ export function PressKitView({ settings, projects, albums }: PressKitViewProps) 
     .slice(0, 6);
 
   const links = [
-    { label: "Bandcamp", href: settings.bandcamp_url },
+    { label: "Bandcamp / Vibrant Records", href: settings.bandcamp_url },
     { label: "Spotify", href: settings.spotify_url },
     { label: "YouTube", href: settings.youtube_url },
     { label: "Instagram", href: settings.instagram_url },
     { label: "Facebook", href: settings.facebook_url },
     { label: "Patronite", href: settings.patronite_url },
-    { label: "Vibrant Records", href: settings.bandcamp_url },
   ].filter((l) => Boolean(l.href));
 
   async function copyShortBio() {
@@ -184,7 +183,10 @@ export function PressKitView({ settings, projects, albums }: PressKitViewProps) 
             </h2>
             <ul className="mt-4 grid gap-4 sm:grid-cols-2">
               {featuredAlbums.map((album) => (
-                <li key={album.id} className="border border-[var(--obramowanie)] bg-[var(--bialy)] p-3">
+                <li
+                  key={album.id}
+                  className="rider-print-block border border-[var(--obramowanie)] bg-[var(--bialy)] p-3"
+                >
                   <EditorialArtwork
                     src={album.cover_url}
                     title={album.title}
@@ -283,12 +285,12 @@ export function PressKitView({ settings, projects, albums }: PressKitViewProps) 
           ) : (
             <p className="mt-4 text-sm text-[var(--tekst-pomocniczy)]">
               {lang === "pl"
-                ? "Zdjęcia prasowe w wysokiej rozdzielczości (z podpisami autorów) udostępniane bezpośrednio przez management: booking@kisieldominik.pl."
-                : "High-resolution press photos (with photographer credits) available directly from management: booking@kisieldominik.pl."}
+                ? `Zdjęcia prasowe w wysokiej rozdzielczości (z podpisami autorów) udostępniane bezpośrednio przez management: ${settings.booking_email}.`
+                : `High-resolution press photos (with photographer credits) available directly from management: ${settings.booking_email}.`}
             </p>
           )}
           {settings.portrait_url ? (
-            <div className="mt-6 max-w-sm">
+            <div className="rider-print-block mt-6 max-w-sm">
               <EditorialArtwork
                 src={settings.portrait_url}
                 title="Dominik Kisiel"
@@ -300,7 +302,9 @@ export function PressKitView({ settings, projects, albums }: PressKitViewProps) 
                 year={settings.portrait_year}
                 aspect="hero"
               />
-              {(settings.press_photos_credit || settings.portrait_caption_pl) && (
+              {(settings.press_photos_credit ||
+                settings.portrait_caption_pl ||
+                settings.portrait_caption_en) && (
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--tekst-pomocniczy)]">
                   {settings.press_photos_credit
                     ? `${t.pressKit.photoCredit}: ${settings.press_photos_credit}`
@@ -311,7 +315,7 @@ export function PressKitView({ settings, projects, albums }: PressKitViewProps) 
           ) : null}
         </section>
 
-        <section className="mt-10 border-t border-[var(--obramowanie)] pt-8">
+        <section className="rider-print-block mt-10 border-t border-[var(--obramowanie)] pt-8">
           <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--tekst-pomocniczy)]">
             {t.pressKit.contact}
           </h2>
