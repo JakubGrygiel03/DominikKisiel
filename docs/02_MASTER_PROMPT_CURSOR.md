@@ -114,7 +114,7 @@ Wszystkie dane w `src/data/default-content.ts` oraz `supabase/seed.sql` muszą b
 
 ### 12 zweryfikowanych albumów w dyskografii (domyślne wpisy w CMS)
 **Autorskie (`autorskie`):**
-1. *Live in Kalisz, Pieśni – vol. II (Pieśni Mocy)* — `2026` · Vibrant Records · Solo Piano *(wyróżniony w Hero; rejestracja z 22.11.2025 na otwarciu 52. MFPJ w Kaliszu, część artystyczna doktoratu)*
+1. *Live in Kalisz, Pieśni – vol. II (Pieśni Mocy)* — `2026` · Vibrant Records · Solo Piano *(wyróżniony w Hero; rejestracja z 21.11.2025 na otwarciu 52. MFPJ w Kaliszu, część artystyczna doktoratu)*
 2. *Pulse of Awareness* — Vibrant Records · Dominik Kisiel Quartet *(z Liubou Tsudzila, Jakubem Klemensiewiczem, Michałem Bąkiem)*
 3. *Pieśni (vol. I – Pieśni Czasu / Hymns)* — `2024` · Vibrant Records · Solo Piano
 4. *STOP* — `2021` · Alpaka Records · Solo Piano
@@ -132,7 +132,7 @@ Wszystkie dane w `src/data/default-content.ts` oraz `supabase/seed.sql` muszą b
 ### Koncerty — ZAKAZ ZMYŚLONYCH PRZYSZŁYCH DAT!
 * **Nadchodzące (`upcoming`):** domyślnie pusta lista (gotowa do natychmiastowego dodawania dat w `/admin/koncerty`!). Gdy lista nadchodzących jest pusta, strona główna wyświetla estetyczną kartę *„Nowe terminy koncertów na sezon 2027 w przygotowaniu”* z przyciskiem **„Zapytaj o termin koncertu”** i **„Zapisz się na powiadomienia”**.
 * **Wybrane sceny i archiwum (`archive` — 100% prawda):**
-  * `22.11.2025` · **Kalisz — Centrum Kultury i Sztuki** · Inauguracja 52. Międzynarodowego Festiwalu Pianistów Jazzowych (Solo Piano — nagranie *Live in Kalisz, Pieśni vol. II*)
+  * `21.11.2025` · **Kalisz — Centrum Kultury i Sztuki** · Inauguracja 52. Międzynarodowego Festiwalu Pianistów Jazzowych (Solo Piano — nagranie *Live in Kalisz, Pieśni vol. II*)
   * **Gdańsk / Trójmiasto** · Akademia Muzyczna w Gdańsku i sceny trójmiejskie (*PIANOWORKS*, *Pulse of Awareness*, projekty kameralne i trio)
   * **Bielsko-Biała** · LOTOS Jazz Festival — Bielska Zadymka Jazzowa (Aniołek Jazzowy & I miejsce)
   * **Wrocław** · Festiwal Jazz nad Odrą
@@ -202,7 +202,7 @@ Aby projekt działał **natychmiast na prezentacji dla Dominika (bez żadnej kon
    * Prawdziwy, działający **Spotify Artist Embed** (`https://open.spotify.com/embed/artist/0z9KFAGvboZjTA1Li0OYuJ?utm_source=generator&theme=0`, ładowany wydajnie z `loading="lazy"`).
    * Obok elegancki blok wideo/sklepu: bezpośrednie przyciski do **YouTube (`@DominikKisielPiano`)** (*Live in Kalisz*, *Pianoworks LIVE*) oraz **Bandcamp (`dominikkisiel.bandcamp.com`)** po płyty CD i pliki FLAC/WAV.
 4. **Koncerty i Wybrane Sceny (`#koncerty`):**
-   * Zakładki: **`Nadchodzące`** (z licznikiem; jeśli brak nadchodzących — spokojny komunikat na sezon 2027 + CTA do bookingu i newslettera) oraz **`Wybrane sceny i archiwum`** (prawdziwa tabela: 22.11.2025 Kalisz 52. MFPJ, Gdańsk/aMuz, Bielska Zadymka, Jazz nad Odrą, PR Katowice, NOVUM).
+   * Zakładki: **`Nadchodzące`** (z licznikiem; jeśli brak nadchodzących — spokojny komunikat na sezon 2027 + CTA do bookingu i newslettera) oraz **`Wybrane sceny i archiwum`** (prawdziwa tabela: 21.11.2025 Kalisz 52. MFPJ, Gdańsk/aMuz, Bielska Zadymka, Jazz nad Odrą, PR Katowice, NOVUM).
    * Na dole sekcji edytowalny z CMS pasek „Wybrane sceny i festiwale”.
 5. **Dyskografia (`#dyskografia`):**
    * Filtry `Wszystkie` · `Autorskie` · `Duety i współprace` z licznikami.
