@@ -1,7 +1,5 @@
 import type { CmsStore } from "@/lib/cms/types";
 
-export const DEMO_ADMIN_PASSWORD = "dominik2026";
-
 export const defaultContent: CmsStore = {
   settings: {
     hero_eyebrow_pl: "Pianista · Improwizator · Gdańsk",
@@ -37,13 +35,13 @@ export const defaultContent: CmsStore = {
       "Support independent work on Patronite — concerts, recordings and educational projects.",
     patronite_url: "https://patronite.pl/dominikkisiel",
     bio_short_pl:
-      "Dominik Kisiel (ur. 1994, Lublin) — pianista jazzowy, improwizator, kompozytor i wykładowca Akademii Muzycznej w Gdańsku. Laureat Nagrody Fryderyk 2025 — Jazzowy Album Roku (Szymon Zawodny Quintet — Zero Waste). Twórca PIANOWORKS; album Live in Kalisz, Pieśni – vol. II jest częścią artystyczną jego doktoratu.",
+      "Dominik Kisiel (ur. 1994, Lublin) — pianista jazzowy, improwizator, kompozytor i wykładowca Akademii Muzycznej w Gdańsku. Laureat Nagrody Fryderyk 2025 — Fonograficzny Debiut Roku – Jazz (Szymon Zawodny Quintet — Zero Waste). Twórca PIANOWORKS; album Live in Kalisz, Pieśni – vol. II jest częścią artystyczną jego doktoratu.",
     bio_short_en:
-      "Dominik Kisiel (b. 1994, Lublin) — jazz pianist, improviser, composer and lecturer at the Academy of Music in Gdańsk. Fryderyk Award 2025 laureate — Jazz Album of the Year (Szymon Zawodny Quintet — Zero Waste). Creator of PIANOWORKS; Live in Kalisz, Pieśni – vol. II forms the artistic part of his PhD.",
+      "Dominik Kisiel (b. 1994, Lublin) — jazz pianist, improviser, composer and lecturer at the Academy of Music in Gdańsk. Fryderyk Award 2025 laureate — Jazz Phonographic Debut of the Year (Szymon Zawodny Quintet — Zero Waste). Creator of PIANOWORKS; Live in Kalisz, Pieśni – vol. II forms the artistic part of his PhD.",
     bio_long_pl:
-      "Dominik Kisiel urodził się w 1994 roku w Lublinie; od lat mieszka, tworzy i wykłada w Gdańsku. Absolwent Akademii Muzycznej im. Stanisława Moniuszki w Gdańsku (klasa fortepianu jazzowego m.in. pod kierunkiem prof. Włodzimierza Nahornego oraz dra hab. Sławomira Jaskułke), wykładowca Katedry Jazzu i Muzyki Estradowej oraz doktorant Szkoły Doktorskiej tej uczelni.\n\nJako Pianist Improviser / Seeker of Vibration eksploruje akustyczne możliwości fortepianu, subtelną preparację strun i naturalne współbrzmienia. Improwizację traktuje jako akt uważności, terapii dźwiękiem i budowania relacji z przestrzenią. Inspiruje się fizyką kwantową, geometrią i kosmologią (Delta Scuti).\n\nLaureat Nagrody Fryderyk 2025 (Jazzowy Album Roku) z Szymon Zawodny Quintet za album Zero Waste; nominowany do Fryderyka 2019 (Fonograficzny Debiut Roku – Jazz) za Exploration. Aniołek Jazzowy 2018 i I miejsce na LOTOS Jazz Festival — 20. Bielskiej Zadymce Jazzowej; Nagroda Główna Gdyńskiego Sax Clubu; I miejsce („Nowa Nadzieja Jazzu”) NOVUM Jazz Festival 2018; laureat 3rd World’s Best Musician Competition. Stypendysta MKiDN, Marszałka Województwa Pomorskiego oraz Prezydenta Miasta Gdańska.\n\nInicjator PIANOWORKS i Jazzowych Koncertów Improwizowanych. Prowadzi warsztaty, wykłady i masterclasses. Album Live in Kalisz, Pieśni – vol. II (Vibrant Records, 2026) — rejestracja z inauguracji 52. MFPJ w Kaliszu — stanowi część artystyczną przewodu doktorskiego.",
+      "Dominik Kisiel urodził się w 1994 roku w Lublinie; od lat mieszka, tworzy i wykłada w Gdańsku. Absolwent Akademii Muzycznej im. Stanisława Moniuszki w Gdańsku (klasa fortepianu jazzowego m.in. pod kierunkiem prof. Włodzimierza Nahornego oraz dra hab. Sławomira Jaskułke), wykładowca Katedry Jazzu i Muzyki Estradowej oraz doktorant Szkoły Doktorskiej tej uczelni.\n\nJako Pianist Improviser / Seeker of Vibration eksploruje akustyczne możliwości fortepianu, subtelną preparację strun i naturalne współbrzmienia. Improwizację traktuje jako akt uważności, terapii dźwiękiem i budowania relacji z przestrzenią. Inspiruje się fizyką kwantową, geometrią i kosmologią (Delta Scuti).\n\nLaureat Nagrody Fryderyk 2025 (Fonograficzny Debiut Roku – Jazz) z Szymon Zawodny Quintet za album Zero Waste; nominowany do Fryderyka 2019 (Fonograficzny Debiut Roku – Jazz) za Exploration. Aniołek Jazzowy 2018 i I miejsce na LOTOS Jazz Festival — 20. Bielskiej Zadymce Jazzowej; Nagroda Główna Gdyńskiego Sax Clubu; I miejsce („Nowa Nadzieja Jazzu”) NOVUM Jazz Festival 2018; laureat 3rd World’s Best Musician Competition. Stypendysta MKiDN, Marszałka Województwa Pomorskiego oraz Prezydenta Miasta Gdańska.\n\nInicjator PIANOWORKS i Jazzowych Koncertów Improwizowanych. Prowadzi warsztaty, wykłady i masterclasses. Album Live in Kalisz, Pieśni – vol. II (Vibrant Records, 2026) — rejestracja z inauguracji 52. MFPJ w Kaliszu — stanowi część artystyczną przewodu doktorskiego.",
     bio_long_en:
-      "Dominik Kisiel was born in 1994 in Lublin and has long lived, created and taught in Gdańsk. A graduate of the Stanisław Moniuszko Academy of Music in Gdańsk (jazz piano class of Prof. Włodzimierz Nahorny and Dr. Hab. Sławomir Jaskułke), he lectures in the Department of Jazz and Stage Music and is a PhD candidate at the Academy’s Doctoral School.\n\nAs Pianist Improviser / Seeker of Vibration he explores the acoustic grand piano, subtle string preparation and natural harmonic resonance. Improvisation is mindfulness, sound therapy and a relationship with space — inspired by quantum physics, geometry and cosmology (Delta Scuti).\n\nFryderyk Award 2025 laureate (Jazz Album of the Year) with Szymon Zawodny Quintet for Zero Waste; Fryderyk 2019 nominee (Jazz Phonographic Debut) for Exploration. Aniołek Jazzowy 2018 & 1st Prize at LOTOS Jazz Festival — Bielska Zadymka Jazzowa; Grand Prix at Gdyński Sax Club; 1st Prize (“New Hope of Jazz”) at NOVUM Jazz Festival 2018; international laureate of the 3rd World’s Best Musician Competition. Scholarships from the Ministry of Culture, the Marshal of Pomerania and the Mayor of Gdańsk.\n\nCreator of PIANOWORKS and Improvised Jazz Concerts; leads workshops, lectures and masterclasses. Live in Kalisz, Pieśni – vol. II (Vibrant Records, 2026) — recorded at the inauguration of the 52nd International Jazz Pianists Festival in Kalisz — forms the artistic component of his doctorate.",
+      "Dominik Kisiel was born in 1994 in Lublin and has long lived, created and taught in Gdańsk. A graduate of the Stanisław Moniuszko Academy of Music in Gdańsk (jazz piano class of Prof. Włodzimierz Nahorny and Dr. Hab. Sławomir Jaskułke), he lectures in the Department of Jazz and Stage Music and is a PhD candidate at the Academy’s Doctoral School.\n\nAs Pianist Improviser / Seeker of Vibration he explores the acoustic grand piano, subtle string preparation and natural harmonic resonance. Improvisation is mindfulness, sound therapy and a relationship with space — inspired by quantum physics, geometry and cosmology (Delta Scuti).\n\nFryderyk Award 2025 laureate (Jazz Phonographic Debut of the Year) with Szymon Zawodny Quintet for Zero Waste; Fryderyk 2019 nominee (Jazz Phonographic Debut) for Exploration. Aniołek Jazzowy 2018 & 1st Prize at LOTOS Jazz Festival — Bielska Zadymka Jazzowa; Grand Prix at Gdyński Sax Club; 1st Prize (“New Hope of Jazz”) at NOVUM Jazz Festival 2018; international laureate of the 3rd World’s Best Musician Competition. Scholarships from the Ministry of Culture, the Marshal of Pomerania and the Mayor of Gdańsk.\n\nCreator of PIANOWORKS and Improvised Jazz Concerts; leads workshops, lectures and masterclasses. Live in Kalisz, Pieśni – vol. II (Vibrant Records, 2026) — recorded at the inauguration of the 52nd International Jazz Pianists Festival in Kalisz — forms the artistic component of his doctorate.",
     stages_strip_pl:
       "Kalisz CKiS · Akademia Muzyczna w Gdańsku · Bielska Zadymka Jazzowa · Jazz nad Odrą · Polskie Radio Katowice · NOVUM Jazz Festival",
     stages_strip_en:
@@ -124,8 +122,8 @@ export const defaultContent: CmsStore = {
     awards: [
       {
         id: "a1",
-        text_pl: "Laureat Nagrody Fryderyk 2025 — Jazzowy Album Roku (Szymon Zawodny Quintet, album Zero Waste)",
-        text_en: "Fryderyk Award 2025 laureate — Jazz Album of the Year (Szymon Zawodny Quintet, album Zero Waste)",
+        text_pl: "Laureat Nagrody Fryderyk 2025 — Fonograficzny Debiut Roku – Jazz (Szymon Zawodny Quintet, album Zero Waste)",
+        text_en: "Fryderyk Award 2025 laureate — Jazz Phonographic Debut of the Year (Szymon Zawodny Quintet, album Zero Waste)",
       },
       {
         id: "a2",
@@ -242,11 +240,11 @@ export const defaultContent: CmsStore = {
     {
       id: "p-trio",
       tag: "TRIO",
-      title_pl: "Nowe Trio (z Dominikiem Bukowskim)",
-      title_en: "New Trio (with Dominik Bukowski)",
+      title_pl: "FABULI (Bukowski Kisiel Wybrańczyk)",
+      title_en: "FABULI (Bukowski Kisiel Wybrańczyk)",
       subtitle: "Nowy projekt triowy — zastąpił dawny duet Delta Scuti",
       lineup:
-        "Dominik Kisiel — fortepian · Dominik Bukowski — wibrafon (nowy projekt triowy)",
+        "Dominik Bukowski – wibrafon, Dominik Kisiel – fortepian, Patrycja Wybrańczyk – perkusja",
       description_pl:
         "Nowy projekt triowy z Dominikiem Bukowskim — rozwinięcie dawnego duetu Delta Scuti. Improwizacja akustyczna, przestrzeń i dialog instrumentów melodycznych.",
       description_en:
@@ -288,14 +286,14 @@ export const defaultContent: CmsStore = {
     {
       id: "c-oliva-2027",
       event_date: "2027-01-10",
-      event_time: "",
+      event_time: "18:00",
       city: "Gdańsk",
       venue: "Oliwski Ratusz Kultury",
-      project_name: "Dominik Kisiel / Dominik Bukowski — Nowe Trio",
-      details_pl: "Szczegóły i godzina wydarzenia wkrótce.",
-      details_en: "Event details and start time coming soon.",
-      ticket_url: "",
-      event_url: "",
+      project_name: "Bukowski Kisiel Wybrańczyk – FABULI",
+      details_pl: "",
+      details_en: "",
+      ticket_url: "https://www.kupbilecik.pl/pl/event/219750/gdansk/bukowski-kisiel-wybranczyk-fabuli",
+      event_url: "https://kulturalnie.pomorze.pl/wydarzenia/bukowski-kisiel-wybranczyk-fabuli/",
       kind: "upcoming",
       status: "published",
       sort_order: 1,
@@ -317,7 +315,7 @@ export const defaultContent: CmsStore = {
     },
     {
       id: "c-kalisz-2025",
-      event_date: "2025-11-22",
+      event_date: "2025-11-21",
       event_time: "",
       city: "Kalisz",
       venue: "Centrum Kultury i Sztuki",
@@ -417,9 +415,9 @@ export const defaultContent: CmsStore = {
       category: "autorskie",
       ensemble: "Solo Piano",
       description_pl:
-        "Rejestracja z inauguracji 52. MFPJ w Kaliszu (22.11.2025). Część artystyczna przewodu doktorskiego.",
+        "Rejestracja z inauguracji 52. MFPJ w Kaliszu (21.11.2025). Część artystyczna przewodu doktorskiego.",
       description_en:
-        "Recording from the inauguration of the 52nd International Jazz Pianists Festival in Kalisz (22.11.2025). Artistic component of the PhD.",
+        "Recording from the inauguration of the 52nd International Jazz Pianists Festival in Kalisz (21.11.2025). Artistic component of the PhD.",
       cover_url: "/images/albums/live-in-kalisz-vol-2.jpg",
       bandcamp_url: "https://dominikkisiel.bandcamp.com/album/live-in-kalisz-pie-ni-vol-ii",
       bandcamp_album_id: "1949714841",
@@ -431,7 +429,7 @@ export const defaultContent: CmsStore = {
     {
       id: "al-pulse",
       title: "Pulse of Awareness",
-      year: "",
+      year: "2025",
       label: "Vibrant Records",
       category: "autorskie",
       ensemble: "Dominik Kisiel Quartet",
@@ -518,14 +516,14 @@ export const defaultContent: CmsStore = {
     {
       id: "al-zero",
       title: "Zero Waste",
-      year: "",
+      year: "2024",
       label: "Soliton",
       category: "wspolprace",
       ensemble: "Szymon Zawodny Quintet",
       description_pl:
-        "Laureat Nagrody Fryderyk 2025 (Jazzowy Album Roku). Skład m.in.: Szymon Zawodny, Szymon Kowalik, Dominik Kisiel, Konrad Żołnierek / Michał Bąk, Mikołaj Stańko.",
+        "Laureat Nagrody Fryderyk 2025 (Fonograficzny Debiut Roku – Jazz). Skład m.in.: Szymon Zawodny, Szymon Kowalik, Dominik Kisiel, Konrad Żołnierek / Michał Bąk, Mikołaj Stańko.",
       description_en:
-        "Fryderyk Award 2025 laureate (Jazz Album of the Year). Lineup includes Szymon Zawodny, Szymon Kowalik, Dominik Kisiel, Konrad Żołnierek / Michał Bąk, Mikołaj Stańko.",
+        "Fryderyk Award 2025 laureate (Jazz Phonographic Debut of the Year). Lineup includes Szymon Zawodny, Szymon Kowalik, Dominik Kisiel, Konrad Żołnierek / Michał Bąk, Mikołaj Stańko.",
       cover_url: "",
       bandcamp_url: "",
       bandcamp_album_id: "",
@@ -556,8 +554,8 @@ export const defaultContent: CmsStore = {
     {
       id: "al-late",
       title: "Late Summer",
-      year: "",
-      label: "",
+      year: "2023",
+      label: "Grigio Records",
       category: "wspolprace",
       ensemble: "Dominik Kisiel & Krzysztof Pawłocki",
       description_pl: "Fortepian i gitara — Late Summer.",
@@ -620,6 +618,23 @@ export const defaultContent: CmsStore = {
       is_featured_hero: false,
       is_vibrant_records: false,
       sort_order: 12,
+    },
+    {
+      id: "al-defragmentation",
+      title: "Defragmentation of Mind",
+      year: "2026",
+      label: "",
+      category: "wspolprace",
+      ensemble: "Szymon Zawodny Quintet",
+      description_pl: "Szymon Zawodny Quintet — Defragmentation of Mind.",
+      description_en: "Szymon Zawodny Quintet — Defragmentation of Mind.",
+      cover_url: "",
+      bandcamp_url: "",
+      bandcamp_album_id: "",
+      spotify_url: "",
+      is_featured_hero: false,
+      is_vibrant_records: false,
+      sort_order: 13,
     },
   ],
   inquiries: [

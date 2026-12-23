@@ -9,7 +9,7 @@ npm run dev
 
 - Strona: http://localhost:3000  
 - Panel CMS: http://localhost:3000/admin/logowanie  
-- **Hasło demo:** `dominik2026` (lub wartość `ADMIN_DEMO_PASSWORD` z `.env.local`)
+- **Hasło demo:** wyłącznie z `ADMIN_DEMO_PASSWORD` w `.env.local` (tylko tryb lokalny; na produkcji logowanie demo jest wyłączone)
 
 W trybie demo dane zapisują się w `.local-cms-data/cms-store.json`. Upload plików → `public/uploads/`.
 

@@ -148,8 +148,8 @@ export function PressKitView({ settings, projects, albums }: PressKitViewProps) 
             ))}
             <li className="border-l-2 border-[var(--ceglany)] pl-3">
               {lang === "pl"
-                ? "Inauguracja 52. MFPJ w Kaliszu (22.11.2025) · Akademia Muzyczna w Gdańsku · wytwórnia Vibrant Records"
-                : "Inauguration of the 52nd International Jazz Pianists Festival in Kalisz (22.11.2025) · Academy of Music in Gdańsk · Vibrant Records label"}
+                ? "Inauguracja 52. MFPJ w Kaliszu (21.11.2025) · Akademia Muzyczna w Gdańsku · wytwórnia Vibrant Records"
+                : "Inauguration of the 52nd International Jazz Pianists Festival in Kalisz (21.11.2025) · Academy of Music in Gdańsk · Vibrant Records label"}
             </li>
           </ul>
         </section>

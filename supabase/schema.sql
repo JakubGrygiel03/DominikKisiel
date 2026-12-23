@@ -159,6 +159,14 @@ create index if not exists concerts_kind_idx on public.concerts (kind, status);
 create index if not exists albums_category_idx on public.albums (category);
 create index if not exists inquiries_status_idx on public.inquiries (status);
 
+-- ─── Grants (required on new Supabase projects) ──────────────────────────────
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.site_settings, public.projects, public.concerts, public.albums to anon, authenticated;
+grant insert on public.inquiries, public.newsletter_subscribers to anon, authenticated;
+grant select, insert, update, delete on public.site_settings, public.projects, public.concerts, public.albums, public.inquiries, public.newsletter_subscribers to authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to anon, authenticated, service_role;
+
 -- ─── RLS ─────────────────────────────────────────────────────────────────────
 alter table public.site_settings enable row level security;
 alter table public.projects enable row level security;

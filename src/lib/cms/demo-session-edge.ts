@@ -1,7 +1,7 @@
 export const DEMO_SESSION_COOKIE = "dk_demo_session";
 
 function getDemoPassword(): string {
-  return process.env.ADMIN_DEMO_PASSWORD || "dominik2026";
+  return process.env.ADMIN_DEMO_PASSWORD?.trim() || "";
 }
 
 async function hashPassword(password: string): Promise<string> {
@@ -13,8 +13,9 @@ async function hashPassword(password: string): Promise<string> {
 }
 
 export async function verifyDemoSessionTokenEdge(token: string | undefined): Promise<boolean> {
-  if (!token) return false;
-  const expected = await hashPassword(getDemoPassword());
+  const demoPassword = getDemoPassword();
+  if (!token || !demoPassword) return false;
+  const expected = await hashPassword(demoPassword);
   if (token.length !== expected.length) return false;
   let mismatch = 0;
   for (let i = 0; i < token.length; i++) {

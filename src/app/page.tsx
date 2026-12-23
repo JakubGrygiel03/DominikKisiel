@@ -50,7 +50,7 @@ export default async function Page() {
       name: "Stanisław Moniuszko Academy of Music in Gdańsk",
     },
     award:
-      "Fryderyk Award 2025 — Jazz Album of the Year (Szymon Zawodny Quintet — Zero Waste)",
+      "Fryderyk Award 2025 — Jazz Phonographic Debut of the Year (Szymon Zawodny Quintet — Zero Waste)",
     jobTitle: "Jazz pianist, improviser, composer",
     sameAs: [
       "https://dominikkisiel.bandcamp.com",

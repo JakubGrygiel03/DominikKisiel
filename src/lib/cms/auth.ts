@@ -13,7 +13,9 @@ export function createDemoSessionToken(password: string): string {
 }
 
 export function verifyDemoPassword(password: string): boolean {
-  const expected = hashPassword(getDemoPassword());
+  const demoPassword = getDemoPassword();
+  if (!demoPassword) return false;
+  const expected = hashPassword(demoPassword);
   const actual = hashPassword(password);
   try {
     return timingSafeEqual(Buffer.from(expected), Buffer.from(actual));
@@ -23,8 +25,9 @@ export function verifyDemoPassword(password: string): boolean {
 }
 
 export function verifyDemoSessionToken(token: string | undefined): boolean {
-  if (!token) return false;
-  const expected = createDemoSessionToken(getDemoPassword());
+  const demoPassword = getDemoPassword();
+  if (!token || !demoPassword) return false;
+  const expected = createDemoSessionToken(demoPassword);
   try {
     return timingSafeEqual(Buffer.from(token), Buffer.from(expected));
   } catch {

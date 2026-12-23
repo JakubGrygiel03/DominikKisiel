@@ -6,7 +6,7 @@ export function isSupabaseConfigured(): boolean {
 }
 
 export function getDemoPassword(): string {
-  return process.env.ADMIN_DEMO_PASSWORD || "dominik2026";
+  return process.env.ADMIN_DEMO_PASSWORD?.trim() || "";
 }
 
 export function getSiteUrl(): string {
