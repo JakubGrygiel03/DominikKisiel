@@ -62,7 +62,7 @@ The project merges:
 - **Patronite:** `https://patronite.pl/dominikkisiel`
 
 ### Verified Awards & Scholarships
-- **Fryderyk Award Laureate** (with *Szymon Zawodny Quintet* for *Zero Waste*).
+- **Fryderyk Award 2025** — *Jazz Phonographic Debut of the Year* (with *Szymon Zawodny Quintet* for *Zero Waste*; NOT Album of the Year).
 - **Fryderyk 2019 Nominee** (*Jazz Phonographic Debut of the Year* for *Exploration* — *Dominik Kisiel Exploration Quartet*).
 - **Aniołek Jazzowy 2018 & 1st Prize** — *LOTOS Jazz Festival — 20th Bielska Zadymka Jazzowa*.
 - **Grand Prix (1st Prize)** — *20th National Review of Young Jazz & Blues Bands*, Gdyński Sax Club.
@@ -72,7 +72,7 @@ The project merges:
 
 ### Verified Projects (4 Default CMS Entries)
 1. **Dominik Kisiel Solo Piano** — 2027 booking priority #1 · *Live in Kalisz, Pieśni vol. II (2026)* · *Pieśni / Hymns (2024)* · *STOP (2021)*.
-2. **Nowe Trio (z Dominikiem Bukowskim)** — 2027 booking priority #2; replaces the former *Delta Scuti* duo (third musician editable in CMS).
+2. **FABULI (Bukowski Kisiel Wybrańczyk)** — 2027 booking priority #2; Dominik Bukowski (vibraphone), Dominik Kisiel (piano), Patrycja Wybrańczyk (drums); replaces the former *Delta Scuti* duo.
 3. **Dominik Kisiel Quartet** — *Pulse of Awareness* (*Vibrant Records*): **Dominik Kisiel** (piano, percussion, voice), **Liubou Tsudzila** (bass clarinet, flutes), **Jakub Klemensiewicz** (soprano & tenor saxophones), **Michał Bąk** (double bass). Earlier *Exploration Quartet*: Michał Jan Ciesielski, Piotr Szajrych, Antoni Wojnar / Adam Golicki.
 4. **Warsztaty i praca akademicka** — optional / on request (Academy of Music in Gdańsk, Piano Perspectives 2027). Inactive duos (*Late Summer*, *Cassubia*) and collabs (*Húrra*, etc.) stay in Discography only — never as active booking cards.
 
@@ -93,7 +93,7 @@ The project merges:
   12. *Tryptyk Biłgorajski* (Magda Kuraś Quintet)
 
 ### Strict Anti-Fake Rules (Concerts, Press, Audio, Images)
-- **Concerts:** NEVER invent fake upcoming concert dates! Default `upcoming` list is empty (displaying an elegant "Sezon 2027 w przygotowaniu / Season 2027 in preparation" card with booking & newsletter CTA). `archive` holds verified real highlights (starting with **22.11.2025, Kalisz CKiS — Inauguration of 52nd International Jazz Pianists Festival**).
+- **Concerts:** NEVER invent fake upcoming concert dates! Default `upcoming` list is empty (displaying an elegant "Sezon 2027 w przygotowaniu / Season 2027 in preparation" card with booking & newsletter CTA). `archive` holds verified real highlights (starting with **21.11.2025, Kalisz CKiS — Inauguration of 52nd International Jazz Pianists Festival**).
 - **Press Quotes:** NEVER fabricate quotes attributed to *Jazz Forum* or *JazzPRESS*! List verified real media appearances (*JazzPRESS* interview "Dominik Kisiel: Uzdrawianie i jedność", *RadioJAZZ.FM* "JazzPRESSjonizm", *Jazz Forum*, *Polskie Radio*) plus an optional CMS field for authorized quotes.
 - **Audio:** NEVER build a fake JS progress bar with no sound! Use the real **Spotify Artist Embed** (`loading="lazy"`) + direct YouTube & Bandcamp links.
 - **Images:** NEVER use random Unsplash portraits of strangers pretending to be Dominik Kisiel, and NEVER use expired `lh3.googleusercontent.com/aida/...` URLs! Use `<EditorialArtwork />` backed by `public/images/` or CMS-uploaded files, falling back to tasteful ECM-style typographic covers in Trzy Wiatry colors when a file hasn't been uploaded yet.

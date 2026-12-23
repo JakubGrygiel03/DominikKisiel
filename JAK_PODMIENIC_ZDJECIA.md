@@ -20,7 +20,7 @@ Opcjonalnie dodaj `public/images/dominik-philosophy.jpg` na sekcję edukacji.
 
 ## 2. Przez Panel CMS (zalecane)
 
-1. Zaloguj się na `/admin/logowanie` (tryb demo: hasło `dominik2026`).
+1. Zaloguj się na `/admin/logowanie` (tryb demo działa tylko lokalnie, hasło z `ADMIN_DEMO_PASSWORD` w `.env.local`).
 2. **Hero / portret:** `/admin` → „Wgraj nowe zdjęcie” (proporcje ~3:4 lub 4:5).
 3. **Okładki albumów:** `/admin/dyskografia` → edycja albumu → upload `1:1`.
 4. **Rider PDF / paczka zdjęć:** `/admin/epk` → sekcja plików.

@@ -162,7 +162,7 @@ export const defaultContent: CmsStore = {
         outlet: "JazzPRESS",
         title_pl: "Wywiad: Dominik Kisiel — Uzdrawianie i jedność",
         title_en: "Interview: Dominik Kisiel — Healing and unity",
-        url: "",
+        url: "https://www.jazzpress.pl/wyroznione/dominik-kisiel-uzdrawianie-i-jednosc",
       },
       {
         id: "m2",
@@ -174,9 +174,9 @@ export const defaultContent: CmsStore = {
       {
         id: "m3",
         outlet: "Jazz Forum",
-        title_pl: "Relacje festiwalowe i recenzje",
-        title_en: "Festival reports and reviews",
-        url: "",
+        title_pl: "Premiera albumu Live in Kalisz, Pieśni vol. II",
+        title_en: "Album release: Live in Kalisz, Pieśni vol. II",
+        url: "https://jazzforum.com.pl/main/news/dominik-kisiel-premiera",
       },
       {
         id: "m4",
@@ -184,6 +184,20 @@ export const defaultContent: CmsStore = {
         title_pl: "Live at Radio Katowice",
         title_en: "Live at Radio Katowice",
         url: "",
+      },
+      {
+        id: "m5",
+        outlet: "jazz.pl",
+        title_pl: "Recenzja: Live in Kalisz, Pieśni vol. II",
+        title_en: "Review: Live in Kalisz, Pieśni vol. II",
+        url: "https://jazz.pl/dominik-kisiel-live-in-kalisz-piesni-vol-ii-piesni-mocy-vibrant-records/",
+      },
+      {
+        id: "m6",
+        outlet: "JazzPRESS",
+        title_pl: "Recenzja: Pieśni i Late Summer",
+        title_en: "Review: Pieśni and Late Summer",
+        url: "https://jazzpress.pl/index.php/plyty/dominik-kisiel-domowa-kameralna-strefa-komfortu",
       },
     ],
     press_quotes: [],
@@ -246,9 +260,9 @@ export const defaultContent: CmsStore = {
       lineup:
         "Dominik Bukowski – wibrafon, Dominik Kisiel – fortepian, Patrycja Wybrańczyk – perkusja",
       description_pl:
-        "Nowy projekt triowy z Dominikiem Bukowskim — rozwinięcie dawnego duetu Delta Scuti. Improwizacja akustyczna, przestrzeń i dialog instrumentów melodycznych.",
+        "Trio Dominika Bukowskiego, Dominika Kisiela i Patrycji Wybrańczyk — rozwinięcie dawnego duetu Delta Scuti. Swobodna improwizacja, przestrzeń oraz dialog wibrafonu i fortepianu z perkusją.",
       description_en:
-        "A new trio project with Dominik Bukowski — evolved from the former Delta Scuti duo. Acoustic improvisation, space and dialogue between melodic instruments.",
+        "A trio of Dominik Bukowski, Dominik Kisiel and Patrycja Wybrańczyk — evolved from the former Delta Scuti duo. Free improvisation, space and a dialogue of vibraphone and piano with drums.",
       sort_order: 2,
       is_visible: true,
     },
