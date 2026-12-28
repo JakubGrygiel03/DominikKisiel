@@ -215,7 +215,7 @@ export const defaultContent: CmsStore = {
     spotify_embed_url:
       "https://open.spotify.com/embed/artist/0z9KFAGvboZjTA1Li0OYuJ?utm_source=generator&theme=0",
     youtube_url: "https://www.youtube.com/@DominikKisielPiano",
-    youtube_video_url: "https://www.youtube.com/@DominikKisielPiano",
+    youtube_video_url: "https://www.youtube.com/watch?v=t6KbAAgfjEo",
     instagram_url: "https://www.instagram.com/dominik.kisiel.piano/",
     facebook_url: "https://www.facebook.com/dominikkisielpiano/",
     seo_title_pl: "Dominik Kisiel — Pianista · Improwizator · Gdańsk",
