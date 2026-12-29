@@ -5,6 +5,7 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { Album, SiteSettings } from "@/lib/cms/types";
 import { DEFAULT_SPOTIFY_EMBED, youtubeEmbedUrl } from "@/lib/site/embeds";
 import { Reveal } from "./motion";
+import { SpotifyConsent } from "./SpotifyConsent";
 
 type ListeningSectionProps = {
   settings: SiteSettings;
@@ -49,6 +50,7 @@ export function ListeningSection({ settings, featuredAlbum }: ListeningSectionPr
               Spotify
             </h3>
             <div className="overflow-hidden rounded-sm border border-[var(--obramowanie-ciemne)]">
+              <SpotifyConsent>
               <iframe
                 title="Spotify — Dominik Kisiel"
                 src={spotifyEmbed}
@@ -58,6 +60,7 @@ export function ListeningSection({ settings, featuredAlbum }: ListeningSectionPr
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                 className="block min-h-[352px] w-full border-0 bg-[var(--ciemna-sekcja)]"
               />
+              </SpotifyConsent>
             </div>
           </aside>
 

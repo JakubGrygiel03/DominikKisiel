@@ -30,6 +30,14 @@ export function PrivacyPage() {
         Zapytania — do czasu zakończenia korespondencji lub żądania usunięcia; newsletter — do
         wypisania się z listy.
       </p>
+      <h2 className="mt-8 font-serif text-xl">Odbiorcy danych</h2>
+      <p className="mt-2">
+        Stronę obsługują Vercel (hosting), Supabase (baza) i Resend (e-maile). Część tych dostawców działa także poza Europejskim Obszarem Gospodarczym (np. w USA). Przekazanie odbywa się wtedy na zasadach z RODO, np. na podstawie standardowych klauzul umownych. Nie sprzedajemy danych.
+      </p>
+      <h2 className="mt-8 font-serif text-xl">Spotify, YouTube i Bandcamp</h2>
+      <p className="mt-2">
+        Odtwarzacz Spotify ładuje się dopiero po Twoim kliknięciu, bo ta usługa zapisuje pliki cookies. Osadzone odtwarzacze YouTube i Bandcamp łączą się z ich serwerami, które widzą wtedy Twój adres IP i mogą zapisywać dane w przeglądarce po uruchomieniu nagrania. Te firmy są osobnymi administratorami.
+      </p>
       <h2 className="mt-8 font-serif text-xl">Prawa</h2>
       <p className="mt-2">
         Przysługuje dostęp, sprostowanie, usunięcie, ograniczenie, przenoszenie danych, sprzeciw
@@ -61,6 +69,14 @@ export function PrivacyPage() {
       <p className="mt-2">
         Enquiries — until the thread is closed or you request deletion; newsletter — until you
         unsubscribe.
+      </p>
+      <h2 className="mt-8 font-serif text-xl">Recipients</h2>
+      <p className="mt-2">
+        The site is run with Vercel (hosting), Supabase (database) and Resend (email). Some of them process data outside the EEA under GDPR safeguards. We do not sell data.
+      </p>
+      <h2 className="mt-8 font-serif text-xl">Spotify, YouTube and Bandcamp</h2>
+      <p className="mt-2">
+        The Spotify player loads only after you click it, because it stores cookies. Embedded YouTube and Bandcamp players connect to their servers, which then see your IP address and may store data when you play a recording. These companies are separate controllers.
       </p>
       <h2 className="mt-8 font-serif text-xl">Your rights</h2>
       <p className="mt-2">
